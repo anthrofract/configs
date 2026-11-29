@@ -28,26 +28,6 @@
                   sync_on_enter = true;
                   isolation = false;
                 };
-                menus = [
-                  {
-                    name = "completion_menu";
-                    only_buffer_difference = false;
-                    marker = "";
-                    type = {
-                      layout = "ide";
-                      border = false;
-                      correct_cursor_pos = true;
-                      max_completion_height = 25;
-                    };
-                    style = {
-                      text = "white";
-                      selected_text = "green_reverse";
-                      description_text = "yellow";
-                      match_text.attr = "u";
-                      selected_match_text.attr = "ur";
-                    };
-                  }
-                ];
               };
 
               environmentVariables = {
@@ -84,6 +64,25 @@
               };
 
               extraConfig = ''
+                $env.config.menus ++= [{
+                  name: completion_menu
+                  only_buffer_difference: false
+                  marker: ""
+                  type: {
+                    layout: ide
+                    border: false
+                    correct_cursor_pos: true
+                    max_completion_height: 25
+                  }
+                  style: {
+                    text: white
+                    selected_text: green_reverse
+                    description_text: yellow
+                    match_text: { attr: u }
+                    selected_match_text: { attr: ur }
+                  }
+                }]
+
                 def --wrapped bat-pager [...args] {
                   with-env { BAT_PAGER: 'less -R' } {
                     bat --number --paging=always ...$args
