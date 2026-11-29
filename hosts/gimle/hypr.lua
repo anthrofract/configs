@@ -1,5 +1,5 @@
--- Hyprland config for gimle, loaded at the end of home/.config/hypr/hyprland.lua
+hl.workspace_rule({ workspace = "2", persistent = true })
 
-require("startup").launch({
-  { workspace = 2, desktop = "com.mitchellh.ghostty.desktop", class = "com.mitchellh.ghostty" },
-})
+hl.on("hyprland.start", function()
+  hl.exec_cmd("uwsm app -- com.mitchellh.ghostty.desktop", { workspace = "2 silent" })
+end)

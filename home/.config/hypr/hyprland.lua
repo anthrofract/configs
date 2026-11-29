@@ -1,9 +1,7 @@
 -- == Settings ==
 
--- Hosts add rules for their own monitors in hosts/<host>/hypr.lua
 hl.monitor({ output = "", mode = "highrr", position = "auto", scale = "auto" })
 
--- Dux "blue" theme colors
 local activeColor = "rgb(42474e)"
 local inactiveColor = "rgb(272a2f)"
 
@@ -17,7 +15,6 @@ hl.config({
     },
   },
   group = {
-    -- Stacked windows have their own border colors
     col = {
       border_active = activeColor,
       border_inactive = inactiveColor,
@@ -58,20 +55,17 @@ hl.config({
   render = {
     cm_auto_hdr = 0,
   },
-  -- Keep X11 apps sharp; they scale themselves (Steam: Accessibility settings)
   xwayland = {
     force_zero_scaling = true,
   },
 })
 
--- No gaps around a lone window
 local loneWindowGaps = { top = 0, right = 0, bottom = 0, left = 0 }
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = loneWindowGaps, gaps_in = 0 })
 hl.workspace_rule({ workspace = "f[1]", gaps_out = loneWindowGaps, gaps_in = 0 })
 
 hl.layer_rule({ match = { namespace = "dms" }, no_anim = true })
 
--- Speed is in tenths of a second
 hl.animation({ leaf = "global", enabled = true, speed = 1.5, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = false })
 
@@ -83,7 +77,6 @@ local function app(cmd)
   return hl.dsp.exec_cmd("uwsm app -- " .. cmd)
 end
 
--- Dux Shell IPC
 local function dms(args)
   return hl.dsp.exec_cmd("dms ipc call " .. args)
 end
@@ -92,32 +85,67 @@ local function playerctl(args)
   return hl.dsp.exec_cmd("playerctl " .. args)
 end
 
-local stackWorkspace = require("stack")
+local function stackWorkspace(workspace, anchor)
+  local windows, group = {}, nil
+  for _, window in ipairs(hl.get_workspace_windows(workspace)) do
+    if not window.floating then
+      table.insert(windows, window)
+      group = group or window.group
+    end
+  end
+  if #windows < 2 then
+    return
+  end
+
+  if not group then
+    anchor = anchor or windows[1]
+    hl.dispatch(hl.dsp.group.toggle({ window = anchor }))
+    group = anchor.group
+  end
+
+  for _, window in ipairs(windows) do
+    if not window.group then
+      group:add(window)
+    end
+  end
+end
 
 -- == Login ==
 
--- Host configs start their own apps through startup.lua
 hl.on("hyprland.start", function()
-  -- KWallet's PAM unlock only autostarts in Plasma
   hl.exec_cmd("systemctl --user start plasma-kwallet-pam.service")
 
   hl.dispatch(hl.dsp.focus({ workspace = 2 }))
 end)
 
+-- Helium restores several windows at login; Dux reloads the config then, so use session age, not a timer
+local heliumLoginSeconds = 30
+local sessionAgeSeconds = os.time() - tonumber(os.getenv("HYPRLAND_INSTANCE_SIGNATURE"):match("_(%d+)_"))
+
+if sessionAgeSeconds < heliumLoginSeconds then
+  local heliumRule = hl.window_rule({ match = { class = "^helium$" }, workspace = "1 silent" })
+  local stackHelium = hl.on("window.open", function(window)
+    if window.class == "helium" then
+      hl.timer(function() stackWorkspace(window.workspace) end, { timeout = 100, type = "oneshot" })
+    end
+  end)
+  hl.timer(function()
+    heliumRule:set_enabled(false)
+    stackHelium:remove()
+  end, { timeout = (heliumLoginSeconds - sessionAgeSeconds) * 1000, type = "oneshot" })
+end
+
 -- == Binds ==
 
--- Session
 hl.bind(mod .. " + Return", app("ghostty"))
 hl.bind(mod .. " + E", app("dolphin"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("uwsm stop"))
 
--- Dux Shell
 hl.bind(mod .. " + space", dms("spotlight toggle"))
 hl.bind(mod .. " + comma", dms("settings focusOrToggle"))
 hl.bind("CTRL + ALT + L", dms("lock lock"))
 hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"))
 
--- Window state
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + CTRL + Escape", hl.dsp.window.kill())
 hl.bind(mod .. " + SHIFT + space", hl.dsp.window.float({ action = "toggle" }))
@@ -125,7 +153,6 @@ hl.bind(mod .. " + Page_Up", hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(mod .. " + Page_Down", hl.dsp.window.move({ workspace = "special:minimized" }))
 hl.bind(mod .. " + BackSpace", hl.dsp.workspace.toggle_special("minimized"))
 
--- Stacking
 hl.bind(mod .. " + SHIFT + grave", function()
   local active = hl.get_active_window()
   if active and active.group then
@@ -145,13 +172,11 @@ hl.bind(mod .. " + grave", function()
   end
 end)
 
--- Focus and movement
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
   hl.bind(mod .. " + ALT + " .. dir, hl.dsp.focus({ direction = dir }))
   hl.bind("CTRL + ALT + " .. dir, hl.dsp.window.move({ direction = dir }))
 end
 
--- Workspaces
 for i = 1, 9 do
   hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }))
   hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
@@ -163,13 +188,11 @@ for dir, workspace in pairs({ left = "e-1", right = "e+1" }) do
   hl.bind(mod .. " + SHIFT + " .. dir, hl.dsp.window.move({ monitor = dir }))
 end
 
--- Mouse
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
--- Media keys; volume and brightness go through Dux for its OSD
 local held = { locked = true, repeating = true }
 local locked = { locked = true }
 for prefix, step in pairs({ [""] = 5, ["SHIFT + "] = 1 }) do
@@ -189,11 +212,7 @@ hl.bind("XF86AudioStop", playerctl("stop"), locked)
 
 -- == Super+Tab workspace switcher ==
 
--- Super+Tab walks workspaces in most recently used order while Super is held, and
--- Super+Shift+Tab walks back. Lua can only see Hyprland's previous workspace, so the
--- order is tracked here. Workspaces passed during a walk don't count as used; only the
--- one you land on does.
-local recentWorkspaces = {} -- addressable names, most recent first
+local recentWorkspaces = {}
 local workspaceWalk
 
 local function markUsed(workspace)
@@ -210,7 +229,6 @@ local function markUsed(workspace)
   table.insert(recentWorkspaces, 1, name)
 end
 
--- Seed from window focus history, so a config reload keeps the order
 do
   local windows = {}
   for _, window in ipairs(hl.get_windows()) do
@@ -233,7 +251,6 @@ hl.on("workspace.active", function(workspace)
   end
 end)
 
--- Existing workspaces, most recently used first; never-visited ones keep Hyprland's order
 local function walkOrder()
   local rank = {}
   for i, name in ipairs(recentWorkspaces) do
@@ -246,7 +263,6 @@ local function walkOrder()
       local name = workspace.addressable_name
       table.insert(workspaces, {
         name = name,
-        -- A selector rather than the object: an empty workspace is destroyed once left
         target = workspace.id or ("name:" .. name),
         rank = rank[name] or (#recentWorkspaces + #workspaces + 1),
       })
@@ -291,8 +307,7 @@ hl.bind(mod .. " + SHIFT + Tab", function()
   walkWorkspaces(-1)
 end)
 
--- Releasing Super (Super_L 133, Super_R 134; state 0) ends the walk. A release bind on a
--- modifier only fires when it's tapped alone, so watch raw key events instead.
+-- Release binds on a modifier only fire when tapped alone, so watch raw Super key events
 hl.on("input.keyboard.key", function(keycode, _, state)
   if workspaceWalk and state == 0 and (keycode == 133 or keycode == 134) then
     workspaceWalk = nil
@@ -302,6 +317,4 @@ end)
 
 -- == Host ==
 
--- Per-host config from hosts/<host>/hypr.lua, linked to ~/.config/hypr/host.lua. It runs
--- last, so it can override anything above.
 pcall(require, "host")

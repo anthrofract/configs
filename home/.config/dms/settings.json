@@ -64,14 +64,15 @@
           "mediaStyle": "controls",
           "mediaAdaptiveWidthEnabled": true,
           "mediaShowCoverArt": true,
-          "audioScrollMode": "nothing",
+          "audioScrollMode": "volume",
           "mediaSize": 3,
           "mediaSmoothLyrics": false,
           "mediaShowLyrics": false,
           "mediaArtworkShape": "rounded",
           "mediaTitleMode": "always",
           "mediaTitleMaxWidth": 0,
-          "mediaVisualizerMode": "always"
+          "mediaVisualizerMode": "always",
+          "overflowPriority": -2
         },
         {
           "id": "dankCalendarAgenda",
@@ -555,7 +556,7 @@
       "row": 0,
       "config": {
         "layout": "tiles",
-        "style": "graph"
+        "style": "meter"
       }
     },
     {
@@ -576,7 +577,7 @@
             ]
           }
         ],
-        "style": "graph",
+        "style": "meter",
         "layout": "tiles"
       }
     },
@@ -588,17 +589,22 @@
       "col": 3,
       "row": 2,
       "config": {
-        "style": "graph",
+        "style": "meter",
         "metrics": [
           {
             "device": "net",
             "graph": false,
             "on": true,
             "vals": [
-              "down"
+              "down",
+              "up"
             ]
           }
-        ]
+        ],
+        "layout": "tiles",
+        "listStyle": "tiles",
+        "barStyle": "tiles",
+        "barNames": false
       }
     }
   ],
