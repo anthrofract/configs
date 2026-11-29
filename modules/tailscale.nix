@@ -6,7 +6,10 @@
       services.tailscale = {
         enable = true;
         useRoutingFeatures = lib.mkDefault "client";
-        extraSetFlags = [ "--ssh" ];
+        extraSetFlags = [
+          "--ssh"
+          "--exit-node-allow-lan-access=true"
+        ];
       };
 
       # Lets a switch rerun `tailscale set` when extraSetFlags change; a finished
