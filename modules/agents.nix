@@ -29,10 +29,8 @@
                   --replace-fail 'model: "@slow"' 'model: openai-codex/gpt-6.2-astra:high'
               '';
           home.file.".omp/agent/SYSTEM_TEMPLATE.md".source = pkgs.runCommand "omp-system-template.md" { } ''
-            patch --fuzz=0 -o "$out" \
-              ${latestPkgs.omp.src}/packages/coding-agent/src/prompts/system/system-prompt.md \
-              < ${./agents/omp-system-prompt.patch}
-            printf '\n# Host\nHostname: %s\n' ${lib.escapeShellArg hostName} >> "$out"
+            substitute ${latestPkgs.omp.src}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \
+              --replace-fail '⁂ Runtime' ${lib.escapeShellArg "⁂ Runtime\n# Host\nHostname: ${hostName}"}
           '';
           home.file.".omp/agent/skills/nushell".source = pkgs.runCommand "nushell-skill" { } ''
             cp -r ${inputs.nu-scripts}/skills/nushell "$out"
