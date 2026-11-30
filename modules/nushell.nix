@@ -32,7 +32,6 @@
 
               environmentVariables = {
                 CARAPACE_BRIDGES = "zsh,fish,bash,inshellisense";
-                SSH_AUTH_SOCK = lib.hm.nushell.mkNushellInline "^${lib.getExe' pkgs.gnupg "gpgconf"} --list-dirs agent-ssh-socket | str trim";
 
                 TRANSIENT_PROMPT_COMMAND = lib.hm.nushell.mkNushellInline ''
                   {||

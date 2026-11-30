@@ -27,6 +27,7 @@ in
         self.commonModules.vcs
         self.darwinModules.agenix
         self.darwinModules.helium
+        self.darwinModules.keepassxc
         self.darwinModules.nix-settings
         self.darwinModules.tailscale
       ];
@@ -67,7 +68,6 @@ in
         casks = [
           "docker-desktop"
           "karabiner-elements"
-          "keepassxc"
           "signal"
           "slack"
           "syncthing-app"
