@@ -88,6 +88,12 @@ in
                     "$right"
                   ];
                 };
+                # Watchman tells jj what changed instead of jj scanning, and snapshots the working
+                # copy whenever files change, so tools watching jj operations (Emacs) see edits live
+                fsmonitor = {
+                  backend = "watchman";
+                  watchman.register-snapshot-trigger = true;
+                };
                 "--scope" = [
                   {
                     "--when" = {
