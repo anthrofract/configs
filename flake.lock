@@ -618,6 +618,22 @@
         "type": "github"
       }
     },
+    "omarchy-el": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789382449,
+        "narHash": "sha256-QhQ1OEBXeL6pGjfAhasbQjfd+elOT00XyEbtjyVVfiA=",
+        "owner": "ovistoica",
+        "repo": "omarchy.el",
+        "rev": "80a0c91057b8d482ad9254e156be00733ff497ff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ovistoica",
+        "repo": "omarchy.el",
+        "type": "github"
+      }
+    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -663,6 +679,7 @@
         "nixpkgs-latest": "nixpkgs-latest",
         "nixvim": "nixvim",
         "nu-scripts": "nu-scripts",
+        "omarchy-el": "omarchy-el",
         "plasma-manager": "plasma-manager",
         "xremap": "xremap"
       }

@@ -102,6 +102,11 @@
       url = "github:nix-media-server/nixarr";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    omarchy-el = {
+      url = "github:ovistoica/omarchy.el";
+      flake = false;
+    };
   };
 
   outputs =

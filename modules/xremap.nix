@@ -65,7 +65,10 @@ in
             {
               name = "Mac-like shortcuts";
               application = {
-                not = [ "/(?i)ghostty/" ];
+                not = [
+                  "/(?i)emacs/"
+                  "/(?i)ghostty/"
+                ];
               };
               remap = {
                 "Super-c" = "C-c";

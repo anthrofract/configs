@@ -44,6 +44,7 @@ in
                   name = ids.personal.name;
                   email = ids.personal.email;
                 };
+                github.user = ids.personal.githubUser;
                 push.autoSetupRemote = true;
                 pull.rebase = true;
               };
@@ -55,6 +56,7 @@ in
                       name = ids.work.name;
                       email = ids.work.email;
                     };
+                    github.user = ids.work.githubUser;
                     url."git@github-work:".insteadOf = "git@github.com:";
                     core.excludesFile = "~/.config/git/ignore-work";
                   };
