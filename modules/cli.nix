@@ -1,4 +1,4 @@
-{ self, ... }:
+{ inputs, self, ... }:
 {
   flake.commonModules.cli =
     { pkgs, ... }:
@@ -38,6 +38,7 @@
         pkgs.watchman
         pkgs.wget
         pkgs.wireguard-tools
+        inputs.sesh.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
       home-manager.sharedModules = [

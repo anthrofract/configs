@@ -681,7 +681,28 @@
         "nu-scripts": "nu-scripts",
         "omarchy-el": "omarchy-el",
         "plasma-manager": "plasma-manager",
+        "sesh": "sesh",
         "xremap": "xremap"
+      }
+    },
+    "sesh": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796256153,
+        "narHash": "sha256-xyjJag92qhduglSW75hIb79UGcrHI2rIqkXyE0DC+Bw=",
+        "ref": "refs/heads/master",
+        "rev": "979b58816bd5b0e84370c3553ab1fa577ab34892",
+        "revCount": 64,
+        "type": "git",
+        "url": "ssh://git@github-personal/anthrofract/sesh"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github-personal/anthrofract/sesh"
       }
     },
     "systems": {

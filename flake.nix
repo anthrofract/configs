@@ -83,6 +83,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    sesh = {
+      url = "git+ssh://git@github-personal/anthrofract/sesh";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     bip39gen = {
       url = "github:anthrofract/bip39gen";
       inputs.nixpkgs.follows = "nixpkgs";
