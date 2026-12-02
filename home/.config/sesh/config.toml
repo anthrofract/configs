@@ -1,0 +1,13 @@
+roots = ["~/work", "~/repos", "~/projects"]
+
+[[windows]]
+panes = [{ command = "nvim" }]
+
+[[windows]]
+panes = [
+  { command = "majjit" },
+  { agent = { command = "omp", prompt_command = "omp $env.SESH_PROMPT" } },
+]
+
+[[windows]]
+panes = [{}, {}]
