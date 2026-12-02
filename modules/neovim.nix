@@ -179,6 +179,10 @@
                     enable = true;
                     settings.event = [ "DeferredUIEnter" ];
                   };
+                  settings.keymaps.view = {
+                    next_hunk = "]g";
+                    prev_hunk = "[g";
+                  };
                 };
                 fidget = {
                   enable = true;
