@@ -18,8 +18,11 @@
       };
     in
     {
-      # hyprland.lua routes the launcher, lock, OSD keys and more through Dux
-      imports = [ self.nixosModules.dux ];
+      imports = [
+        self.commonModules.configs-repo
+        # hyprland.lua routes the launcher, lock, OSD keys and more through Dux
+        self.nixosModules.dux
+      ];
 
       programs.hyprland = {
         enable = true;
@@ -51,7 +54,7 @@
           {
             # Per-host config loaded at the end of hyprland.lua; live link so edits apply without a rebuild
             xdg.configFile."hypr/host.lua".source =
-              config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/configs/hosts/${hostName}/hypr.lua";
+              config.lib.file.mkOutOfStoreSymlink "${config.configsRepo}/hosts/${hostName}/hypr.lua";
           }
         )
       ];

@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 {
   flake.commonModules.ghostty =
     { pkgs, latestPkgs, ... }:
@@ -19,11 +19,13 @@
         if pkgs.stdenv.hostPlatform.isDarwin then latestPkgs.ghostty-bin else latestPkgs.ghostty;
     in
     {
+      imports = [ self.commonModules.configs-repo ];
+
       environment.systemPackages = [ ghosttyPackage.terminfo ];
 
       home-manager.sharedModules = [
         (
-          { lib, ... }:
+          { config, lib, ... }:
           {
             programs.ghostty = {
               enable = true;
@@ -34,7 +36,7 @@
                 custom-shader = "${./ghostty/cursor-smear.glsl}";
                 font-family = "JetBrains Mono NL";
                 font-size = lib.mkDefault 13;
-                initial-command = lib.mkDefault "${pkgs.nushell}/bin/nu -il -c \"tms ~/configs\"";
+                initial-command = lib.mkDefault "${pkgs.nushell}/bin/nu -il -c \"tms ${config.configsRepo}\"";
                 maximize = true;
                 mouse-scroll-multiplier = 1;
                 quit-after-last-window-closed = true;

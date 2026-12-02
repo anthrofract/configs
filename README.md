@@ -42,7 +42,7 @@ On the installing machine:
 just install-anywhere <host> <ip>
 ```
 
-This wipes the target's disks, builds and installs the host's system, copies the repo to `~/configs` and the SSH key pair to `~/.ssh`, then reboots. Remove the USB drive when the target restarts.
+This wipes the target's disks, builds and installs the host's system, copies the repo to `~/projects/configs/default` and the SSH key pair to `~/.ssh`, then reboots. Remove the USB drive when the target restarts.
 
 ### After the first boot
 

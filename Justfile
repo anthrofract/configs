@@ -3,6 +3,7 @@ set shell := ["nu", "-c"]
 host := `hostname`
 ssh-key := "~/.ssh/id_ed25519_anthrofract"
 minimal-iso := "/tmp/nixos-minimal-x86_64-linux.iso"
+repo-link := ".local/state/configs"
 
 [script('nu')]
 default:
@@ -27,7 +28,13 @@ encrypt:
     rage --armor --recipients-file {{ssh-key}}.pub --output ($f ++ ".age") $f
   } | ignore
 
-test: decrypt
+[script('nu')]
+link:
+  let link = $env.HOME | path join '{{repo-link}}'
+  mkdir ($link | path dirname)
+  ln -sfn '{{justfile_directory()}}' $link
+
+test: decrypt link
   nh os test path:. -H {{host}}
 
 build: decrypt
@@ -36,13 +43,13 @@ build: decrypt
 build-remote builder="valhalla": decrypt
   nh os build path:. -H {{host}} --build-host {{builder}} --use-substitutes
 
-switch: decrypt
+switch: decrypt link
   nh os switch path:. -H {{host}}
 
-switch-remote builder="valhalla": decrypt
+switch-remote builder="valhalla": decrypt link
   nh os switch path:. -H {{host}} --build-host {{builder}} --use-substitutes
 
-boot: decrypt
+boot: decrypt link
   nh os boot path:. -H {{host}}
 
 deploy target: decrypt
@@ -55,7 +62,7 @@ deploy-boot target: decrypt
 update: decrypt
   nix flake update
 
-darwin-switch: decrypt
+darwin-switch: decrypt link
   nh darwin switch path:. -H {{host}}
 
 [script('nu')]
@@ -91,7 +98,11 @@ install-anywhere host target: decrypt
   cp {{ssh-key}} {{ssh-key}}.pub $"($home)/.ssh"
   chmod 700 $home $"($home)/.ssh"
   let origin = jj git remote list | parse "{name} {url}" | where name == "origin" | get url.0
-  jj git clone --colocate $origin $"($home)/configs"
+  let repo = "projects/configs/default"
+  mkdir ($"($home)/($repo)" | path dirname)
+  jj git clone --colocate $origin $"($home)/($repo)"
+  mkdir ($"($home)/{{repo-link}}" | path dirname)
+  ln -s $"/home/($env.USER)/($repo)" $"($home)/{{repo-link}}"
   let ok = try {
     nix run nixpkgs#nixos-anywhere -- --flake path:.#{{host}} --target-host root@{{target}} --extra-files $files --chown $"/home/($env.USER)" 1000:100
     true

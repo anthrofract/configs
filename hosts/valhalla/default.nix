@@ -39,7 +39,7 @@
           {
             # Dux merges config.d files over settings.json; live link so its settings screen can edit it
             xdg.configFile."dms/config.d/valhalla.json".source =
-              config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/configs/hosts/valhalla/dms.json";
+              config.lib.file.mkOutOfStoreSymlink "${config.configsRepo}/hosts/valhalla/dms.json";
           }
         )
       ];

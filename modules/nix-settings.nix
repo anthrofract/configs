@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   self,
   ...
@@ -52,8 +51,6 @@ in
 
       programs.nh = {
         enable = true;
-        flake = "/home/${config.secrets.identities.personal.userName}/configs";
-
         clean = {
           enable = true;
           dates = "daily";

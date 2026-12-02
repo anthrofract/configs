@@ -59,7 +59,7 @@
           {
             # Dux merges config.d files over settings.json; live link so its settings screen can edit it
             xdg.configFile."dms/config.d/asgard.json".source =
-              config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/configs/hosts/asgard/dms.json";
+              config.lib.file.mkOutOfStoreSymlink "${config.configsRepo}/hosts/asgard/dms.json";
           }
         )
       ];

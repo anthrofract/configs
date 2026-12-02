@@ -173,7 +173,6 @@
                 m = "just-make";
                 mj = "majjit";
                 ns = "nix-shell --command nu";
-                nsc = "nix develop ~/configs/home/shells/rust-c --command nu";
                 p = "omp";
                 sha = "hash sha256";
                 t = "tmux-dev-layout";

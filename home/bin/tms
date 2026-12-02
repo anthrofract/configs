@@ -8,7 +8,7 @@ def main [...args] {
     let selected = if ($args | length) > 0 {
         $args.0
     } else {
-        let depth_0_dirs = [~/configs ~/scratch ~/notes] | each {|d| $d | path expand} | where {|d| $d | path exists}
+        let depth_0_dirs = [~/.local/state/configs ~/scratch ~/notes] | each {|d| $d | path expand} | where {|d| $d | path exists}
         let depth_1_dirs = [~/projects ~/repos ~/work]     | each {|d| $d | path expand} | where {|d| $d | path exists}
 
         let depth_1 = fd --exact-depth 1 --type d --format "{}" . ...$depth_1_dirs | lines

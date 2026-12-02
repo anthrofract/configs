@@ -1,7 +1,7 @@
 # Symlinks all files under ./home into $HOME using home-manager.
 # Uses mkOutOfStoreSymlink so the symlinks point to the live configs repo,
 # keeping files editable without a rebuild.
-{ lib, ... }:
+{ lib, self, ... }:
 let
   homeDir = ../home;
   relPaths =
@@ -10,15 +10,14 @@ let
 in
 {
   flake.commonModules.home-symlinks = {
+    imports = [ self.commonModules.configs-repo ];
+
     home-manager.sharedModules = [
       (
         { config, ... }:
-        let
-          dotfiles = "${config.home.homeDirectory}/configs/home";
-        in
         {
           home.file = lib.genAttrs relPaths (path: {
-            source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
+            source = config.lib.file.mkOutOfStoreSymlink "${config.configsRepo}/home/${path}";
           });
         }
       )
