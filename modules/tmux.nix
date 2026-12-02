@@ -68,6 +68,7 @@
                 bind-key -T copy-mode-vi WheelDownPane send-keys -X -N 2 scroll-down
 
                 set-option -s theme terminal
+                set-option -g cursor-style blinking-block
                 set-option -g status-position bottom
                 set-option -g status-style bg="#2e2e2e",fg="#dee3e4"
 
