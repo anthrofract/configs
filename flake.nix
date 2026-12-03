@@ -107,6 +107,11 @@
       url = "github:ovistoica/omarchy.el";
       flake = false;
     };
+
+    janestreet-agent-skills = {
+      url = "github:janestreet/agent_skills";
+      flake = false;
+    };
   };
 
   outputs =

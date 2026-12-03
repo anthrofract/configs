@@ -32,6 +32,8 @@
             substitute ${latestPkgs.omp.src}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \
               --replace-fail '⁂ Runtime' ${lib.escapeShellArg "⁂ Runtime\n# Host\nHostname: ${hostName}"}
           '';
+          home.file.".omp/agent/skills/socratic-tutor".source =
+            "${inputs.janestreet-agent-skills}/socratic-tutor";
         }
       ];
     };

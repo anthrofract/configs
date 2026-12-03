@@ -416,6 +416,22 @@
         "type": "github"
       }
     },
+    "janestreet-agent-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796051445,
+        "narHash": "sha256-Pqx/s/QdyNF63jaYKomoSoYDZM/Sdl5+7g05GesJRSw=",
+        "owner": "janestreet",
+        "repo": "agent_skills",
+        "rev": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+        "type": "github"
+      },
+      "original": {
+        "owner": "janestreet",
+        "repo": "agent_skills",
+        "type": "github"
+      }
+    },
     "majjit": {
       "inputs": {
         "nixpkgs": [
@@ -655,6 +671,7 @@
         "flake-parts": "flake-parts_2",
         "helium": "helium",
         "home-manager": "home-manager",
+        "janestreet-agent-skills": "janestreet-agent-skills",
         "majjit": "majjit",
         "neovim-nightly": "neovim-nightly",
         "nix-darwin": "nix-darwin",
