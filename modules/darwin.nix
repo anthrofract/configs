@@ -28,6 +28,7 @@ in
         self.darwinModules.helium
         self.darwinModules.keepassxc
         self.darwinModules.nix-settings
+        self.darwinModules.rex
         self.darwinModules.ssh
         self.darwinModules.tailscale
       ];

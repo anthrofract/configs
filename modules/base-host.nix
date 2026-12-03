@@ -16,6 +16,7 @@
         self.nixosModules.home-manager
         self.nixosModules.nix-settings
         self.nixosModules.pki
+        self.nixosModules.rex-server
         self.nixosModules.ssh
         self.nixosModules.syncthing
         self.nixosModules.tailscale

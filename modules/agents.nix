@@ -35,6 +35,19 @@
           home.file.".omp/agent/skills/socratic-tutor".source =
             "${inputs.janestreet-agent-skills}/socratic-tutor";
         }
+        (
+          { config, ... }:
+          lib.mkIf (config.programs ? rex && config.programs.rex.enable) {
+            home.file.".omp/agent/skills/rex/SKILL.md".source = pkgs.runCommand "omp-rex-skill" { } ''
+              export HOME="$TMPDIR"
+              rex=${config.programs.rex.package}/bin/rex
+              # Keep the header of Rex's installed skill, but replace its stub body with the full guide
+              $rex --autostart=false skill setup --agent pi > /dev/null
+              sed -n '1,/^---$/p' "$HOME/.agents/skills/rex/SKILL.md" > "$out"
+              $rex --autostart=false skill show >> "$out"
+            '';
+          }
+        )
       ];
     };
 }

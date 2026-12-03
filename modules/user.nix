@@ -9,6 +9,7 @@ in
     {
       users.users.${id.userName} = {
         isNormalUser = true;
+        linger = true;
         description = id.userName;
         # Lets a fresh install log in; `passwd` changes still persist
         initialHashedPassword = id.initialHashedPassword;
