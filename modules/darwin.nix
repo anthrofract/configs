@@ -23,12 +23,12 @@ in
         self.commonModules.home-symlinks
         self.commonModules.latest-pkgs
         self.commonModules.pki
-        self.commonModules.ssh-client
         self.commonModules.vcs
         self.darwinModules.agenix
         self.darwinModules.helium
         self.darwinModules.keepassxc
         self.darwinModules.nix-settings
+        self.darwinModules.ssh
         self.darwinModules.tailscale
       ];
 
@@ -48,13 +48,6 @@ in
       environment.variables = {
         LANG = "en_US.UTF-8";
         LC_CTYPE = "en_US.UTF-8";
-      };
-
-      services.openssh = {
-        enable = true;
-        extraConfig = ''
-          AcceptEnv TERMINFO
-        '';
       };
 
       homebrew = {

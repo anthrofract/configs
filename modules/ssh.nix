@@ -75,4 +75,19 @@ in
         pkgs.ghostty.terminfo
       ];
     };
+
+  flake.darwinModules.ssh =
+    { pkgs, ... }:
+    {
+      imports = [ self.commonModules.ssh-client ];
+
+      services.openssh = {
+        enable = true;
+        extraConfig = ''
+          AcceptEnv TERMINFO
+        '';
+      };
+
+      environment.systemPackages = [ pkgs.mosh ];
+    };
 }
