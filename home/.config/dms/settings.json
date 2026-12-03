@@ -1,6 +1,7 @@
 {
   "launchPrefix": "uwsm app --",
   "lockBeforeSuspend": true,
+  "acPostLockMonitorTimeout": 1800,
   "enableFprint": true,
   "barConfigs": [
     {
