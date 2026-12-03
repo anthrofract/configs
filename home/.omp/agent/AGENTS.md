@@ -17,7 +17,7 @@
 
 ## Environment
 
-- Shell: Use Nushell syntax for commands you give me to run, and read `skill://nushell` before writing nontrivial Nushell. You may use bash for your own tool calls; run `nu -c '…'` through it when Nushell's structured data handling helps.
+- Shell: Use Nushell syntax for commands you give me to run. You may use bash for your own tool calls; run `nu -c '…'` through it when Nushell's structured data handling helps.
 - Configs: System configs (neovim, tmux, ghostty, nushell, nix, omp) live in the repo that `~/.local/state/configs` links to.
 - VCS: After editing files, check that `@`'s description covers the important parts of `@`, and run `jj describe` if it doesn't. Describe what the change accomplishes, specific enough to distinguish it from other changes, without enumerating its parts. Check `@` first, since I may have changed the repository since you last looked.
 - Prefer `~/bin/c`, a cross-platform copy/paste tool, over platform-specific commands such as `wl-copy`, `wl-paste`, `pbcopy`, or `pbpaste`: pipe content to it to copy to the clipboard, or run it interactively to paste clipboard contents.

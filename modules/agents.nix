@@ -32,17 +32,6 @@
             substitute ${latestPkgs.omp.src}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \
               --replace-fail '⁂ Runtime' ${lib.escapeShellArg "⁂ Runtime\n# Host\nHostname: ${hostName}"}
           '';
-          home.file.".omp/agent/skills/nushell".source = pkgs.runCommand "nushell-skill" { } ''
-            cp -r ${inputs.nu-scripts}/skills/nushell "$out"
-            chmod -R u+w "$out"
-            cp ${pkgs.nushell.src}/crates/nu-mcp/src/instructions.md \
-              "$out/references/mcp-server-instructions.md"
-            substituteInPlace "$out/SKILL.md" \
-              --replace-fail 'mcp__nushell__' 'xd://mcp__nushell_' \
-              --replace-fail 'instead of stdio |' 'instead of stdio |
-            | [mcp-server-instructions.md](references/mcp-server-instructions.md) | The full instructions the MCP server sends: `$history`, output limits, background jobs. On MCP behavior they take precedence over this skill |' \
-              --replace-fail '- Use `| to text` or `| to json` for large outputs.' '- Slice large results from `$history` instead of capping or converting the live pipeline.'
-          '';
         }
       ];
     };

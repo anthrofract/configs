@@ -602,22 +602,6 @@
         "type": "github"
       }
     },
-    "nu-scripts": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796224105,
-        "narHash": "sha256-bptlMT63u/9ebKnTYNfeEPE0IE5dEfHH5RslvKtfnkA=",
-        "owner": "nushell",
-        "repo": "nu_scripts",
-        "rev": "02ad75c09dc62b27b0f5452ddd57bfd9c977d3bb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nushell",
-        "repo": "nu_scripts",
-        "type": "github"
-      }
-    },
     "omarchy-el": {
       "flake": false,
       "locked": {
@@ -678,7 +662,6 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-latest": "nixpkgs-latest",
         "nixvim": "nixvim",
-        "nu-scripts": "nu-scripts",
         "omarchy-el": "omarchy-el",
         "plasma-manager": "plasma-manager",
         "sesh": "sesh",

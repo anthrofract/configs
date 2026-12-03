@@ -15,11 +15,6 @@
       "oauth": {
         "clientId": "631641ae"
       }
-    },
-    "nushell": {
-      "command": "nu",
-      "args": ["--mcp", "-n"],
-      "instructions": false
     }
   }
 }
