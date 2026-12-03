@@ -1,4 +1,5 @@
 roots = ["~/work", "~/repos", "~/projects"]
+shell = "nu"
 
 [[windows]]
 panes = [{ command = "nvim" }]

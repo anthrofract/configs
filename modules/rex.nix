@@ -9,6 +9,28 @@
           programs.rex = {
             enable = true;
             package = self.packages.${pkgs.stdenv.hostPlatform.system}.rex-app;
+            config = ''
+              rex.action{
+                name = "sesh",
+                title = "Open Sesh",
+                run = function(ctx)
+                  local _, err = rex.session.new_layer{
+                    bounds = { 1/6, 1/6, 2/3, 2/3 },
+                    focus = true,
+                    layout = rex.layout.block{
+                      flavor = "com.superlogical.terminal.shell",
+                      options = {
+                        shell = "none",
+                        command = { "nu", "-l", "-c", "~/projects/sesh/default/target/debug/sesh tui" },
+                      },
+                    },
+                  }
+                  if err ~= nil then error(err, 0) end
+                end,
+              }
+
+              rex.bind("cmd+o", "sesh")
+            '';
           };
         }
       ];
@@ -50,7 +72,7 @@
         "Workspace.terminalFontPointSize" = 15.0;
         "Workspace.terminalSelectionRoundedCorners" = true;
         "Workspace.terminalSmoothScrolling" = true;
-        "Workspace.terminalStartupCommand" = "/run/current-system/sw/bin/nu --login";
+        "Workspace.terminalStartupCommand" = "nu --login";
         "Workspace.toolbarBehavior" = "alwaysShow";
         "Workspace.usesPaneGlass" = true;
         "rex.developer-mode-enabled" = false;
