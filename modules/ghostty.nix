@@ -31,7 +31,7 @@
               settings = {
                 confirm-close-surface = false;
                 cursor-color = "#ffffff";
-                custom-shader = "${./ghostty/cursor-smear.glsl}";
+                # custom-shader = "${./ghostty/cursor-smear.glsl}";
                 font-family = "JetBrains Mono NL";
                 font-size = lib.mkDefault 13;
                 initial-command = lib.mkDefault "${pkgs.nushell}/bin/nu -il -c \"~/projects/sesh/default/target/debug/sesh open configs\"";
