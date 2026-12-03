@@ -30,9 +30,14 @@ encrypt:
 
 [script('nu')]
 link:
+  let current = jj workspace root --ignore-working-copy | str trim
+  let default = jj workspace root --name default --ignore-working-copy | str trim
+  if $current != $default {
+    error make { msg: $"Must be run from the default workspace: ($default)" }
+  }
   let link = $env.HOME | path join '{{repo-link}}'
   mkdir ($link | path dirname)
-  ln -sfn '{{justfile_directory()}}' $link
+  ln -sfn $default $link
 
 test: decrypt link
   nh os test path:. -H {{host}}
