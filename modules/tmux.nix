@@ -84,6 +84,8 @@
 
                 set-option -g pane-active-border-style fg="colour242"
                 set-option -g pane-border-style fg="colour242"
+                set-option -g popup-style default
+                set-option -g popup-border-style fg="colour242"
 
                 set-option -g status-right-length 50
                 set-option -g status-left-length 50
