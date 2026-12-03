@@ -57,6 +57,8 @@ symbolPreset: nerd
 terminal:
   showProgress: false
 tui:
+  screen: fullscreen
+  scrollbar: false
   completeScrollback: true
   textSizing: false
   tight: false
@@ -94,3 +96,7 @@ browser:
   relay: true
 ttsr:
   builtinRules: false
+tools:
+  commands: false
+mcp:
+  evalNamespaces: true
