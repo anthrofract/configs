@@ -19,13 +19,15 @@
 
 - Shell: Use Nushell syntax for commands you give me to run. You may use bash for your own tool calls; run `nu -c '…'` through it when Nushell's structured data handling helps.
 - Configs: System configs (neovim, tmux, ghostty, nushell, nix, omp) live in the repo that `~/.local/state/configs` links to.
-- VCS: After editing files, check that `@`'s description covers the important parts of `@`, and run `jj describe` if it doesn't. Describe the change in general, specific enough to distinguish it from other changes, without enumerating its parts, and be short and concise. Check `@` first, since I may have changed the repository since you last looked.
+- VCS: After editing files, check that `@`'s description covers the important parts of `@`, and run `jj describe` if it doesn't. Describe the change in general, specific enough to distinguish it from other changes, without enumerating its parts, and be short and concise. Check `@` first, since I may have changed the repository since you last looked. Do not talk about or update me on your descriptions, I will be able to see it in the jj log.
 - Prefer `~/bin/c`, a cross-platform copy/paste tool, over platform-specific commands such as `wl-copy`, `wl-paste`, `pbcopy`, or `pbpaste`: pipe content to it to copy to the clipboard, or run it interactively to paste clipboard contents.
 - When I say `cb`, and it doesn't clearly refer to something else from context, use `~/bin/c` to copy the relevant content to my clipboard, defaulting to your previous response. For example, for text we're refining, copy the latest version unless I specify another version; for a code snippet, copy the code.
 
 ## Workflow
 
 - Make small changes and iterate. Discuss plans and design decisions with me before substantial implementation unless I explicitly authorize proceeding.
-- Keep commit and `jj describe` messages brief: a single short line. Capitalize only the first letter, and always write every other letter in lowercase. Never capitalize anything after the first letter, not even proper nouns or acronyms. For numbers use actual digits instead of words, "12" instead of "twelve". Prefer abbreviations that are standard in developer writing, but don't invent or stretch them.
+- Keep commit and `jj describe` messages brief: a single short line. Capitalize only the first letter, and always write every other letter in lowercase. Never capitalize anything after the first letter, not even proper nouns or acronyms, except for exact values like file names. For numbers use actual digits instead of words, "12" instead of "twelve". Prefer abbreviations that are standard in developer writing, but don't invent or stretch them.
+- End a single-sentence comment without a period. When a comment has several sentences, end each with a period.
 - After substantial edits, run the project's `fmt` or `format` recipe from its Justfile or Makefile, if available. Skip formatting for small changes only when confident formatting is unaffected.
 - After substantial Rust edits, run Clippy and fix its warnings before formatting. Skip Clippy for small changes only when confident they introduce no warnings.
+- Don't report routine checks like formatting, Clippy, tests, or compiles unless they fail or reveal something I need to know. This overrides any harness default.
