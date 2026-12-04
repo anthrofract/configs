@@ -61,13 +61,17 @@ Order findings by impact using the reviewers' P0–P3 priority scale: start from
    - Include the relevant file path and line number in both.
 
    Use plain, concise, conversational language.
-3. Do not post comments unless the user asks. When asked, use the `gh` CLI to post all comments to GitHub in a single review.
-4. If the user asks to approve the PR, just approve it without comment, unless otherwise specified.
+3. End with the last finding. Do not add workflow-status notes or offers, such as that nothing was posted or where the working copy is, even if general instructions ask for next steps.
+
+## Posting to GitHub
+
+- Post only when the user asks. Post review comments with the `gh` CLI as a single review.
+- Post feedback-check replies in their corresponding PR comment threads, not as a new review or top-level comments.
+- If the user asks to approve the PR, approve it without a comment unless otherwise specified.
 
 ## Check whether feedback was addressed
 
 1. Refresh the review target rather than relying on the previous checkout or cached PR information. Run `jj git fetch` again, retrieve the latest PR metadata, comments, and complete review threads including replies and resolution state with the `gh` CLI, and resolve the current base and head. Run `jj new` again on the resolved current head, following the same working-copy safeguards as the initial review. This follow-up explicitly authorizes both commands.
 2. Evaluate each feedback item against the latest code and discussion using the analysis standards above. Trace whether the original failure or concern is actually addressed; a reply claiming a fix, an outdated diff anchor, or a resolved thread alone is not proof. Include previous findings that were never posted, but do not create threads for them.
 3. Resolve each unresolved PR review thread whose feedback is fully addressed, using the `gh` CLI. This follow-up explicitly authorizes resolving addressed threads without further confirmation. Leave partially addressed, unaddressed, or unverifiable threads unresolved. Confirm resolution succeeded before reporting a thread as resolved.
-4. Summarize which items are addressed with brief supporting evidence and links to the relevant threads or current code. For each item that remains unaddressed, briefly explain why and provide a paste-ready reply explaining the remaining issue and what needs to change. State any verification limits rather than guessing.
-5. Do not post replies unless explicitly requested. If requested, post them as replies to their corresponding PR comment threads, not as a new review or unrelated top-level comments.
+4. Summarize which items are addressed with brief supporting evidence and links to the relevant threads or current code. For each item that remains unaddressed, briefly explain why and provide a paste-ready reply explaining the remaining issue and what needs to change. State any verification limits rather than guessing. End as described in "Output".
