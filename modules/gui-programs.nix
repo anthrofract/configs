@@ -4,8 +4,9 @@
     { ... }:
     {
       imports = [
-        self.nixosModules.emacs
         self.commonModules.ghostty
+        self.nixosModules.emacs
+        self.nixosModules.handy
         self.nixosModules.helium
         self.nixosModules.keepassxc
       ];
@@ -53,7 +54,6 @@
               pkgs.vscodium-fhs
               pkgs.wezterm
               self.packages.${pkgs.stdenv.hostPlatform.system}.grok-bot
-              self.packages.${pkgs.stdenv.hostPlatform.system}.handy
             ];
 
             systemd.user.services.tailscale-systray = {

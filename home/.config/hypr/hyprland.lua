@@ -145,6 +145,7 @@ hl.bind(mod .. " + space", dms("spotlight toggle"))
 hl.bind(mod .. " + comma", dms("settings focusOrToggle"))
 hl.bind("CTRL + ALT + L", dms("lock lock"))
 hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"))
+hl.bind("CTRL + space", hl.dsp.exec_cmd("pkill -USR2 -n handy"))
 
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + CTRL + Escape", hl.dsp.window.kill())
