@@ -8,13 +8,28 @@
       hostName,
       ...
     }:
+    let
+      # Drops the rule that every reply to a code change must report the checks it ran. Links the
+      # built package and rewrites only the bundle, so omp isn't rebuilt.
+      omp = pkgs.runCommand "omp-${latestPkgs.omp.version}" { meta.mainProgram = "omp"; } ''
+        cp -rs ${latestPkgs.omp}/. $out
+        chmod -R u+w $out
+        cli=$out/lib/omp/packages/coding-agent/dist/cli.js
+        rm $cli
+        substitute ${latestPkgs.omp}/lib/omp/packages/coding-agent/dist/cli.js $cli \
+          --replace-fail ${lib.escapeShellArg "\n- A reply to a code change MUST name the checks you ran after your last edit, and their results. None? You are not done: run them, then reply."} ""
+        rm $out/bin/omp
+        substitute ${latestPkgs.omp}/bin/omp $out/bin/omp --replace-fail ${latestPkgs.omp} $out
+        chmod +x $out/bin/omp
+      '';
+    in
     {
       environment.systemPackages = [
         latestPkgs.antigravity-cli
         latestPkgs.claude-code
         latestPkgs.codex
         inputs.autolith.packages.${pkgs.stdenv.hostPlatform.system}.default
-        latestPkgs.omp
+        omp
       ];
 
       home-manager.sharedModules = [
