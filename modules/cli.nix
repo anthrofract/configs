@@ -47,7 +47,7 @@
           {
             programs.bat = {
               enable = true;
-              config.theme = "Visual Studio Dark+";
+              config.theme = "Solarized (dark)";
             };
 
             programs.helix.enable = true;
