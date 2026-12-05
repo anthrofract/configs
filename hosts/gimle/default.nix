@@ -5,7 +5,8 @@
   ...
 }:
 let
-  userName = config.secrets.identities.personal.userName;
+  id = config.secrets.identities.personal;
+  userName = id.userName;
 in
 {
   machines.gimle.nixos =
@@ -155,6 +156,7 @@ in
       # Live user
       users.users.${userName} = {
         isNormalUser = true;
+        initialHashedPassword = id.initialHashedPassword;
         extraGroups = [ "wheel" ];
         shell = pkgs.nushell;
       };
@@ -167,11 +169,6 @@ in
         {
           programs.nixvim.plugins.lsp.enable = lib.mkForce false;
           programs.ghostty.settings.initial-command = "${pkgs.nushell}/bin/nu -il -c \"tms ~/scratch\"";
-          programs.plasma.kscreenlocker = {
-            autoLock = false;
-            lockOnResume = false;
-            passwordRequired = false;
-          };
           programs.plasma.taskbarLaunchers = [
             "applications:com.mitchellh.ghostty.desktop"
             "applications:org.keepassxc.KeePassXC.desktop"
@@ -200,8 +197,6 @@ in
             };
             ".config/dms/settings.json".source = ../../home/.config/dms/settings.json;
             ".config/dms/plugin_settings.json".source = ../../home/.config/dms/plugin_settings.json;
-            # The live user has no password, so a lock screen could never be unlocked
-            ".config/dms/config.d/gimle.json".text = builtins.toJSON { lockBeforeSuspend = false; };
             ".config/starship.toml".source = ../../home/.config/starship.toml;
           };
           home.activation.mkDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
