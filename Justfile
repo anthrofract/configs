@@ -80,23 +80,37 @@ download-minimal-iso:
     error make { msg: "The downloaded ISO doesn't match its published checksum, try again" }
   }
 
-gimle-build-iso: decrypt
-  nix build path:.#nixosConfigurations.gimle.config.system.build.isoImage
-
 [script('nu')]
-flash iso:
-  let drive = lsblk --json --bytes --nodeps --output PATH,SIZE,MODEL,TRAN | from json | get blockdevices
+_pick-usb:
+  let drive = lsblk --json --bytes --nodeps --output PATH,SIZE,MODEL,TRAN,DISK-SEQ | from json | get blockdevices
     | where tran == "usb" and size > 0
     | input list --display {|d| $"($d.path)  ($d.size | into filesize)  ($d.model)" } "Erase and flash which USB drive?"
   if $drive != null {
-    sudo -v
-    pv {{iso}} | sudo dd $"of=($drive.path)" bs=4M iflag=fullblock oflag=dsync status=none
+    print --stderr $"Selected: ($drive.path)  ($drive.size | into filesize)  ($drive.model)"
+    print $"/dev/disk/by-diskseq/($drive.disk-seq)"
   }
 
-flash-minimal-iso: download-minimal-iso (flash minimal-iso)
+[positional-arguments]
+[script('nu')]
+flash iso device:
+  def main [iso: path, device: path] {
+    sudo -v
+    pv $iso | sudo dd $"of=($device)" bs=4M iflag=fullblock oflag=dsync conv=nocreat status=none
+  }
 
-flash-gimle-iso: gimle-build-iso
-  just flash $"result/(nix eval --raw path:.#nixosConfigurations.gimle.config.image.filePath)"
+[script('nu')]
+flash-minimal-iso: download-minimal-iso
+  let device = just _pick-usb | str trim
+  if $device != "" { just flash {{minimal-iso}} $device }
+
+[script('nu')]
+flash-gimle-iso:
+  let device = just _pick-usb | str trim
+  if $device == "" { return }
+  sudo -v
+  just decrypt
+  nix build path:.#nixosConfigurations.gimle.config.system.build.isoImage
+  just flash $"result/(nix eval --raw path:.#nixosConfigurations.gimle.config.image.filePath)" $device
 
 [script('nu')]
 install-anywhere host target: decrypt
