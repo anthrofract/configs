@@ -1,0 +1,13 @@
+#!/usr/bin/env nu
+
+# Generate a 24-word BIP-39 seed phrase from os, yubikey, and d6 dice entropy
+# and encrypt to the GPG pubkey.
+def main [] {
+    (bip39gen
+        --os true
+        --openpgp-card true
+        --dice true
+        --dice-sides 6
+        --words 24
+        --pgp-pubkey ~/.local/share/gpg-pubkey.asc)
+}

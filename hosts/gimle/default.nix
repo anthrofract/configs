@@ -160,6 +160,7 @@ in
           xdg.configFile."hypr/host.lua".source = lib.mkForce ./hypr.lua;
           home.file = {
             "bin/c".source = ../../home/bin/c;
+            "bin/gen-seed".source = ../../home/bin/gen-seed;
             "bin/tms".source = ../../home/bin/tms;
             ".config/helix".source = ../../home/.config/helix;
             ".config/hypr" = {
