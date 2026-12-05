@@ -1,3 +1,4 @@
+{ self, ... }:
 {
   flake.nixosModules.handy = {
     home-manager.sharedModules = [
@@ -41,4 +42,22 @@
       )
     ];
   };
+
+  flake.darwinModules.handy =
+    { pkgs, ... }:
+    {
+      imports = [ self.commonModules.configs-repo ];
+
+      environment.systemPackages = [ pkgs.handy ];
+
+      home-manager.sharedModules = [
+        (
+          { config, ... }:
+          {
+            home.file."Library/Application Support/com.pais.handy/settings_store.json".source =
+              config.lib.file.mkOutOfStoreSymlink "${config.configsRepo}/home/.local/share/com.pais.handy/settings_store.json";
+          }
+        )
+      ];
+    };
 }

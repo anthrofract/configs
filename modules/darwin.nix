@@ -25,6 +25,7 @@ in
         self.commonModules.pki
         self.commonModules.vcs
         self.darwinModules.agenix
+        self.darwinModules.handy
         self.darwinModules.helium
         self.darwinModules.keepassxc
         self.darwinModules.nix-settings
