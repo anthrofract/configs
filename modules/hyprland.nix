@@ -59,6 +59,19 @@
             export XDG_MENU_PREFIX=plasma-
           '';
         }
+        {
+          # Electron apps like Slack check for a watcher once at startup, so it must exist
+          # before Hyprland's autostart apps launch
+          services.status-notifier-watcher = {
+            enable = true;
+            # The library package drags GHC into the closure
+            package = pkgs.haskell.lib.justStaticExecutables pkgs.haskellPackages.status-notifier-item;
+          };
+          systemd.user.services.status-notifier-watcher = {
+            Unit.Before = [ "wayland-session-pre@hyprland.desktop.target" ];
+            Install.WantedBy = lib.mkForce [ "wayland-session-pre@hyprland.desktop.target" ];
+          };
+        }
         (
           { config, ... }:
           {
