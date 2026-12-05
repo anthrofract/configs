@@ -5,6 +5,7 @@
     {
       imports = [
         self.commonModules.development
+        self.commonModules.vcs-work
         self.nixosModules.base-host
         self.nixosModules.flake-inputs
         self.nixosModules.flatpak

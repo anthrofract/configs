@@ -24,6 +24,7 @@ in
         self.commonModules.latest-pkgs
         self.commonModules.pki
         self.commonModules.vcs
+        self.commonModules.vcs-work
         self.darwinModules.agenix
         self.darwinModules.handy
         self.darwinModules.helium
