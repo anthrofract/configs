@@ -1,17 +1,6 @@
-{ config, inputs, ... }:
-let
-  identityPath = home: "${home}/.ssh/${config.secrets.identities.personal.sshKey}";
-in
+{ inputs, ... }:
 {
-  flake.nixosModules.agenix = {
-    imports = [ inputs.agenix.nixosModules.default ];
-
-    age.identityPaths = [ (identityPath "/home/${config.secrets.identities.personal.userName}") ];
-  };
-
-  flake.darwinModules.agenix = {
-    imports = [ inputs.agenix.darwinModules.default ];
-
-    age.identityPaths = [ (identityPath "/Users/${config.secrets.identities.personal.userName}") ];
-  };
+  # Agenix decrypts with the host's SSH host key by default; secrets/agenix-rules.nix lists the recipients
+  flake.nixosModules.agenix.imports = [ inputs.agenix.nixosModules.default ];
+  flake.darwinModules.agenix.imports = [ inputs.agenix.darwinModules.default ];
 }

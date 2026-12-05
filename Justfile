@@ -1,7 +1,7 @@
 set shell := ["nu", "-c"]
 
 host := `hostname`
-ssh-key := "~/.ssh/id_ed25519_anthrofract"
+yubikey-identity := "secrets/yubikey-identity.txt"
 minimal-iso := "/tmp/nixos-minimal-x86_64-linux.iso"
 repo-link := ".local/state/configs"
 
@@ -16,16 +16,24 @@ default:
 fmt:
   fd -e nix -X nixfmt
 
+# Decrypt only missing or outdated files, so the yubikey is needed only when the config changed
 [script('nu')]
 decrypt:
   glob config/*.age | each {|f|
-    rage --decrypt --identity {{ssh-key}} --output ($f | str replace '.age' '') $f
+    let plain = $f | str replace '.age' ''
+    if not ($plain | path exists) or (ls $plain).modified.0 < (ls $f).modified.0 {
+      # scdaemon holds the card exclusively, which hides it from the age plugin
+      gpgconf --kill scdaemon
+      rage --decrypt --identity {{yubikey-identity}} --output $plain $f
+    }
   } | ignore
 
+# Touch the plaintext afterwards so decrypt sees it as up to date
 [script('nu')]
 encrypt:
   glob config/*.nix | each {|f|
-    rage --armor --recipients-file {{ssh-key}}.pub --output ($f ++ ".age") $f
+    rage --armor --recipients-file secrets/yubikey-recipient.txt --output ($f ++ ".age") $f
+    touch $f
   } | ignore
 
 [script('nu')]
@@ -115,13 +123,18 @@ flash-gimle-iso:
 [script('nu')]
 install-anywhere host target: decrypt
   let files = mktemp --directory
+  let host_key = $"($files)/etc/ssh/ssh_host_ed25519_key"
+  mkdir ($host_key | path dirname)
+  ssh-keygen -q -t ed25519 -N "" -f $host_key
+  let public_key = open --raw $"($host_key).pub" | split row " " | first 2 | str join " "
+  $"($public_key)\n" | save --force hosts/{{host}}/ssh_host_ed25519_key.pub
+  gpgconf --kill scdaemon
+  do { cd secrets; nix run --inputs-from path:.. agenix -- --rekey --identity ../{{yubikey-identity}} }
   let home = $"($files)/home/($env.USER)"
-  mkdir $"($home)/.ssh"
-  cp {{ssh-key}} {{ssh-key}}.pub $"($home)/.ssh"
-  chmod 700 $home $"($home)/.ssh"
   let origin = jj git remote list | parse "{name} {url}" | where name == "origin" | get url.0
   let repo = "projects/configs/default"
   mkdir ($"($home)/($repo)" | path dirname)
+  chmod 700 $home
   jj git clone --colocate $origin $"($home)/($repo)"
   mkdir ($"($home)/{{repo-link}}" | path dirname)
   ln -s $"/home/($env.USER)/($repo)" $"($home)/{{repo-link}}"

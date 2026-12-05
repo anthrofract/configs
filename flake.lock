@@ -712,15 +712,15 @@
       "locked": {
         "lastModified": 1796421606,
         "narHash": "sha256-7sGFQWEYMMlnyZOMjzP88ZNmDbrCPVNcKnaCMZbS4O0=",
-        "ref": "refs/heads/master",
+        "owner": "anthrofract",
+        "repo": "sesh",
         "rev": "296ee8d86c4d4f4f3cb9136aeb7296b54678c188",
-        "revCount": 87,
-        "type": "git",
-        "url": "ssh://git@github-personal/anthrofract/sesh"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "ssh://git@github-personal/anthrofract/sesh"
+        "owner": "anthrofract",
+        "repo": "sesh",
+        "type": "github"
       }
     },
     "systems": {

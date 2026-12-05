@@ -10,7 +10,7 @@ Hosts are installed over the network with [nixos-anywhere](https://github.com/ni
 
 ### Requirements
 
-- On the installing machine: this repo and the `id_ed25519_anthrofract` SSH key pair in `~/.ssh`, which decrypts the secrets.
+- On the installing machine: this repo and the YubiKey, which decrypts the secrets.
 - A host config in `hosts/<host>/` with its disko layout and `hardware.nix`.
 - The repo pushed to GitHub. The target gets a fresh clone of `origin`.
 
@@ -42,16 +42,14 @@ On the installing machine:
 just install-anywhere <host> <ip>
 ```
 
-This wipes the target's disks, builds and installs the host's system, copies the repo to `~/projects/configs/default` and the SSH key pair to `~/.ssh`, then reboots. Remove the USB drive when the target restarts.
+This sets up the host's SSH key, wipes the target's disks, copies the repo to `~/projects/configs/default`, installs the host's system, then reboots.
 
 ### After the first boot
 
 1. Log in with the password from `initialHashedPassword` in `config/secrets.nix`.
 2. If the host was installed before, delete its old node in the Tailscale admin console. Then run `sudo tailscale up`.
-3. Update the host's entries under `config.machines` in `config/secrets.nix`:
-   - `ssh.hostKey`: the output of `cat /etc/ssh/ssh_host_ed25519_key.pub`
-   - `syncthing.id`: the output of `syncthing device-id --home ~/.config/syncthing`
-4. Run `just encrypt`, commit, and push. Then redeploy the other hosts so they trust the new keys: run `just switch` on the local host and `just deploy <host>` for remote ones.
+3. Set the host's `syncthing.id` under `config.machines` in `config/secrets.nix` to the output of `syncthing device-id --home ~/.config/syncthing`.
+4. Run `just encrypt` and push up the changes.
 
 ## Gimle: ephemeral offline system
 
@@ -62,5 +60,3 @@ Plug in a USB drive, then build the ISO and flash it:
 ```sh
 just flash-gimle-iso
 ```
-
-Boot from the USB drive and choose "Gimle Live Hyprland", or "Gimle Live Plasma". It logs in automatically.

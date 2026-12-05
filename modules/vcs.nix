@@ -22,16 +22,20 @@ in
               PLAN.md
             '';
 
+            # The private keys live in KeePassXC; ssh matches these public keys against its agent
+            home.file.".ssh/${ids.personal.sshKey}.pub".text = ids.personal.sshPublicKey;
+            home.file.".ssh/${ids.work.sshKey}.pub".text = ids.work.sshPublicKey;
+
             # One SSH alias per GitHub identity, so each identity gets its own shared connection
             programs.ssh.settings = {
               github-personal = {
                 HostName = "github.com";
-                IdentityFile = "~/.ssh/${ids.personal.sshKey}";
+                IdentityFile = "~/.ssh/${ids.personal.sshKey}.pub";
                 IdentitiesOnly = "yes";
               };
               github-work = {
                 HostName = "github.com";
-                IdentityFile = "~/.ssh/${ids.work.sshKey}";
+                IdentityFile = "~/.ssh/${ids.work.sshKey}.pub";
                 IdentitiesOnly = "yes";
               };
             };

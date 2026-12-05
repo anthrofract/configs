@@ -11,7 +11,6 @@
         programs.keepassxc = {
           enable = true;
           settings = {
-            # Without it, KeePassXC reruns its config migration on every start
             General.ConfigVersion = 2;
             Browser = {
               AlwaysAllowAccess = true;

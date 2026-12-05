@@ -84,7 +84,7 @@
     };
 
     sesh = {
-      url = "git+ssh://git@github-personal/anthrofract/sesh";
+      url = "github:anthrofract/sesh";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

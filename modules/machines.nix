@@ -1,5 +1,5 @@
-# Registry of every device. Host files register their NixOS or Darwin module here;
-# private values (Syncthing IDs, real host names, devices without Nix) are set in config/secrets.nix.
+# Registry of every device. Host files register their NixOS or Darwin module here; host keys live in
+# hosts/<name>/, and private values (Syncthing IDs, real host names, devices without Nix) are set in config/secrets.nix.
 {
   config,
   inputs,
@@ -69,7 +69,11 @@ in
 
             ssh.hostKey = mkOption {
               type = nullOr str;
-              default = null;
+              default =
+                let
+                  file = ../hosts/${name}/ssh_host_ed25519_key.pub;
+                in
+                if builtins.pathExists file then lib.fileContents file else null;
               description = "Public SSH host key, trusted for this machine's name on every host.";
             };
           };

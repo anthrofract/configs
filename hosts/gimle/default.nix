@@ -43,15 +43,15 @@ in
       imports = [
         "${modulesPath}/profiles/minimal.nix"
         "${modulesPath}/installer/cd-dvd/iso-image.nix"
+        self.commonModules.cli
+        self.commonModules.ghostty
+        self.commonModules.latest-pkgs
+        self.nixosModules.encryption
+        self.nixosModules.fonts
         self.nixosModules.home-manager
         self.nixosModules.hyprland
         self.nixosModules.plasma
-        self.nixosModules.fonts
         self.nixosModules.xremap
-        self.nixosModules.encryption
-        self.commonModules.latest-pkgs
-        self.commonModules.ghostty
-        self.commonModules.cli
       ];
 
       nixpkgs.hostPlatform = "x86_64-linux";
