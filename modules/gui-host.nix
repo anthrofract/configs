@@ -13,6 +13,7 @@
         self.nixosModules.gui-programs
         self.nixosModules.gui-system
         self.nixosModules.hyprland
+        self.nixosModules.ledger
         self.nixosModules.plasma
         self.nixosModules.encryption
         self.nixosModules.xremap
