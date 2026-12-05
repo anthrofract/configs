@@ -10,11 +10,34 @@ in
 {
   machines.gimle.nixos =
     {
+      config,
       lib,
       modulesPath,
       pkgs,
       ...
     }:
+    let
+      blockedModules = [
+        "cfg80211"
+        "bluetooth"
+        "snd"
+        "soundcore"
+        "pcspkr"
+        "wwan"
+        "usbnet"
+        "catc"
+        "cdc_phonet"
+        "hso"
+        "ipheth"
+        "kaweth"
+        "lan78xx"
+        "pegasus"
+        "r8152"
+        "rtl8150"
+        "thunderbolt_net"
+        "firewire_net"
+      ];
+    in
     {
       imports = [
         "${modulesPath}/profiles/minimal.nix"
@@ -76,8 +99,17 @@ in
       boot.initrd.systemd.network.enable = false;
       boot.kernelParams = [
         "ipv6.disable=1"
-        # Block radio/audio core modules, including dependency loads.
-        "module_blacklist=cfg80211,bluetooth,snd,soundcore"
+        "module_blacklist=${lib.concatStringsSep "," blockedModules}"
+      ];
+      system.checks = [
+        (pkgs.runCommand "gimle-blocked-modules" { } ''
+          for module in ${toString blockedModules}; do
+            grep --quiet --extended-regexp "/''${module//_/[_-]}\.ko[^:]*:" \
+              ${config.system.modulesTree}/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/modules.dep \
+              || { echo "$module is not a loadable kernel module" >&2; exit 1; }
+          done
+          touch $out
+        '')
       ];
 
       # Disable Bluetooth
@@ -128,7 +160,6 @@ in
       };
       environment.shells = [ pkgs.nushell ];
       services.getty.autologinUser = userName;
-      security.sudo.wheelNeedsPassword = false;
 
       # Home files
       home-manager.users.${userName} =
