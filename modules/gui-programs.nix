@@ -14,6 +14,9 @@
       # Zoom
       programs.zoom-us.enable = true;
 
+      # Registers kpmcore's root helper and polkit action
+      programs.partition-manager.enable = true;
+
       home-manager.sharedModules = [
         (
           { pkgs, latestPkgs, ... }:
@@ -41,7 +44,6 @@
               pkgs.kdePackages.kolourpaint
               pkgs.kdePackages.ksystemlog
               pkgs.kdePackages.okular
-              pkgs.kdePackages.partitionmanager
               pkgs.kdePackages.spectacle
               pkgs.libreoffice-qt
               pkgs.obsidian
