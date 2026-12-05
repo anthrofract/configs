@@ -9,16 +9,15 @@
       "name": "Main Bar",
       "enabled": true,
       "position": 0,
-      "screenPreferences": [
-        "all"
-      ],
+      "screenPreferences": ["all"],
       "showOnLastDisplay": true,
       "leftWidgets": [
         {
           "id": "launcherButton",
           "enabled": true,
-          "launcherLogoMode": "os",
-          "launcherLogoSizeOffset": 5,
+          "launcherLogoMode": "custom",
+          "launcherLogoCustomPath": "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg",
+          "launcherLogoSizeOffset": 0,
           "background": false,
           "launcherLogoColorOverride": ""
         },
@@ -90,9 +89,7 @@
           "metrics": [
             {
               "device": "cpu",
-              "vals": [
-                "usage"
-              ]
+              "vals": ["usage"]
             }
           ]
         },
@@ -103,9 +100,7 @@
           "metrics": [
             {
               "device": "memory",
-              "vals": [
-                "used"
-              ]
+              "vals": ["used"]
             }
           ]
         },
@@ -211,9 +206,7 @@
       "name": "Dot",
       "enabled": false,
       "position": 1,
-      "screenPreferences": [
-        "all"
-      ],
+      "screenPreferences": ["all"],
       "showOnLastDisplay": true,
       "leftWidgets": [
         {
@@ -257,9 +250,7 @@
           "metrics": [
             {
               "device": "cpu",
-              "vals": [
-                "usage"
-              ]
+              "vals": ["usage"]
             }
           ]
         },
@@ -270,9 +261,7 @@
           "metrics": [
             {
               "device": "memory",
-              "vals": [
-                "used"
-              ]
+              "vals": ["used"]
             }
           ]
         },
@@ -365,9 +354,7 @@
   "padHours12Hour": false,
   "firstDayOfWeek": 1,
   "clockDateFormat": "ddd MMM d",
-  "dmsWindowsFloatingSeeded": [
-    "hyprland"
-  ],
+  "dmsWindowsFloatingSeeded": ["hyprland"],
   "currentThemeName": "monochrome",
   "useFahrenheit": true,
   "weatherEnabled": true,
@@ -573,9 +560,7 @@
             "device": "memory",
             "graph": false,
             "on": true,
-            "vals": [
-              "used"
-            ]
+            "vals": ["used"]
           }
         ],
         "style": "meter",
@@ -596,10 +581,7 @@
             "device": "net",
             "graph": false,
             "on": true,
-            "vals": [
-              "down",
-              "up"
-            ]
+            "vals": ["down", "up"]
           }
         ],
         "layout": "tiles",
@@ -616,9 +598,7 @@
       "widgetType": "desktopClock",
       "enabled": true,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "style": "digital",
         "transparency": 0,
@@ -638,9 +618,7 @@
       "widgetType": "lockDate",
       "enabled": false,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "format": "short",
         "colorMode": "default",
@@ -652,9 +630,7 @@
       "widgetType": "lockAuth",
       "enabled": true,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "style": "pill",
         "profileVisibility": "always",
@@ -666,9 +642,7 @@
       "widgetType": "lockNotifications",
       "enabled": false,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "mode": 2
       }
@@ -678,9 +652,7 @@
       "widgetType": "lockStatus",
       "enabled": true,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "showMediaPlayer": true,
         "showWeather": false,
@@ -692,9 +664,7 @@
       "widgetType": "lockPower",
       "enabled": false,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "shape": "round"
       }
@@ -706,9 +676,7 @@
       "widgetType": "desktopClock",
       "enabled": true,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "style": "digital",
         "transparency": 0,
@@ -728,9 +696,7 @@
       "widgetType": "lockDate",
       "enabled": false,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "format": "short",
         "colorMode": "default",
@@ -742,9 +708,7 @@
       "widgetType": "lockAuth",
       "enabled": true,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "style": "pill",
         "profileVisibility": "always",
@@ -756,9 +720,7 @@
       "widgetType": "lockStatus",
       "enabled": true,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "showMediaPlayer": true,
         "showWeather": false,
@@ -770,9 +732,7 @@
       "widgetType": "lockPower",
       "enabled": false,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true,
         "shape": "round"
       }
@@ -782,9 +742,7 @@
       "widgetType": "greeterSession",
       "enabled": true,
       "config": {
-        "displayPreferences": [
-          "all"
-        ],
+        "displayPreferences": ["all"],
         "syncPositionAcrossScreens": true
       }
     }
@@ -818,9 +776,7 @@
       "id": "dock",
       "name": "Dock",
       "enabled": false,
-      "screenPreferences": [
-        "all"
-      ],
+      "screenPreferences": ["all"],
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
