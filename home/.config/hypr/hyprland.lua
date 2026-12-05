@@ -34,7 +34,7 @@ hl.config({
     },
   },
   decoration = {
-    rounding = 6,
+    rounding = 10,
   },
   ecosystem = {
     no_update_news = true,
@@ -126,7 +126,9 @@ if sessionAgeSeconds < heliumLoginSeconds then
   local heliumRule = hl.window_rule({ match = { class = "^helium$" }, workspace = "1 silent" })
   local stackHelium = hl.on("window.open", function(window)
     if window.class == "helium" then
-      hl.timer(function() stackWorkspace(window.workspace) end, { timeout = 100, type = "oneshot" })
+      hl.timer(function()
+        stackWorkspace(window.workspace)
+      end, { timeout = 100, type = "oneshot" })
     end
   end)
   hl.timer(function()
