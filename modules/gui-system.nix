@@ -1,7 +1,10 @@
-{ ... }:
+{ config, ... }:
+let
+  userName = config.secrets.identities.personal.userName;
+in
 {
   flake.nixosModules.gui-system =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       # Booting
       boot = {
@@ -27,6 +30,29 @@
         [Greeter]
         PreselectedSession=
       '';
+
+      # Log in automatically
+      services.displayManager = {
+        defaultSession = "hyprland-uwsm";
+        autoLogin = {
+          enable = true;
+          user = userName;
+        };
+      };
+      # Unlock KDE Wallet with the LUKS passphrase
+      security.pam.services.plasmalogin-autologin.rules.auth = {
+        systemd-loadkey = {
+          control = "optional";
+          modulePath = "${config.systemd.package}/lib/security/pam_systemd_loadkey.so";
+          order = 10300;
+        };
+        kwallet = {
+          control = "optional";
+          modulePath = config.security.pam.services.login.rules.auth.kwallet.modulePath;
+          order = 10400;
+        };
+      };
+      systemd.services.plasmalogin.serviceConfig.KeyringMode = "inherit";
 
       # Wayland tooling
       environment.systemPackages = [
@@ -60,12 +86,6 @@
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
-        # If you want to use JACK applications, uncomment this
-        #jack.enable = true;
-
-        # use the example session manager (no others are packaged yet so this is enabled by default,
-        # no need to redefine it in your config for now)
-        #media-session.enable = true;
       };
 
       # Bluetooth support
