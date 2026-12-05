@@ -1,8 +1,8 @@
 #!/usr/bin/env nu
 
-# Unlock a keepassxc database using an OpenPGP-encrypted password provided by agenix.
+# Unlock a keepassxc database using an OpenPGP-encrypted password.
 
-const encrypted_password = "/run/agenix/keepass-password"
+const encrypted_password = "/etc/keepass-password.asc"
 
 def main [database: path] {
     let database = ($database | path expand)

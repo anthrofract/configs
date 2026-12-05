@@ -1,17 +1,13 @@
 { self, config, ... }:
 {
   flake.commonModules.keepassxc = {
-    age.secrets.keepass-password = {
-      file = ../secrets/keepass-password.age;
-      owner = config.secrets.identities.personal.userName;
-    };
+    environment.etc."keepass-password.asc".text = config.secrets.keepassPassword;
 
     home-manager.sharedModules = [
       {
         programs.keepassxc = {
           enable = true;
           settings = {
-            # Without it, KeePassXC reruns its config migration on every start
             General.ConfigVersion = 2;
             Browser = {
               AlwaysAllowAccess = true;

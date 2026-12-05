@@ -43,15 +43,16 @@ in
       imports = [
         "${modulesPath}/profiles/minimal.nix"
         "${modulesPath}/installer/cd-dvd/iso-image.nix"
+        self.commonModules.cli
+        self.commonModules.ghostty
+        self.commonModules.latest-pkgs
+        self.nixosModules.encryption
+        self.nixosModules.fonts
         self.nixosModules.home-manager
         self.nixosModules.hyprland
+        self.nixosModules.keepassxc
         self.nixosModules.plasma
-        self.nixosModules.fonts
         self.nixosModules.xremap
-        self.nixosModules.encryption
-        self.commonModules.latest-pkgs
-        self.commonModules.ghostty
-        self.commonModules.cli
       ];
 
       nixpkgs.hostPlatform = "x86_64-linux";
@@ -149,7 +150,6 @@ in
       environment.systemPackages = [
         inputs.bip39gen.packages.${pkgs.stdenv.hostPlatform.system}.default
         pkgs.wl-clipboard-rs
-        pkgs.keepassxc
         pkgs.sparrow
       ];
 
@@ -190,6 +190,7 @@ in
             "bin/c".source = ../../home/bin/c;
             "bin/gen-seed".source = ../../home/bin/gen-seed;
             "bin/tms".source = ../../home/bin/tms;
+            "bin/unlock-keepass".source = ../../home/bin/unlock-keepass;
             ".config/helix".source = ../../home/.config/helix;
             ".config/hypr" = {
               source = ../../home/.config/hypr;
