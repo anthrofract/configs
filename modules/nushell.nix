@@ -165,7 +165,7 @@
                 ghprnd = "gh pr new --draft --head (jbr)";
                 jclone = "jj git clone --colocate";
                 jnM = "jj-fetch-new-trunk";
-                kp = "unlock-keepass ~/keepass/main.kdbx";
+                kp = "unlock-keepass --detach ~/keepass/main.kdbx";
                 less = "bat-pager";
                 lt = "lsd --color always -A --date relative --group-directories-first --tree";
                 lt2 = "lsd --color always -A --date relative --group-directories-first --tree --depth 2";
