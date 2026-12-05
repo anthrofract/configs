@@ -1,6 +1,11 @@
-{ self, ... }:
+{ self, config, ... }:
 {
   flake.commonModules.keepassxc = {
+    age.secrets.keepass-password = {
+      file = ../secrets/keepass-password.age;
+      owner = config.secrets.identities.personal.userName;
+    };
+
     home-manager.sharedModules = [
       {
         programs.keepassxc = {
