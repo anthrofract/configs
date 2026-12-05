@@ -75,6 +75,8 @@ in
         reattach = true;
       };
 
+      security.sudo.extraConfig = "Defaults timestamp_timeout=480";
+
       system.defaults.CustomUserPreferences."com.apple.AdLib".allowIdentifierForAdvertising = false;
       system.defaults.CustomUserPreferences."com.apple.desktopservices" = {
         DSDontWriteNetworkStores = true;
