@@ -7,7 +7,6 @@ in
     { pkgs, ... }:
     {
       environment.systemPackages = [
-        pkgs.age-plugin-openpgp-card
         pkgs.gnupg
         pkgs.openpgp-card-tools
         pkgs.opensc

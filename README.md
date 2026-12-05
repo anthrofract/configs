@@ -10,7 +10,7 @@ Hosts are installed over the network with [nixos-anywhere](https://github.com/ni
 
 ### Requirements
 
-- On the installing machine: this repo and the YubiKey, which decrypts the secrets.
+- An existing host to install from, which decrypts the secrets with its host key.
 - A host config in `hosts/<host>/` with its disko layout and `hardware.nix`.
 - The repo pushed to GitHub. The target gets a fresh clone of `origin`.
 

@@ -1,7 +1,6 @@
 set shell := ["nu", "-c"]
 
 host := `hostname`
-yubikey-identity := "secrets/yubikey-identity.txt"
 minimal-iso := "/tmp/nixos-minimal-x86_64-linux.iso"
 repo-link := ".local/state/configs"
 
@@ -16,24 +15,36 @@ default:
 fmt:
   fd -e nix -X nixfmt
 
-# Decrypt only missing or outdated files, so the yubikey is needed only when the config changed
+# Decrypt only missing or outdated files with this host's key, so sudo is needed only when the config changed
 [script('nu')]
 decrypt:
   glob config/*.age | each {|f|
     let plain = $f | str replace '.age' ''
     if not ($plain | path exists) or (ls $plain).modified.0 < (ls $f).modified.0 {
-      # scdaemon holds the card exclusively, which hides it from the age plugin
-      gpgconf --kill scdaemon
-      rage --decrypt --identity {{yubikey-identity}} --output $plain $f
+      # A failed decrypt would leave an empty file, so write to a temporary one first
+      let tmp = mktemp --tmpdir-path config
+      sudo rage --decrypt --identity /etc/ssh/ssh_host_ed25519_key $f | save --force $tmp
+      mv --force $tmp $plain
     }
   } | ignore
 
-# Touch the plaintext afterwards so decrypt sees it as up to date
+# Encrypt to every host key. Touch the plaintext afterwards so decrypt sees it as up to date
 [script('nu')]
 encrypt:
+  let recipients = glob hosts/*/ssh_host_ed25519_key.pub | each {|key| [--recipients-file $key] } | flatten
   glob config/*.nix | each {|f|
-    rage --armor --recipients-file secrets/yubikey-recipient.txt --output ($f ++ ".age") $f
+    rage --armor ...$recipients --output ($f ++ ".age") $f
     touch $f
+  } | ignore
+
+# Re-encrypt every secret to the current host keys
+[script('nu')]
+rekey:
+  let recipients = glob hosts/*/ssh_host_ed25519_key.pub | each {|key| [--recipients-file $key] } | flatten
+  glob "{config,secrets}/*.age" | each {|f|
+    let tmp = mktemp --tmpdir
+    sudo rage --decrypt --identity /etc/ssh/ssh_host_ed25519_key $f | rage --encrypt --armor ...$recipients --output $tmp
+    mv --force $tmp $f
   } | ignore
 
 [script('nu')]
@@ -128,8 +139,7 @@ install-anywhere host target: decrypt
   ssh-keygen -q -t ed25519 -N "" -f $host_key
   let public_key = open --raw $"($host_key).pub" | split row " " | first 2 | str join " "
   $"($public_key)\n" | save --force hosts/{{host}}/ssh_host_ed25519_key.pub
-  gpgconf --kill scdaemon
-  do { cd secrets; nix run --inputs-from path:.. agenix -- --rekey --identity ../{{yubikey-identity}} }
+  just rekey
   let home = $"($files)/home/($env.USER)"
   let origin = jj git remote list | parse "{name} {url}" | where name == "origin" | get url.0
   let repo = "projects/configs/default"
