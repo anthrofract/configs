@@ -11,6 +11,12 @@
         pkgs.kdePackages.plasma-workspace-wallpapers
       ];
 
+      environment.sessionVariables = {
+        NIXOS_OZONE_WL = "1";
+        QT_QPA_PLATFORMTHEME = "kde";
+        QT_QPA_PLATFORMTHEME_QT6 = "kde";
+      };
+
       home-manager.sharedModules = [
         (
           { config, lib, ... }:

@@ -198,7 +198,6 @@ in
               source = ../../home/.config/hypr;
               recursive = true;
             };
-            ".config/uwsm".source = ../../home/.config/uwsm;
             ".config/dms/settings.json".source = ../../home/.config/dms/settings.json;
             ".config/dms/plugin_settings.json".source = ../../home/.config/dms/plugin_settings.json;
             # The live user has no password, so a lock screen could never be unlocked

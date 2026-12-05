@@ -47,7 +47,7 @@ hl.config({
   misc = {
     vrr = 1,
     focus_on_activate = true,
-    -- XDG_CURRENT_DESKTOP is Hyprland:KDE on purpose (uwsm/env-hyprland)
+    -- XDG_CURRENT_DESKTOP is Hyprland:KDE on purpose (uwsm/env-hyprland in modules/hyprland.nix)
     disable_xdg_env_checks = true,
     disable_hyprland_logo = true,
     disable_splash_rendering = true,

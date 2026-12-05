@@ -49,6 +49,16 @@
             }
           ) kdeAutostarts;
         }
+        {
+          xdg.configFile."uwsm/env-hyprland".text = ''
+            # Chromium and Electron apps choose KWallet only when the desktop list includes KDE.
+            # Hyprland must stay first so that NotShowIn=Hyprland autostart entries are skipped.
+            export XDG_CURRENT_DESKTOP=Hyprland:KDE
+            export KDE_SESSION_VERSION=6
+            # Lets KDE apps find installed applications, e.g. Dolphin's "Open with" menu.
+            export XDG_MENU_PREFIX=plasma-
+          '';
+        }
         (
           { config, ... }:
           {
