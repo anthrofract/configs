@@ -88,7 +88,10 @@ flash iso:
   let drive = lsblk --json --bytes --nodeps --output PATH,SIZE,MODEL,TRAN | from json | get blockdevices
     | where tran == "usb" and size > 0
     | input list --display {|d| $"($d.path)  ($d.size | into filesize)  ($d.model)" } "Erase and flash which USB drive?"
-  if $drive != null { sudo dd if={{iso}} $"of=($drive.path)" bs=4M conv=fsync oflag=direct status=progress }
+  if $drive != null {
+    sudo -v
+    pv {{iso}} | sudo dd $"of=($drive.path)" bs=4M iflag=fullblock oflag=dsync status=none
+  }
 
 flash-minimal-iso: download-minimal-iso (flash minimal-iso)
 

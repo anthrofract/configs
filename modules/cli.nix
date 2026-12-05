@@ -27,6 +27,7 @@
         pkgs.moreutils
         pkgs.openssl
         pkgs.ouch
+        pkgs.pv
         pkgs.rclone
         pkgs.ripgrep
         pkgs.sd
