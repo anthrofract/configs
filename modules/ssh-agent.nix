@@ -21,6 +21,13 @@ in
   flake.nixosModules.ssh-agent = {
     imports = [ self.commonModules.ssh-agent ];
 
+    # Runs before gpg-agent's fallback so login shells and uwsm don't point KeePassXC at gpg-agent
+    environment.extraInit = lib.mkBefore ''
+      if [ -z "$SSH_AUTH_SOCK" ]; then
+        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
+      fi
+    '';
+
     home-manager.sharedModules = [
       (
         { pkgs, ... }:
