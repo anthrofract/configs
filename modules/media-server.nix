@@ -54,11 +54,26 @@
               base_url = "http://127.0.0.1:${toString config.nixarr.radarr.port}";
               api_key = "!env_var RADARR_API_KEY";
               delete_old_custom_formats = true;
-              quality_definition.type = "movie";
+              quality_definition = {
+                type = "movie";
+                # Match the WEB minimums at each resolution
+                qualities = [
+                  {
+                    name = "Bluray-1080p";
+                    min = 12.5;
+                  }
+                  {
+                    name = "Bluray-2160p";
+                    min = 34.5;
+                  }
+                ];
+              };
               quality_profiles = [
                 {
                   trash_id = "64fb5f9858489bdac2af690e27c8f42f"; # UHD Bluray + WEB
                   reset_unmatched_scores.enabled = true;
+                  # Let LQ releases through as a last resort
+                  min_format_score = -100;
                   upgrade = {
                     allowed = true;
                     until_quality = "Bluray-2160p";
@@ -121,6 +136,18 @@
                     {
                       name = "UHD Bluray + WEB";
                       score = -10000;
+                    }
+                  ];
+                }
+                {
+                  trash_ids = [
+                    "90a6f9a284dff5103f6346090e6280c8" # LQ
+                    "e204b80c87be9497a8a6eaff48f72905" # LQ (Release Title)
+                  ];
+                  assign_scores_to = [
+                    {
+                      name = "UHD Bluray + WEB";
+                      score = -100;
                     }
                   ];
                 }
