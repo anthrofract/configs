@@ -30,8 +30,6 @@ statusLine:
     - status
     - mode
     - model
-    - cost
-    - usage
     - context_pct
   segmentOptions:
     model:
