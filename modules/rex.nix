@@ -21,7 +21,7 @@
                       flavor = "com.superlogical.terminal.shell",
                       options = {
                         shell = "none",
-                        command = { "nu", "-l", "-c", "~/projects/sesh/default/target/debug/sesh tui" },
+                        command = { "nu", "-l", "-c", "~/projects/sesh/default/target/release/sesh tui" },
                       },
                     },
                   }
