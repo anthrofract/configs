@@ -15,7 +15,7 @@ fmt:
   fd -e nix -X nixfmt
 
 _sudo:
-  sudo -v
+  sudo --validate
 
 # Decrypt only missing or outdated files with this host's key, so sudo is needed only when the config changed
 [script('nu')]
