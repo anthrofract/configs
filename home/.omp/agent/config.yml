@@ -21,15 +21,17 @@ statusLine:
   preset: custom
   separator: powerline-thin
   sessionAccent: false
-  compactThinkingLevel: false
+  showHookStatus: false
   leftSegments:
     - pi
     - path
     - session_name
   rightSegments:
+    - status
     - mode
     - model
     - cost
+    - usage
     - context_pct
   segmentOptions:
     model:
