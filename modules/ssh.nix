@@ -5,8 +5,6 @@
   ...
 }:
 let
-  hostNames = config.machines |> lib.attrNames;
-  foreignHostPattern = ([ "*" ] ++ map (host: "!${host}") hostNames) |> lib.concatStringsSep " ";
   sshHosts = config.machines |> lib.filterAttrs (_: machine: machine.ssh.hostKey != null);
   tailnetName = name: "${name}.${config.secrets.tailnetDomain}";
 in
@@ -34,16 +32,6 @@ in
             # %C hashes the resolved HostName, so %n keeps aliases of one host on separate sockets
             ControlPath = "~/.ssh/control-%n-%C";
             ControlPersist = "10m";
-          };
-          # Keep the default TERM for known hosts that have Ghostty terminfo installed,
-          # and force a broadly supported fallback for everything else.
-          settings.work-mbp.SetEnv = {
-            TERMINFO = "/run/current-system/sw/share/terminfo";
-          };
-          settings."${foreignHostPattern}" = {
-            SetEnv = {
-              TERM = "xterm-256color";
-            };
           };
         };
       }
@@ -81,12 +69,7 @@ in
     {
       imports = [ self.commonModules.ssh-client ];
 
-      services.openssh = {
-        enable = true;
-        extraConfig = ''
-          AcceptEnv TERMINFO
-        '';
-      };
+      services.openssh.enable = true;
 
       environment.systemPackages = [ pkgs.mosh ];
     };
