@@ -10,7 +10,7 @@ if [[ ${1-} == --detach ]]; then
     shift
 fi
 
-password=$(sq decrypt /run/agenix/keepass-password)
+password=$(sq --quiet decrypt /run/agenix/keepass-password)
 
 # The password goes over stdin to keep it out of argv
 if $detach; then
