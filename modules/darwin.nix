@@ -142,6 +142,7 @@ in
             home.homeDirectory = "/Users/${ids.personal.userName}";
             programs.home-manager.enable = true;
             programs.ghostty.settings.font-size = 16;
+            programs.zellij.settings.terminal.font_size = 16;
           }
         ];
       };

@@ -69,6 +69,7 @@ in
                   "/(?i)emacs/"
                   "/(?i)ghostty/"
                   "/(?i)wezterm/"
+                  "/(?i)zellij/"
                 ];
               };
               remap = {

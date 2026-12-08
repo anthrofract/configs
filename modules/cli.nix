@@ -7,6 +7,7 @@
         self.commonModules.neovim
         self.commonModules.nushell
         self.commonModules.tmux
+        self.commonModules.zellij
       ];
 
       environment.systemPackages = [
