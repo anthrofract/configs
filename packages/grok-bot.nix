@@ -5,10 +5,10 @@
     lib.optionalAttrs (system == "x86_64-linux") {
       packages.grok-bot =
         let
-          version = "1.7.0";
+          version = "1.9.0";
           src = pkgs.fetchurl {
-            url = "https://downloads.cursor.com/grokbot/stable/6a60430c0dc190e5160df6a7fc69e7d674205e1f/linux/x64/Grok_Bot_${version}.AppImage";
-            hash = "sha256-r4ohno06SZ8G6JxKUQl3zM8Seh7Ytbuu31EIfJhyqv4=";
+            url = "https://downloads.cursor.com/grokbot/stable/fd3906fbeb1f383346b9c167b2b22d40422251d0/linux/x64/Grok_Bot_${version}.AppImage";
+            hash = "sha256-ltX6Ta9Y91kerS4QO2s+gfVXeWQidDKIz1DNc/u9UD4=";
           };
           extracted = pkgs.appimageTools.extract {
             pname = "grok-bot";

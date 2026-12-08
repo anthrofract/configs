@@ -1,15 +1,15 @@
 { lib, self, ... }:
 let
-  version = "mainnet-v1.85.2";
+  version = "mainnet-v1.85.3";
 
   platforms = {
     x86_64-linux = {
       suffix = "ubuntu-x86_64";
-      hash = "sha256-Z0zWxFsCUkK+E9cNyX4Tkk8awWHqHlvgSNKPAplMBG8=";
+      hash = "sha256-/R1xf2Qs+PXxsZpUk9F1RswNLvyRGv+FhLH1zhNThY0=";
     };
     aarch64-darwin = {
       suffix = "macos-arm64";
-      hash = "sha256-v4MLq29e1pScCrVYevmGfRmCGEs3EdjAKjqKngyhfaQ=";
+      hash = "sha256-Fp5BRLCk4L4RDlAX5fSVntZwTHmMslvwexVf69aeE94=";
     };
   };
 in
@@ -22,7 +22,7 @@ in
         owner = "MystenLabs";
         repo = "sui";
         rev = version;
-        hash = "sha256-b033M3xNqY3jv6zcgVpcu/LcULCVJIkJOGO01LIByfs=";
+        hash = "sha256-ta4seJsCLeeOxx3FvI1fMk3rCO3weTB4qm9xyqL96gY=";
       };
     in
     {
