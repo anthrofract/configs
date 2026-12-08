@@ -27,7 +27,6 @@
                 maximize = true;
                 mouse-scroll-multiplier = 1;
                 quit-after-last-window-closed = true;
-                shell-integration-features = "ssh-env,ssh-terminfo";
                 theme = "Dimidium";
                 window-padding-balance = false;
                 window-padding-color = "extend-always";
