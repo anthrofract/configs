@@ -22,12 +22,15 @@ Use this skill when the user asks to address feedback on a PR. Implement valid f
 - If feedback is incorrect, already addressed, superseded, or conflicts with established requirements, do not make an unnecessary change. Explain the reason with concrete evidence. If a requirement is genuinely ambiguous, ask rather than inventing intent.
 - Verify implemented changes with focused checks appropriate to the affected behavior and follow the repository's validation and formatting instructions. Unlike a read-only code review, this workflow implements changes and should exercise them.
 
-## Replies and permissions
+## GitHub replies
 
-1. For every thread containing feedback, provide its link and a short, paste-ready reply:
+1. For every thread containing feedback, give me its link and a short, paste-ready reply to post on GitHub:
    - If fixed, explain how the change addresses the concern.
    - If no change was made, explain why, supported by the code or requirements.
    - If blocked or only partially addressed, state what remains and what is needed to finish.
-2. Keep replies concise, conversational, and specific. Do not claim local fixes have been committed, pushed, or published.
+2. Keep GitHub replies concise, conversational, and specific. In them, keep their contents relevant to the GitHub reviewers, do not claim local fixes have been committed, pushed, or published, do not mention routine verification such as tests passing.
 3. Do not post replies unless explicitly asked. When asked, post each reply to its corresponding thread or comment using the `gh` CLI. Do not resolve threads unless explicitly asked; addressing feedback does not authorize thread resolution.
-4. Apart from `jj describe` on `@`, do not run any jj command that modifies repository state unless specifically asked. This includes `jj git fetch`, `jj new`, bookmark creation or movement, rebasing, and `jj git push`. The request to address feedback authorizes source edits, not these repository operations. Read-only jj inspection is allowed. Do not use Git or another tool to bypass this restriction.
+
+## Repository permissions
+
+Apart from `jj describe` on `@`, do not run any jj command that modifies repository state unless specifically asked. This includes `jj git fetch`, `jj new`, bookmark creation or movement, rebasing, and `jj git push`. The request to address feedback authorizes source edits, not these repository operations. Read-only jj inspection is allowed. Do not use Git or another tool to bypass this restriction.
