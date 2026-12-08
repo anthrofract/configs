@@ -1,36 +1,38 @@
-{ inputs, ... }:
+{ self, inputs, ... }:
 {
   flake.commonModules.agents =
+    { pkgs, latestPkgs, ... }:
     {
-      pkgs,
-      lib,
-      latestPkgs,
-      hostName,
-      ...
-    }:
-    let
-      # Drops the rule that every reply to a code change must report the checks it ran. Links the
-      # built package and rewrites only the bundle, so omp isn't rebuilt.
-      omp = pkgs.runCommand "omp-${latestPkgs.omp.version}" { meta.mainProgram = "omp"; } ''
-        cp -rs ${latestPkgs.omp}/. $out
-        chmod -R u+w $out
-        cli=$out/lib/omp/packages/coding-agent/dist/cli.js
-        rm $cli
-        substitute ${latestPkgs.omp}/lib/omp/packages/coding-agent/dist/cli.js $cli \
-          --replace-fail ${lib.escapeShellArg "\n- A reply to a code change MUST name the checks you ran after your last edit, and their results. None? You are not done: run them, then reply."} ""
-        rm $out/bin/omp
-        substitute ${latestPkgs.omp}/bin/omp $out/bin/omp --replace-fail ${latestPkgs.omp} $out
-        chmod +x $out/bin/omp
-      '';
-    in
-    {
+      imports = [ self.commonModules.omp ];
+
       environment.systemPackages = [
         latestPkgs.antigravity-cli
         latestPkgs.claude-code
         latestPkgs.codex
         inputs.autolith.packages.${pkgs.stdenv.hostPlatform.system}.default
-        omp
       ];
+    };
+
+  flake.commonModules.omp =
+    {
+      pkgs,
+      lib,
+      hostName,
+      ...
+    }:
+    {
+      imports = [ inputs.omp.nixosModules.default ];
+
+      programs.omp = {
+        enable = true;
+        # Drops the rule that every reply to a code change must report the checks it ran
+        package = inputs.omp.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
+          postPatch = ''
+            substituteInPlace packages/coding-agent/src/prompts/system/project-prompt.md \
+              --replace-fail ${lib.escapeShellArg "\n- A reply to a code change MUST name the checks you ran after your last edit, and their results. None? You are not done: run them, then reply."} ""
+          '';
+        };
+      };
 
       home-manager.sharedModules = [
         {
@@ -38,13 +40,13 @@
             pkgs.runCommand "reviewer-secondary.md" { }
               ''
                 substitute \
-                  ${latestPkgs.omp.src}/packages/coding-agent/src/prompts/agents/reviewer.md \
+                  ${inputs.omp}/packages/coding-agent/src/prompts/agents/reviewer.md \
                   "$out" \
                   --replace-fail 'name: reviewer' 'name: reviewer-secondary' \
                   --replace-fail 'model: "@slow"' 'model: openai-codex/gpt-6.2-astra:high'
               '';
           home.file.".omp/agent/SYSTEM_TEMPLATE.md".source = pkgs.runCommand "omp-system-template.md" { } ''
-            substitute ${latestPkgs.omp.src}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \
+            substitute ${inputs.omp}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \
               --replace-fail '⁂ Runtime' ${lib.escapeShellArg "⁂ Runtime\n# Host\nHostname: ${hostName}"}
           '';
           home.file.".omp/agent/skills/socratic-tutor".source =

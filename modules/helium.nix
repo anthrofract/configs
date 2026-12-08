@@ -97,14 +97,14 @@ let
 in
 {
   flake.commonModules.helium =
-    { pkgs, latestPkgs, ... }:
+    { config, pkgs, ... }:
     {
       home-manager.sharedModules = [
         (
           { lib, ... }:
           {
             home.file.".omp/browser-relay/extension" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-              source = ompBrowserRelayExtensionFor pkgs latestPkgs.omp;
+              source = ompBrowserRelayExtensionFor pkgs config.programs.omp.package;
               recursive = true;
               force = true;
             };
@@ -136,9 +136,9 @@ in
 
   flake.nixosModules.helium =
     {
+      config,
       pkgs,
       lib,
-      latestPkgs,
       ...
     }:
     {
@@ -161,7 +161,7 @@ in
         description = "omp browser native messaging host";
         # Like omp's own launcher, keeps the origin arguments Chrome passes away from the omp CLI.
         path = pkgs.writeShellScript "omp-native-host" ''
-          exec ${lib.getExe latestPkgs.omp} browser-relay native-host
+          exec ${lib.getExe config.programs.omp.package} browser-relay native-host
         '';
         type = "stdio";
         allowed_origins = [ "chrome-extension://${ompBrowserRelayExtensionId}/" ];
