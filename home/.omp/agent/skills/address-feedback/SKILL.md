@@ -20,12 +20,12 @@ Use this skill when the user asks to address feedback on a PR. Implement valid f
 - Thoroughly check each claim against source before editing. Trace relevant callers, consumers, invariants, guards, and dependency behavior. Establish the actual trigger and consequence for bug reports, or the concrete benefit and consistency with repository conventions for proposed improvements. Do not accept feedback merely because a reviewer asserted it.
 - If the feedback is valid and still applies, implement the smallest complete change addressing its root cause. Update affected callers and documentation as appropriate, reuse existing patterns, and preserve unrelated work. If several threads describe the same issue, make one coherent fix and account for each thread in the replies.
 - If feedback is incorrect, already addressed, superseded, or conflicts with established requirements, do not make an unnecessary change. Explain the reason with concrete evidence. If a requirement is genuinely ambiguous, ask rather than inventing intent.
-- Verify implemented changes with focused checks appropriate to the affected behavior and follow the repository's validation and formatting instructions. Unlike a read-only code review, this workflow implements changes and should exercise them. Report exactly what was verified and any remaining limits.
+- Verify implemented changes with focused checks appropriate to the affected behavior and follow the repository's validation and formatting instructions. Unlike a read-only code review, this workflow implements changes and should exercise them.
 
 ## Replies and permissions
 
 1. For every thread containing feedback, provide its link and a short, paste-ready reply:
-   - If fixed, explain how the change addresses the concern and mention relevant verification where useful.
+   - If fixed, explain how the change addresses the concern.
    - If no change was made, explain why, supported by the code or requirements.
    - If blocked or only partially addressed, state what remains and what is needed to finish.
 2. Keep replies concise, conversational, and specific. Do not claim local fixes have been committed, pushed, or published.

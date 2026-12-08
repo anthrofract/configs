@@ -37,7 +37,6 @@ Use this short format after completing a task:
 
 **Completed task N/T — Task title**
 **Changed:** Brief description of what was implemented.
-**Verification:** Checks performed and their results or limits.
 **Unexpected:** Unexpected findings or deviations, or “None.”
 **Next: Task M/T — Next task title.** Waiting for your review and authorization to continue.
 
@@ -45,4 +44,4 @@ Here, N is the completed task number, M is the next task number, and T is the to
 
 **Next:** None — all T/T tasks complete. Waiting for your review.
 
-For review fixes, identify the same task N/T and summarize the fixes and verification; do not imply advancement to another task. If blocked, label the handoff as blocked rather than completed and name the missing prerequisite.
+For review fixes, identify the same task N/T and summarize the fixes; do not imply advancement to another task. If blocked, label the handoff as blocked rather than completed and name the missing prerequisite.
