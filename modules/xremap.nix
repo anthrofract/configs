@@ -68,6 +68,7 @@ in
                 not = [
                   "/(?i)emacs/"
                   "/(?i)ghostty/"
+                  "/(?i)wezterm/"
                 ];
               };
               remap = {

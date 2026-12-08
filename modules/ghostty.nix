@@ -23,6 +23,8 @@
                 # custom-shader = "${./ghostty/cursor-smear.glsl}";
                 font-family = "JetBrains Mono NL";
                 font-size = lib.mkDefault 13;
+                font-style-bold = "ExtraBold";
+                font-style-bold-italic = "ExtraBold Italic";
                 initial-command = lib.mkDefault "${pkgs.nushell}/bin/nu -il -c \"~/projects/sesh/default/target/release/sesh open configs\"";
                 maximize = true;
                 mouse-scroll-multiplier = 1;
