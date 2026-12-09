@@ -99,8 +99,7 @@
     };
 
     omp = {
-      # Later commits add the e2b dependency without regenerating nix/bun.nix
-      url = "github:can1357/oh-my-pi/22daebdb293ad10904e2756776cd659c79128bbb";
+      url = "github:can1357/oh-my-pi/v19.4.10";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
