@@ -48,7 +48,8 @@
           "enabled": true,
           "focusedWindowSize": 1,
           "focusedWindowShowIcon": true,
-          "focusedWindowShowAppName": true
+          "focusedWindowShowAppName": true,
+          "background": false
         }
       ],
       "centerWidgets": [],
@@ -118,7 +119,8 @@
           "id": "systemTray",
           "enabled": true,
           "trayUseInlineExpansion": false,
-          "trayIconSpacing": 2
+          "trayIconSpacing": 2,
+          "background": false
         },
         {
           "id": "battery",
@@ -127,7 +129,8 @@
         {
           "id": "controlCenterButton",
           "enabled": true,
-          "showBatteryIcon": true
+          "showBatteryIcon": true,
+          "background": false
         },
         {
           "id": "weather",
