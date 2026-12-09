@@ -32,27 +32,27 @@
                 "Ctrl Shift _"
                 "Super -"
               ];
-              # Dimidium with a white cursor
+              # GruvboxDarkHardCVD
               theme = {
-                foreground = "#bab7b6";
-                background = "#141414";
-                cursor = "#ffffff";
-                black = "#000000";
-                red = "#cf494c";
-                green = "#60b442";
-                yellow = "#db9c11";
-                blue = "#0575d8";
-                magenta = "#af5ed2";
-                cyan = "#1db6bb";
-                white = "#bab7b6";
-                bright_black = "#817e7e";
+                foreground = "#ebdbb2";
+                background = "#161616";
+                cursor = "#ebdbb2";
+                black = "#161616";
+                red = "#cf4a40";
+                green = "#75a255";
+                yellow = "#f1b63e";
+                blue = "#458588";
+                magenta = "#b16286";
+                cyan = "#44b6b9";
+                white = "#a89984";
+                bright_black = "#928374";
                 bright_red = "#ff643b";
-                bright_green = "#37e57b";
-                bright_yellow = "#fccd1a";
-                bright_blue = "#688dfd";
-                bright_magenta = "#ed6fe9";
-                bright_cyan = "#32e0fb";
-                bright_white = "#dee3e4";
+                bright_green = "#a1be6c";
+                bright_yellow = "#ffd25b";
+                bright_blue = "#83a598";
+                bright_magenta = "#d3869b";
+                bright_cyan = "#60d3d6";
+                bright_white = "#ebdbb2";
               };
             };
           };

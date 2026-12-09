@@ -49,7 +49,7 @@
           {
             programs.bat = {
               enable = true;
-              config.theme = "Solarized (dark)";
+              config.theme = "ansi";
             };
 
             programs.helix.enable = true;
@@ -62,12 +62,12 @@
                 "--gutter=' '"
               ];
               colors = {
-                "bg+" = "#30363F";
-                "fg+" = "white";
+                "bg+" = "#322d2a";
+                "fg+" = "#ebdbb2";
                 gutter = "-1";
-                hl = "#C98E56";
-                "hl+" = "#C98E56";
-                pointer = "#C98E56";
+                hl = "#ffd25b";
+                "hl+" = "#ffd25b";
+                pointer = "#ffd25b";
               };
             };
           }

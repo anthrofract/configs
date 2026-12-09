@@ -70,27 +70,27 @@
                 set-option -s theme terminal
                 set-option -g cursor-style blinking-block
                 set-option -g status-position bottom
-                set-option -g status-style bg="#2e2e2e",fg="#dee3e4"
+                set-option -g status-style bg="#322d2a",fg="#ebdbb2"
 
-                set-option -g window-status-style bg="#2e2e2e",fg="#a09d9c"
+                set-option -g window-status-style bg="#322d2a",fg="#928374"
                 set-option -g window-status-format " #{window_index}:#W#F"
 
-                set-option -g window-status-current-style bg="#2e2e2e",fg="#dee3e4"
+                set-option -g window-status-current-style bg="#322d2a",fg="#ebdbb2"
                 set-option -g window-status-current-format " (#W#{?#{==:#F,*},,#F})"
 
-                set-option -g mode-style bg="#dee3e4",fg="#2e2e2e",bold
-                set-option -g message-style bg="#dee3e4",fg="#2e2e2e"
-                set-option -g message-command-style bg="#dee3e4",fg="#2e2e2e"
+                set-option -g mode-style bg="#ebdbb2",fg="#322d2a",bold
+                set-option -g message-style bg="#ebdbb2",fg="#322d2a"
+                set-option -g message-command-style bg="#ebdbb2",fg="#322d2a"
 
-                set-option -g pane-active-border-style fg="colour242"
-                set-option -g pane-border-style fg="colour242"
+                set-option -g pane-active-border-style fg="#665c54"
+                set-option -g pane-border-style fg="#665c54"
                 set-option -g popup-style default
-                set-option -g popup-border-style fg="colour242"
+                set-option -g popup-border-style fg="#665c54"
 
                 set-option -g status-right-length 50
                 set-option -g status-left-length 50
-                set-option -g status-left "#[bg=#2e2e2e,fg=#dee3e4] [#{session_name}] "
-                set-option -g status-right "#H #{?#{==:#{pane_mode},copy-mode},#[bg=#dee3e4]#[fg=black],}#{?client_prefix,#[bg=green]#[fg=black]  ,  }"
+                set-option -g status-left "#[bg=#322d2a,fg=#ebdbb2] [#{session_name}] "
+                set-option -g status-right "#H #{?#{==:#{pane_mode},copy-mode},#[bg=#ebdbb2]#[fg=black],}#{?client_prefix,#[bg=green]#[fg=black]  ,  }"
 
                 set-environment -g TIMG_PIXELATION kitty
               '';

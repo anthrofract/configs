@@ -15,7 +15,7 @@ modelRoles:
 advisor:
   enabled: false
 theme:
-  dark: bamboo
+  dark: GruvboxDarkHardCVD
 colorBlindMode: false
 statusLine:
   preset: custom

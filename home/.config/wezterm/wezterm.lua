@@ -22,7 +22,7 @@ local function set_var(name, value)
 end
 
 local pick_theme = wezterm.action_callback(function(window, pane)
-  local names = { "Dimidium" }
+  local names = { "Dimidium", "GruvboxDarkHardCVD" }
   for name in pairs(wezterm.color.get_builtin_schemes()) do
     table.insert(names, name)
   end
@@ -62,7 +62,7 @@ return {
   window_close_confirmation = "NeverPrompt",
   window_padding = { left = "2pt", right = "2pt", top = "2pt", bottom = 0 },
 
-  color_scheme = "Dimidium",
+  color_scheme = "GruvboxDarkHardCVD",
   color_schemes = {
     -- With a white cursor
     Dimidium = {
@@ -75,6 +75,18 @@ return {
       selection_fg = "#141414",
       ansi = { "#000000", "#cf494c", "#60b442", "#db9c11", "#0575d8", "#af5ed2", "#1db6bb", "#bab7b6" },
       brights = { "#817e7e", "#ff643b", "#37e57b", "#fccd1a", "#688dfd", "#ed6fe9", "#32e0fb", "#dee3e4" },
+    },
+    -- GruvboxDarkHard with brighter reds and green, yellow, and cyan separated for red-green colorblindness
+    GruvboxDarkHardCVD = {
+      foreground = "#ebdbb2",
+      background = "#161616",
+      cursor_bg = "#ebdbb2",
+      cursor_border = "#ebdbb2",
+      cursor_fg = "#161616",
+      selection_bg = "#665c54",
+      selection_fg = "#ebdbb2",
+      ansi = { "#161616", "#cf4a40", "#75a255", "#f1b63e", "#458588", "#b16286", "#44b6b9", "#a89984" },
+      brights = { "#928374", "#ff643b", "#a1be6c", "#ffd25b", "#83a598", "#d3869b", "#60d3d6", "#ebdbb2" },
     },
   },
 

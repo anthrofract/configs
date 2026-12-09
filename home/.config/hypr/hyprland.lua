@@ -2,8 +2,8 @@
 
 hl.monitor({ output = "", mode = "highrr", position = "auto", scale = "auto" })
 
-local activeColor = "rgb(42474e)"
-local inactiveColor = "rgb(272a2f)"
+local activeColor = "rgb(665c54)"
+local inactiveColor = "rgb(322d2a)"
 
 hl.config({
   general = {

@@ -24,6 +24,67 @@
         inputs.nixvim.homeModules.nixvim
         (
           { pkgs, ... }:
+          let
+            toLua = inputs.nixvim.lib.nixvim.toLuaObject;
+            diffHighlights = {
+              DiffAdd.bg = "#202d07";
+              DiffDelete.bg = "#621e22";
+            };
+            bamboo = {
+              colors.bg0 = "#1d1e1b";
+              highlights = diffHighlights // {
+                "@comment".fg = "#838781";
+                Comment.fg = "#838781";
+                CursorLine.bg = "#272924";
+                StatusLine.bg = "#2b2d28";
+                StatusLineNC.bg = "#2b2d28";
+                Visual.bg = "#363931";
+                RenderMarkdownCodeInline.bg = "#1d1e1b";
+              };
+            };
+            # Bamboo with the GruvboxDarkHardCVD terminal palette
+            gruvboxDarkHardCVD = {
+              colors = {
+                contrast = "#0c0a09";
+                bg0 = "#1b1b1b";
+                bg1 = "#322d2a";
+                bg2 = "#3a3430";
+                bg3 = "#403833";
+                bg_d = "#181513";
+                bg_blue = "#8caea1";
+                bg_yellow = "#e9d29b";
+                fg = "#ebdbb2";
+                purple = "#b16286";
+                bright_purple = "#d3869b";
+                green = "#75a255";
+                orange = "#ff643b";
+                blue = "#83a598";
+                light_blue = "#9cc1b3";
+                yellow = "#ffd25b";
+                cyan = "#60d3d6";
+                red = "#cf4a40";
+                coral = "#e9a996";
+                grey = "#665c54";
+                light_grey = "#928374";
+              };
+              highlights = diffHighlights // {
+                "@comment".fg = "#928374";
+                Comment.fg = "#928374";
+                CursorLine.bg = "#241f1c";
+                StatusLine.bg = "#322d2a";
+                StatusLineNC.bg = "#322d2a";
+                Visual.bg = "#403833";
+                RenderMarkdownCodeInline.bg = "#1b1b1b";
+              };
+            };
+            # Bamboo reads its overrides from vim.g.bamboo_config on every load
+            setBambooColors = variant: ''
+              local cfg = vim.g.bamboo_config
+              cfg.colors = ${toLua variant.colors}
+              cfg.highlights = ${toLua variant.highlights}
+              vim.g.bamboo_config = cfg
+            '';
+          in
           {
             programs.nixvim = {
               enable = true;
@@ -70,22 +131,27 @@
                 winborder = "single";
               };
 
+              colorscheme = "GruvboxDarkHardCVD";
               colorschemes.bamboo = {
                 enable = true;
-                settings = {
-                  colors.bg0 = "#1d1e1b";
-                  highlights = {
-                    "@comment".fg = "#838781";
-                    Comment.fg = "#838781";
-                    CursorLine.bg = "#272924";
-                    DiffAdd.bg = "#202d07";
-                    DiffDelete.bg = "#621e22";
-                    StatusLine.bg = "#2b2d28";
-                    StatusLineNC.bg = "#2b2d28";
-                    Visual.bg = "#363931";
-                    RenderMarkdownCodeInline.bg = "#1d1e1b";
-                  };
-                };
+                settings = bamboo;
+              };
+
+              extraFiles = {
+                "colors/GruvboxDarkHardCVD.lua".text = ''
+                  for name in pairs(package.loaded) do
+                    if name:match("bamboo") then
+                      package.loaded[name] = nil
+                    end
+                  end
+                  ${setBambooColors gruvboxDarkHardCVD}
+                  vim.o.background = "dark"
+                  require("bamboo").colorscheme()
+                  vim.g.colors_name = "GruvboxDarkHardCVD"
+                '';
+                "lua/lualine/themes/GruvboxDarkHardCVD.lua".text = ''
+                  return require("lualine.themes.bamboo")
+                '';
               };
 
               userCommands.Diff = {
@@ -138,6 +204,16 @@
                     end
                   '';
                   desc = "Detach LSPs from CodeDiff virtual buffers";
+                }
+                {
+                  event = "ColorSchemePre";
+                  pattern = "bamboo*";
+                  callback.__raw = ''
+                    function()
+                      ${setBambooColors bamboo}
+                    end
+                  '';
+                  desc = "Restore bamboo colors after GruvboxDarkHardCVD";
                 }
               ];
             };

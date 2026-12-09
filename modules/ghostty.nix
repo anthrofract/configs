@@ -19,7 +19,6 @@
               enableNushellIntegration = true;
               settings = {
                 confirm-close-surface = false;
-                cursor-color = "#ffffff";
                 # custom-shader = "${./ghostty/cursor-smear.glsl}";
                 font-family = "JetBrains Mono NL";
                 font-size = lib.mkDefault 13;
@@ -29,7 +28,7 @@
                 maximize = true;
                 mouse-scroll-multiplier = 1;
                 quit-after-last-window-closed = true;
-                theme = "Dimidium";
+                theme = "GruvboxDarkHardCVD";
                 window-padding-balance = false;
                 window-padding-color = "extend-always";
                 window-padding-x = 2;
@@ -45,6 +44,33 @@
                   ''super+right=text:\x0c''
                   ''super+\=text:\x1c''
                   ''super+s=text:\x1bS''
+                ];
+              };
+              # GruvboxDarkHard with brighter reds and green, yellow, and cyan separated for red-green colorblindness
+              themes.GruvboxDarkHardCVD = {
+                background = "#161616";
+                foreground = "#ebdbb2";
+                cursor-color = "#ebdbb2";
+                cursor-text = "#161616";
+                selection-background = "#665c54";
+                selection-foreground = "#ebdbb2";
+                palette = [
+                  "0=#161616"
+                  "1=#cf4a40"
+                  "2=#75a255"
+                  "3=#f1b63e"
+                  "4=#458588"
+                  "5=#b16286"
+                  "6=#44b6b9"
+                  "7=#a89984"
+                  "8=#928374"
+                  "9=#ff643b"
+                  "10=#a1be6c"
+                  "11=#ffd25b"
+                  "12=#83a598"
+                  "13=#d3869b"
+                  "14=#60d3d6"
+                  "15=#ebdbb2"
                 ];
               };
             };
