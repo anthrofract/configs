@@ -39,7 +39,6 @@ in
       nixpkgs.hostPlatform = "aarch64-darwin";
 
       environment.systemPackages = [
-        latestPkgs.zed-editor
         pkgs.google-chrome
         pkgs.meetingbar
         pkgs.obsidian
