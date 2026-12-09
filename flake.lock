@@ -546,11 +546,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796688783,
-        "narHash": "sha256-+3aZh0xKsC7duMceUs1v5bUkSM5qfmn6TCgK8dSr8Rg=",
+        "lastModified": 1796842601,
+        "narHash": "sha256-r+9jVWxNPEZBZ1pVE8cvJG6i7CbM5Z4SxaVU7OdtbTA=",
         "owner": "anthrofract",
         "repo": "majjit",
-        "rev": "7f2bf7bbf20c80fee1f648d1c5deedd947683dac",
+        "rev": "9250de9fb000af85e6612a090df76f00ea5769bb",
         "type": "github"
       },
       "original": {
