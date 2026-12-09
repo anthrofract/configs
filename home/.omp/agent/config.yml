@@ -1,22 +1,52 @@
+# Models & context
+modelRoles:
+  default: google-ai-ultra/gemini-4-neon:high
+  plan: "@default"
+  task: anthropic/claude-opus-5-5:high
+  slow: anthropic/claude-fable-5-2:high
+  smol: google-ai-ultra/gemini-4-hydrogen:medium
+  tiny: google-ai-ultra/gemini-3.5-flash-lite:minimal
+  vision: "@default"
+  web: web/keenable
+extendedContext: true
+compaction:
+  enabled: false
+  thresholdPercent: 80
 disabledProviders:
   - opencode
-setupVersion: 3
-shellPath: /etc/nu-with-config/nu
+
+# Agent & workflow
 personality: none
-modelRoles:
-  default: anthropic/claude-opus-5-5:high
-  slow: anthropic/claude-fable-5-2:high
-  plan: anthropic/claude-opus-5-5:high
-  task: anthropic/claude-opus-5-5:high
-  vision: "@default"
-  smol: anthropic/claude-sonnet-5-5:medium
-  tiny: anthropic/claude-haiku-5-5:low
-  web: web/keenable
-advisor:
+task:
+  eager: preferred
+  agentModelOverrides:
+    security-reviewer: openai-codex/gpt-6.2-astra:max
+todo:
+  reminders: false
+ttsr:
+  builtinRules: false
+commit:
   enabled: false
+recap:
+  enabled: false
+
+# Tools & integrations
+shellPath: /etc/nu-with-config/nu
+bash:
+  direnv: "off"
+tools:
+  commands: false
+mcp:
+  evalNamespaces: true
+browser:
+  relay: true
+
+# UI & display
 theme:
   dark: GruvboxDarkHardCVD
-colorBlindMode: false
+symbolPreset: nerd
+composer:
+  shape: pi
 statusLine:
   preset: custom
   separator: powerline-thin
@@ -38,66 +68,22 @@ statusLine:
       abbreviate: true
       maxLength: 40
       stripWorkPrefix: true
-commit:
-  enabled: false
-composer:
-  shape: pi
 display:
-  shimmer: classic
   showTurnTime: true
   showTokenUsage: true
   shellVisualization: false
-bash:
-  direnv: "off"
-edit:
-  blackbox:
-    enabled: false
-  mode: hashline
-symbolPreset: nerd
-terminal:
-  showProgress: false
+hideThinkingBlock: true
 tui:
   screen: fullscreen
   scrollbar: false
-  completeScrollback: true
-  textSizing: false
-  tight: false
-task:
-  agentModelOverrides:
-    security-reviewer: openai-codex/gpt-6.2-astra:max
-  showResolvedModelBadge: false
-  eager: preferred
 doubleEscapeAction: tree
 treeFilterMode: no-tools
+
+# Startup & meta
+setupVersion: 3
+startup:
+  checkUpdate: false
 marketplace:
   autoUpdate: "off"
-git:
-  enabled: true
-branchSummary:
-  enabled: false
-recap:
-  enabled: false
-todo:
-  reminders: false
-model:
-  loopGuard:
-    toolCallReminder: false
-startup:
-  quiet: false
-  showSplash: false
-  checkUpdate: false
 dev:
   autoqa: false
-compaction:
-  thresholdPercent: 80
-  enabled: false
-hideThinkingBlock: true
-extendedContext: true
-browser:
-  relay: true
-ttsr:
-  builtinRules: false
-tools:
-  commands: false
-mcp:
-  evalNamespaces: true
