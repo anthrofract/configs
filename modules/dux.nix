@@ -9,13 +9,19 @@
     }:
     let
       sessionTarget = "wayland-session-xdg-autostart@hyprland.desktop.target";
+      dmsPackage = inputs.dux-shell.packages.${pkgs.stdenv.hostPlatform.system}.dms-shell;
+      # Delay slightly so the launcher modal finishes closing before the screen is captured
+      dmsScreenshot = pkgs.writeShellScript "dms-screenshot-launcher" ''
+        ${lib.getExe' pkgs.coreutils "sleep"} 0.2
+        exec ${lib.getExe' dmsPackage "dms"} screenshot "$@"
+      '';
     in
     {
       imports = [ inputs.dux-calendar.nixosModules.default ];
 
       programs.dux-shell = {
         enable = true;
-        package = inputs.dux-shell.packages.${pkgs.stdenv.hostPlatform.system}.dms-shell;
+        package = dmsPackage;
         systemd.target = sessionTarget;
         excludePackages = [ pkgs.matugen ];
         plugins = {
@@ -40,6 +46,38 @@
             src = inputs.dms-dankcalendar;
             # Join opens links through `dms open`, which always shows the browser picker
             patches = [ ./dux/dank-calendar-agenda-xdg-open.patch ];
+          };
+
+          xdg.desktopEntries.dms-screenshot = {
+            name = "Screenshot";
+            comment = "Capture a screenshot with Dux";
+            icon = "accessories-screenshot-tool";
+            exec = "${dmsScreenshot}";
+            categories = [ "Utility" ];
+            startupNotify = false;
+            settings.Keywords = "screenshot;screen shot;capture;snip;screen;region;scroll;annotate;";
+            actions = {
+              full = {
+                name = "Capture Fullscreen";
+                exec = "${dmsScreenshot} full";
+              };
+              window = {
+                name = "Capture Focused Window";
+                exec = "${dmsScreenshot} window";
+              };
+              all = {
+                name = "Capture All Screens";
+                exec = "${dmsScreenshot} all";
+              };
+              scroll = {
+                name = "Capture Scrolling Region";
+                exec = "${dmsScreenshot} scroll";
+              };
+              draw = {
+                name = "Capture and Annotate";
+                exec = "${dmsScreenshot} draw";
+              };
+            };
           };
         }
       ];
