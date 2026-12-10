@@ -320,6 +320,10 @@
                 lazydev.enable = true;
                 lz-n.enable = true;
                 mini-bufremove.enable = true;
+                mini-icons = {
+                  enable = true;
+                  mockDevIcons = true;
+                };
                 neogit.enable = true;
                 nvim-autopairs = {
                   enable = true;
@@ -407,13 +411,6 @@
                   settings.select = {
                     enable = true;
                     lookahead = true;
-                  };
-                };
-                web-devicons = {
-                  enable = true;
-                  lazyLoad = {
-                    enable = true;
-                    settings.event = [ "DeferredUIEnter" ];
                   };
                 };
               };
