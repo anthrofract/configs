@@ -78,6 +78,7 @@ statusLine:
 display:
   showTurnTime: true
   showTokenUsage: true
+  stepSummaries: true
   shellVisualization: false
 hideThinkingBlock: true
 tui:
