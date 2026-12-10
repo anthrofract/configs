@@ -1,14 +1,21 @@
-roots = ["~/work", "~/repos", "~/projects"]
+repo_roots = ["~/work", "~/repos", "~/projects"]
+non_repo_dirs = ["~/scratch", "~/notes"]
 shell = "nu"
 
-[[windows]]
+[[repo_windows]]
 panes = [{ command = "nvim" }]
 
-[[windows]]
+[[repo_windows]]
 panes = [
   { command = "majjit" },
   { agent = { command = "omp", prompt_command = "omp $env.SESH_PROMPT" } },
 ]
 
-[[windows]]
+[[repo_windows]]
 panes = [{}, {}]
+
+[[dir_windows]]
+panes = [
+  { command = "nvim" },
+  { agent = { command = "omp", prompt_command = "omp $env.SESH_PROMPT" } },
+]

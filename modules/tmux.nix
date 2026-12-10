@@ -52,7 +52,7 @@
                 bind-key _ split-window -vb -c "#{pane_current_path}"
 
                 bind-key o display-popup -w 66% -h 66% -E "${pkgs.nushell}/bin/nu -l -c '~/projects/sesh/default/target/release/sesh tui'"
-                bind-key a run-shell "${pkgs.nushell}/bin/nu -l -c 'tms ~/scratch'"
+                bind-key a run-shell "${pkgs.nushell}/bin/nu -l -c '~/projects/sesh/default/target/release/sesh open scratch'"
 
                 bind-key r source-file ~/.config/tmux/tmux.conf
                 bind-key Space switch-client -l
