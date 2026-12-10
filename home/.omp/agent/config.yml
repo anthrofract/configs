@@ -14,6 +14,13 @@ compaction:
   thresholdPercent: 80
 disabledProviders:
   - opencode
+claudeResets:
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
+  autoRedeemFable: "yes"
+codexResets:
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
 
 # Agent & workflow
 personality: none
