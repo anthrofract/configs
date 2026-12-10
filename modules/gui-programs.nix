@@ -54,7 +54,6 @@
               pkgs.transmission_4-qt
               pkgs.vscodium-fhs
               pkgs.wezterm
-              self.packages.${pkgs.stdenv.hostPlatform.system}.grok-bot
             ];
 
             systemd.user.services.tailscale-systray = {
