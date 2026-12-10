@@ -1,11 +1,11 @@
 # Models & context
 modelRoles:
-  default: google-ai-ultra/gemini-4-neon:high
+  default: openai-codex/gpt-6.2-astra:high
   plan: "@default"
   task: anthropic/claude-opus-5-5:high
   slow: anthropic/claude-fable-5-2:high
-  smol: google-ai-ultra/gemini-4-hydrogen:medium
-  tiny: google-ai-ultra/gemini-3.5-flash-lite:minimal
+  smol: openai-codex/gpt-6.2-sol:medium
+  tiny: openai-codex/gpt-6-luna:low
   vision: "@default"
   web: web/keenable
 extendedContext: true
