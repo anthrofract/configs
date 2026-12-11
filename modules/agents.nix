@@ -43,7 +43,7 @@
                   ${inputs.omp}/packages/coding-agent/src/prompts/agents/reviewer.md \
                   "$out" \
                   --replace-fail 'name: reviewer' 'name: reviewer-secondary' \
-                  --replace-fail 'model: "@slow"' 'model: openai-codex/gpt-6.2-astra:high'
+                  --replace-fail 'model: "@slow"' 'model: openai-codex/gpt-6.3-astra:high'
               '';
           home.file.".omp/agent/SYSTEM_TEMPLATE.md".source = pkgs.runCommand "omp-system-template.md" { } ''
             substitute ${inputs.omp}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \

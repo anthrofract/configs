@@ -1,6 +1,6 @@
 # Models & context
 modelRoles:
-  default: openai-codex/gpt-6.2-astra:high
+  default: openai-codex/gpt-6.3-astra:high
   plan: "@default"
   task: anthropic/claude-opus-5-5:high
   slow: anthropic/claude-fable-5-2:high
@@ -27,7 +27,7 @@ personality: none
 task:
   eager: preferred
   agentModelOverrides:
-    security-reviewer: openai-codex/gpt-6.2-astra:max
+    security-reviewer: openai-codex/gpt-6.3-astra:max
 todo:
   reminders: false
 ttsr:
