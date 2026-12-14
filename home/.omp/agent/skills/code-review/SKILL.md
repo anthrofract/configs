@@ -46,14 +46,13 @@ Run this workflow directly rather than through OMP's built-in `/review` command,
 
 Order findings by impact using the reviewers' P0–P3 priority scale: start from the priorities they assigned, adjust them to match what your verification showed, and place findings from your own analysis on the same scale. Distinguish correctness or security issues from optional maintainability improvements. Consolidate findings with the same root cause unless they require different fixes. If there are no actionable findings, say so without inventing suggestions.
 
-1. For PRs, start with a link to the PR page, then a summary, followed by findings. Write the summary for a reader who knows the language but not this area of the codebase. Cover, in order:
+1. For PRs, start with a link to the PR page, then a a brief diff-size line, (e.g. `Diff: +120 / −45 lines`, measured over the exact base-to-head diff reviewed), then a summary, followed by findings. Write the summary for a reader who knows the language but not this area of the codebase. Cover, in order:
    - **Purpose**: the problem or requirement the change addresses and why it matters, from the PR description or linked issues. Say so if the motivation is unclear.
    - **Background**: the subsystems, data flow, and domain concepts needed to understand the change. Explain what each relevant component is responsible for and how it relates to the others before describing what changed. Define project-specific terms and abbreviations on first use.
    - **What changed**: walk through the change by behavior or data flow, not file by file. Describe behavior before and after, including changes to public interfaces, configuration, or data formats. Use file paths to point the reader at code; do not rely on them as the explanation.
    - **Where to look**: the parts that carry the most risk or need the most careful reading, and why.
 
    Scale the length to the change: a few sentences for trivial changes, several paragraphs for changes that span subsystems. Use a short mermaid diagram when a flow or interaction among several components is easier to see than to read.
-   Include a brief diff-size line in the summary, e.g. `Diff: +120 / −45 lines`, measured over the exact base-to-head diff reviewed.
 2. For each finding:
    - Label it with its priority (P0–P3).
    - Explain the issue briefly for a reader unfamiliar with the changed code.
