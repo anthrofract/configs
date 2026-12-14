@@ -76,8 +76,18 @@ statusLine:
       maxLength: 40
       stripWorkPrefix: true
 display:
-  showTurnTime: true
-  showTokenUsage: true
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.delta
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
   stepSummaries: true
   shellVisualization: false
 hideThinkingBlock: true
