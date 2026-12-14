@@ -1,0 +1,13 @@
+{
+  "theme": "System",
+  "cursor": {
+    "trail": "warp"
+  },
+  "bell_ripple": true,
+  "crt_power_off": true,
+  "font_size": 17,
+  "font_family": "JetBrains Mono NL",
+  "font_family_bold": "JetBrains Mono NL ExtraBold",
+  "font_family_bold_italic": "JetBrains Mono NL ExtraBold Italic",
+  "surface_chat": "Spine"
+}

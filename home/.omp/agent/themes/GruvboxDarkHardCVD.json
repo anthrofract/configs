@@ -96,6 +96,28 @@
     "statusLineSubagents": "brightPurple",
     "pythonMode": "blue"
   },
+  "terminal": {
+    "background": "#161616",
+    "foreground": "#ebdbb2",
+    "ansi": [
+      "#161616",
+      "#cf4a40",
+      "#75a255",
+      "#f1b63e",
+      "#458588",
+      "#b16286",
+      "#44b6b9",
+      "#a89984",
+      "#928374",
+      "#ff643b",
+      "#a1be6c",
+      "#ffd25b",
+      "#83a598",
+      "#d3869b",
+      "#60d3d6",
+      "#ebdbb2"
+    ]
+  },
   "export": {
     "pageBg": "#161616",
     "cardBg": "#161616",

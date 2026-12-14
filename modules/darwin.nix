@@ -45,6 +45,7 @@ in
         pkgs.raycast
         pkgs.spotify
         pkgs.tart
+        self.packages.${pkgs.stdenv.hostPlatform.system}.tern
       ];
 
       environment.variables = {
