@@ -6,8 +6,18 @@ import {
 } from "@oh-my-pi/pi-coding-agent/slash-commands/helpers/active-oauth-account";
 
 // Same thresholds as the built-in usage segment
-const color = (percent: number) =>
-  percent >= 80 ? "error" : percent >= 50 ? "warning" : "muted";
+const color = (percent: number, googleUltra = false) =>
+  googleUltra
+    ? percent >= 95
+      ? "error"
+      : percent >= 80
+        ? "warning"
+        : "muted"
+    : percent >= 80
+      ? "error"
+      : percent >= 50
+        ? "warning"
+        : "muted";
 
 // Like the built-in usage segment but without the inner space, e.g. 4h48m or 3d11h
 function until(minutes: number): string {
@@ -39,14 +49,23 @@ async function update(ctx: ExtensionContext) {
     { limitMatchesActiveAccount },
     Date.now(),
   );
-  const part = (percent: number, minutes?: number) =>
-    (minutes === undefined ? "" : ui.theme.fg("text", `${until(minutes)} `)) +
-    ui.theme.fg(color(percent), `${Math.round(percent)}%`);
+  const googleUltra = model.provider === "google-ai-ultra";
+  const part = (percent: number, minutes?: number) => {
+    const shown = googleUltra
+      ? Math.round(percent * 10) / 10
+      : Math.round(percent);
+    return (
+      (minutes === undefined ? "" : ui.theme.fg("text", `${until(minutes)} `)) +
+      ui.theme.fg(color(shown, googleUltra), `${shown}%`)
+    );
+  };
   const five = quota?.fiveHour;
   const week = quota?.sevenDay;
+  const month = quota?.monthly;
   const text = [
     five && part(five.percent, five.resetMinutes),
     week && part(week.percent, week.resetHours && week.resetHours * 60),
+    month && part(month.percent, month.resetHours && month.resetHours * 60),
   ]
     .filter(Boolean)
     .join(ui.theme.fg("dim", ui.theme.symbols.symbol("sep.dot")));
