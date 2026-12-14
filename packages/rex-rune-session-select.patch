@@ -1,0 +1,35 @@
+--- a/src/app/remote.rs
++++ b/src/app/remote.rs
+@@ -297,6 +297,7 @@
+         {
+             Some("The requested pane is not focused")
+         } else if navigation
++            && (!selecting || self.active != host)
+             && self
+                 .last_terminal_input
+                 .is_some_and(|at| at.elapsed() < TYPING)
+--- a/src/app/remote_typing_tests.rs
++++ b/src/app/remote_typing_tests.rs
+@@ -184,6 +184,14 @@
+ }
+ 
+ #[test]
++fn session_select_on_the_active_host_runs_immediately_after_enter() {
++    let mut rig = fixture();
++    press(&mut rig.rt, Key::Enter);
++    assert!(!rig.navigation_runs());
++    assert_eq!(rig.select_session(), None);
++}
++
++#[test]
+ fn typing_into_a_live_terminal_makes_remote_navigation_wait_for_a_pause() {
+     let mut rig = fixture();
+     let before = Instant::now();
+@@ -196,7 +204,6 @@
+         "typing is activity for the prompt idle rule too"
+     );
+     assert!(!rig.navigation_runs());
+-    assert_eq!(rig.select_session().as_deref(), Some(TYPING_REFUSAL));
+     // A shortcut in between neither shortens nor restarts the pause.
+     rig.shortcut();
+     assert_eq!(rig.rt.state.last_terminal_input, Some(typed));

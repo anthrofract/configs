@@ -9,6 +9,7 @@
         self.nixosModules.handy
         self.nixosModules.helium
         self.nixosModules.keepassxc
+        self.nixosModules.rex-rune
       ];
 
       # Zoom

@@ -85,6 +85,9 @@
               };
 
               shortcuts = {
+                "KDE Keyboard Layout Switcher" = {
+                  "Switch to Next Keyboard Layout" = [ ]; # Free up Meta+Alt+K
+                };
                 kwin = {
                   "Edit Tiles" = [ ]; # Free up Meta+T
                   "view_actual_size" = [ ]; # Was Meta+0
@@ -101,6 +104,8 @@
                   "MoveMouseToFocus" = [ ]; # Free up Meta+F5
                   "Overview" = [ "Meta+0" ]; # Moved from Meta+W
                   "Window Close" = [ "Meta+Q" ]; # Mac-like quit
+                  "Window to Next Screen" = [ ]; # Free up Meta+Shift+Right
+                  "Window to Previous Screen" = [ ]; # Free up Meta+Shift+Left
                   "Grid View" = [ ]; # Free up Meta+G
                   "Show Desktop" = [ ]; # Free up Meta+D
                 };
@@ -108,6 +113,7 @@
                   "show-on-mouse-pos" = [ ]; # Was Meta+V
                   "stop current activity" = [ ]; # Free up Meta+S
                   "manage activities" = [ ]; # Free up Meta+Q
+                  "next activity" = [ ]; # Free up Meta+A
                   "activate application launcher" = [ "Meta+Space" ];
                 };
                 org_kde_powerdevil = {

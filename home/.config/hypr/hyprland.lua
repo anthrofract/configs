@@ -144,7 +144,6 @@ hl.bind(mod .. " + E", app("dolphin"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("uwsm stop"))
 
 hl.bind(mod .. " + space", dms("spotlight toggle"))
-hl.bind(mod .. " + comma", dms("settings focusOrToggle"))
 hl.bind("CTRL + ALT + L", dms("lock lock"))
 hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"))
 hl.bind("CTRL + space", hl.dsp.exec_cmd("pkill -USR2 -n handy"))
@@ -177,7 +176,7 @@ end)
 
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
   hl.bind(mod .. " + ALT + " .. dir, hl.dsp.focus({ direction = dir }))
-  hl.bind("CTRL + ALT + " .. dir, hl.dsp.window.move({ direction = dir }))
+  hl.bind(mod .. " + ALT + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
 end
 
 for i = 1, 9 do
@@ -188,7 +187,6 @@ hl.bind(mod .. " + 0", dms("hypr toggleOverview"))
 for dir, workspace in pairs({ left = "e-1", right = "e+1" }) do
   hl.bind(mod .. " + CTRL + " .. dir, hl.dsp.focus({ workspace = workspace }))
   hl.bind(mod .. " + CTRL + SHIFT + " .. dir, hl.dsp.window.move({ workspace = workspace }))
-  hl.bind(mod .. " + SHIFT + " .. dir, hl.dsp.window.move({ monitor = dir }))
 end
 
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

@@ -113,6 +113,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rex-rune.url = "github:shuv1337/rex-rune";
+
     omarchy-el = {
       url = "github:ovistoica/omarchy.el";
       flake = false;

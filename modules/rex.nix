@@ -9,28 +9,6 @@
           programs.rex = {
             enable = true;
             package = self.packages.${pkgs.stdenv.hostPlatform.system}.rex-app;
-            config = ''
-              rex.action{
-                name = "sesh",
-                title = "Open Sesh",
-                run = function(ctx)
-                  local _, err = rex.session.new_layer{
-                    bounds = { 1/6, 1/6, 2/3, 2/3 },
-                    focus = true,
-                    layout = rex.layout.block{
-                      flavor = "com.superlogical.terminal.shell",
-                      options = {
-                        shell = "none",
-                        command = { "nu", "-l", "-c", "~/projects/sesh/default/target/release/sesh tui" },
-                      },
-                    },
-                  }
-                  if err ~= nil then error(err, 0) end
-                end,
-              }
-
-              rex.bind("cmd+o", "sesh")
-            '';
           };
         }
       ];
@@ -48,7 +26,7 @@
         "Workspace.inactivePaneSurfaceOpacity" = 0.9;
         "Workspace.interfaceStyle" = "useTheme";
         "Workspace.lightThemeID" = "merino-light";
-        "Workspace.paneDensity" = "compact";
+        "Workspace.paneDensity" = "comfortable";
         "Workspace.paneHeaderVisibility" = "onHover";
         "Workspace.prefersSampledPaneRim" = true;
         "Workspace.shellIconTheme" = "default";
@@ -81,6 +59,62 @@
         "rex.server.run-mode" = "bundled";
         "rex.server.web-client-origin-patterns" = [ "https://rex.superlogical.com" ];
       };
+    };
+
+  flake.nixosModules.rex-rune =
+    { pkgs, ... }:
+    let
+      mergeSettings = pkgs.writers.writeNu "merge-rune-settings" ''
+        let settings = {
+          chrome_theme: "ghostty:GruvboxDarkHardCVD"
+          dark_chrome_theme: "ghostty:GruvboxDarkHardCVD"
+          terminal_theme: "follow_chrome"
+          font_family: "JetBrains Mono NL"
+          font_size: 12
+          font_size_unit: "pt"
+          ui_scale: 1.1
+          vertical_tabs: true
+          pane_header: "on_hover"
+          interface: {
+            focus_follows_mouse: true
+            highlight_active_pane: true
+            tab_icon_color: "always"
+            tab_icon_count: 3
+          }
+          terminal: {
+            copy_on_selection: true
+            cursor_blink: "normal"
+            selection_rounded: true
+          }
+        }
+
+        let current = if ("workspace.json" | path exists) {
+          open --raw workspace.json | from json --strict
+        } else { {} }
+
+        let tmp = mktemp --tmpdir-path . --suffix .json
+        $current | merge deep $settings | save --force $tmp
+        mv --force $tmp workspace.json
+      '';
+    in
+    {
+      environment.systemPackages = [
+        self.packages.${pkgs.stdenv.hostPlatform.system}.rex-rune
+      ];
+
+      home-manager.sharedModules = [
+        (
+          { config, lib, ... }:
+          {
+            home.activation.mergeRuneSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+              (
+                run cd "${config.xdg.configHome}/rex-rune"
+                run ${lib.getExe' pkgs.util-linux "flock"} workspace.json.lock ${mergeSettings}
+              )
+            '';
+          }
+        )
+      ];
     };
 
   flake.nixosModules.rex-server = {

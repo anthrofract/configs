@@ -51,6 +51,8 @@ in
         self.nixosModules.home-manager
         self.nixosModules.hyprland
         self.nixosModules.plasma
+        self.nixosModules.rex-rune
+        self.nixosModules.rex-server
         self.nixosModules.xremap
       ];
 
@@ -197,6 +199,8 @@ in
             };
             ".config/dms/settings.json".source = ../../home/.config/dms/settings.json;
             ".config/dms/plugin_settings.json".source = ../../home/.config/dms/plugin_settings.json;
+            ".config/rex/init.lua".source = ../../home/.config/rex/init.lua;
+            ".config/rex-rune/shortcuts.json".source = ../../home/.config/rex-rune/shortcuts.json;
             ".config/starship.toml".source = ../../home/.config/starship.toml;
           };
           home.activation.mkDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

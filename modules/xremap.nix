@@ -68,6 +68,7 @@ in
                 not = [
                   "/(?i)emacs/"
                   "/(?i)ghostty/"
+                  "/(?i)rex-rune/"
                   "/(?i)wezterm/"
                   "/(?i)zellij/"
                 ];
@@ -117,6 +118,7 @@ in
                 "Super-Shift-j" = "C-Shift-j";
                 "Super-u" = "C-u";
                 "Super-Shift-u" = "C-Shift-u";
+                "Super-comma" = "C-comma";
                 "Super-equal" = "C-equal";
                 "Super-minus" = "C-minus";
                 "Super-leftbrace" = "C-leftbrace";

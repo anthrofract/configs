@@ -57,7 +57,7 @@
     "overlay_style": "live",
     "paste_delay_after_ms": 500,
     "paste_delay_ms": 500,
-    "paste_method": "shift_insert",
+    "paste_method": "ctrl_shift_v",
     "post_process_api_keys": {
       "anthropic": "",
       "bedrock_mantle": "",
