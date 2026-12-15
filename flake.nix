@@ -123,11 +123,6 @@
     # Keep upstream's nixpkgs pin so the release matches its binary cache
     neomacs.url = "github:eval-exec/neomacs/v0.0.22";
 
-    omarchy-el = {
-      url = "github:ovistoica/omarchy.el";
-      flake = false;
-    };
-
     janestreet-agent-skills = {
       url = "github:janestreet/agent_skills";
       flake = false;

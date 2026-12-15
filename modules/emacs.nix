@@ -84,18 +84,11 @@ in
                 epkgs.ghostel
                 epkgs.magit
                 epkgs.majutsu
+                epkgs.modus-themes
                 epkgs.nix-ts-mode
                 epkgs.nushell-ts-mode
                 epkgs.perspective
                 epkgs.pr-review
-                # Omarchy's themes, without its desktop integration
-                (epkgs.melpaBuild {
-                  pname = "omarchy-themes";
-                  version = builtins.substring 0 8 inputs.omarchy-el.lastModifiedDate;
-                  src = inputs.omarchy-el;
-                  files = ''("omarchy-themes.el" ("themes" "themes/*.el"))'';
-                  packageRequires = [ epkgs.modus-themes ];
-                })
               ];
             };
           }

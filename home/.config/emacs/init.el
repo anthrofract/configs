@@ -14,21 +14,9 @@
 
 ;;; Appearance
 
-;; Osaka Jade follows bamboo.nvim's colors. Swap its Omarchy surfaces for bamboo vulgaris
-;; ones and apply the same tweaks as in Neovim.
-(require 'omarchy-themes)
-(setq osaka-jade-palette-overrides
-      '((bg-main "#1d1e1b") (bg-dim "#2f312c") (bg-alt "#383b35") (bg-active "#3a3d37")
-        (bg-inactive "#1c1e1b") (border "#5b5e5a") (fringe bg-main)
-        (bg-hl-line "#272924") (bg-line-number-active bg-hl-line) (bg-region "#363931")
-        (bg-mode-line-active "#2b2d28") (bg-mode-line-inactive "#2b2d28")
-        (bg-added "#202d07") (bg-removed "#621e22")
-        ;; Modus falls back to bg-active for bright black, which is invisible on bg-main; jj and
-        ;; terminals use it for dim text
-        (fg-term-black-bright fg-dim) (bg-term-black-bright fg-dim)
-        ;; The theme sets only the current search match's background; orange on it is unreadable
-        (fg-search-current bg-main)))
-(load-theme 'osaka-jade t)
+(add-to-list 'custom-theme-load-path
+             (expand-file-name "themes" (file-name-directory (file-truename user-init-file))))
+(load-theme 'GruvboxDarkHardCVD t)
 
 (set-face-attribute 'default nil :font "JetBrains Mono NL" :height 130)
 ;; Nerd Font icons (devicons etc.) live in the Private Use Areas, which JetBrains Mono lacks
