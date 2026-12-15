@@ -95,13 +95,22 @@
   "gl" #'evil-end-of-line
   "gs" #'evil-first-non-blank)
 
-;; Smooth scrolling by page
-(pixel-scroll-precision-mode 1)
-(setq pixel-scroll-precision-interpolate-page t)
-(keymap-global-set "<next>" #'pixel-scroll-interpolate-down)
-(keymap-global-set "<prior>" #'pixel-scroll-interpolate-up)
-(keymap-set evil-motion-state-map "C-f" #'pixel-scroll-interpolate-down)
-(keymap-set evil-motion-state-map "C-b" #'pixel-scroll-interpolate-up)
+;; Native transitions in Neomacs, smooth page scrolling in GNU Emacs
+(if (require 'neomacs-effects nil t)
+    (setopt neomacs-scroll-transition-enabled t
+            neomacs-scroll-transition-duration 0.075
+            neomacs-buffer-transition-enabled t
+            neomacs-buffer-transition-duration 0.1
+            neomacs-cursor-size-transition-enabled t
+            neomacs-cursor-size-transition-duration 0.05
+            neomacs-cursor-motion-duration 0.03
+            neomacs-window-animations-slowdown 0.5)
+  (pixel-scroll-precision-mode 1)
+  (setq pixel-scroll-precision-interpolate-page t)
+  (keymap-global-set "<next>" #'pixel-scroll-interpolate-down)
+  (keymap-global-set "<prior>" #'pixel-scroll-interpolate-up)
+  (keymap-set evil-motion-state-map "C-f" #'pixel-scroll-interpolate-down)
+  (keymap-set evil-motion-state-map "C-b" #'pixel-scroll-interpolate-up))
 
 ;; gw jumps to any word in the window via labels, like hop.nvim's HopWord. While labels show,
 ;; the rest of the text is dimmed so they stand out.
