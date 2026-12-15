@@ -48,7 +48,14 @@
     {
       imports = [ self.commonModules.configs-repo ];
 
-      environment.systemPackages = [ pkgs.handy ];
+      environment.systemPackages = [
+        (pkgs.handy.overrideAttrs (old: {
+          # This test reads the host's mute state using osascript
+          checkFlags = old.checkFlags ++ [
+            "--skip=managers::audio::tests::coreaudio_mute_reads_the_same_switch_as_applescript"
+          ];
+        }))
+      ];
 
       home-manager.sharedModules = [
         (
