@@ -23,7 +23,6 @@
       home-manager.sharedModules = [
         inputs.nixvim.homeModules.nixvim
         (
-          { pkgs, ... }:
           let
             toLua = inputs.nixvim.lib.nixvim.toLuaObject;
             diffHighlights = {
@@ -90,8 +89,7 @@
               enable = true;
               defaultEditor = true;
               wrapRc = true;
-              package = inputs.neovim-nightly.packages.${pkgs.stdenv.hostPlatform.system}.default;
-              nixpkgs.source = inputs.nixpkgs;
+              nixpkgs.source = inputs.nixpkgs-latest;
 
               globals.mapleader = " ";
 
