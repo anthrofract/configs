@@ -72,9 +72,33 @@ in
 
       home-manager.sharedModules = [
         (
-          { ... }:
+          { pkgs, ... }:
           {
-            services.syncthing.tray.enable = true;
+            services.syncthing.tray = {
+              enable = true;
+              # nixpkgs has the wrong hash for qtutilities' Qt Quick Controls patch.
+              # Remove this override once our nixpkgs pin includes NixOS/nixpkgs#603194 or drops the patch.
+              package =
+                let
+                  qtutilities = pkgs.kdePackages.qtutilities.overrideAttrs {
+                    patches = [
+                      (pkgs.fetchpatch {
+                        name = "fix-quick-controls-style-module-name.patch";
+                        url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
+                        hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
+                      })
+                    ];
+                  };
+                in
+                pkgs.syncthingtray-minimal.override {
+                  syncthingtray = pkgs.syncthingtray.override {
+                    kdePackages = pkgs.kdePackages // {
+                      inherit qtutilities;
+                      qtforkawesome = pkgs.kdePackages.qtforkawesome.override { inherit qtutilities; };
+                    };
+                  };
+                };
+            };
           }
         )
       ];

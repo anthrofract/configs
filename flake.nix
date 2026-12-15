@@ -39,7 +39,7 @@
     dux-calendar = {
       url = "github:duxlabs-dev/dux-calendar";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dux-qt-base.follows = "dux-shell/dux-qt-base";
+      inputs.dux-qt-runtime.follows = "dux-shell/dux-qt-runtime";
     };
 
     dank-calculator = {
@@ -99,7 +99,7 @@
     };
 
     omp = {
-      url = "github:can1357/oh-my-pi/v19.6.1";
+      url = "github:can1357/oh-my-pi/v19.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -113,7 +113,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rex-rune.url = "github:shuv1337/rex-rune";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.22.1";
 
     # Keep upstream's nixpkgs pin so the release matches its binary cache
     neomacs.url = "github:eval-exec/neomacs/v0.0.22";
