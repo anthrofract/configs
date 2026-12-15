@@ -228,6 +228,26 @@
         "type": "github"
       }
     },
+    "difftastic-nvim": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797308212,
+        "narHash": "sha256-QXk8g4iXjyEkfl66o0fJCWsrrQkze594qw2wPGfICkA=",
+        "owner": "anthrofract",
+        "repo": "difftastic.nvim",
+        "rev": "2bac8384e11cd358c6256c01634cf5b30ce00947",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthrofract",
+        "repo": "difftastic.nvim",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -929,6 +949,7 @@
         "autolith": "autolith",
         "bip39gen": "bip39gen",
         "dank-calculator": "dank-calculator",
+        "difftastic-nvim": "difftastic-nvim",
         "disko": "disko",
         "dms-dankcalendar": "dms-dankcalendar",
         "dux-calendar": "dux-calendar",

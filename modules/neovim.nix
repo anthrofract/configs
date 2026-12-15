@@ -96,9 +96,6 @@
               globals.mapleader = " ";
 
               extraConfigLuaPre = ''
-                -- Keep CodeDiff's polling fallback instead of installing a watcher into the read-only Nix store.
-                vim.env.CODEDIFF_WATCHER_NO_AUTO_INSTALL = "1"
-
                 vim.g.loaded_netrw = 1
                 vim.g.loaded_netrwPlugin = 1
                 vim.g.loaded_nvim_dir_plugin = 1
@@ -124,6 +121,7 @@
                 sidescrolloff = 10;
                 signcolumn = "yes";
                 smartcase = true;
+                splitright = true;
                 swapfile = false;
                 tabstop = 4;
                 timeoutlen = 300;
@@ -152,11 +150,6 @@
                 "lua/lualine/themes/GruvboxDarkHardCVD.lua".text = ''
                   return require("lualine.themes.bamboo")
                 '';
-              };
-
-              userCommands.Diff = {
-                command = "CodeDiff";
-                desc = "View diff";
               };
 
               autoCmd = [
@@ -192,18 +185,6 @@
                     end
                   '';
                   desc = "Notify LSP clients after external file reload";
-                }
-                {
-                  event = "LspAttach";
-                  callback.__raw = ''
-                    function(args)
-                      local name = vim.api.nvim_buf_get_name(args.buf)
-                      if name:match("^codediff://") then
-                        vim.lsp.buf_detach_client(args.buf, args.data.client_id)
-                      end
-                    end
-                  '';
-                  desc = "Detach LSPs from CodeDiff virtual buffers";
                 }
                 {
                   event = "ColorSchemePre";
@@ -248,17 +229,6 @@
                 baleia = {
                   enable = true;
                   callSetup = false;
-                };
-                codediff = {
-                  enable = true;
-                  lazyLoad = {
-                    enable = true;
-                    settings.event = [ "DeferredUIEnter" ];
-                  };
-                  settings.keymaps.view = {
-                    next_hunk = "]g";
-                    prev_hunk = "[g";
-                  };
                 };
                 fidget = {
                   enable = true;
@@ -415,10 +385,27 @@
                 };
               };
 
-              extraPlugins = [ pkgs.vimPlugins.nvim-various-textobjs ];
+              extraPlugins = [
+                inputs.difftastic-nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
+                pkgs.vimPlugins.nvim-various-textobjs
+              ];
 
               extraConfigLua = ''
                 require("fzf-lua").register_ui_select()
+                require("difftastic-nvim").setup({
+                  highlights = {
+                    DifftAddedLine = { link = "DiffAdd" },
+                    DifftRemovedLine = { link = "DiffDelete" },
+                    DifftAdded = { bg = "#313b33" },
+                    DifftRemoved = { bg = "#3d3332" },
+                    DifftFiller = { fg = "#2c2c2c" },
+                  },
+                  keymaps = {
+                    select = { "<CR>", "<LeftRelease>" },
+                    next_hunk = "]g",
+                    prev_hunk = "[g",
+                  },
+                })
               '';
             };
           }
@@ -932,8 +919,14 @@
                 }
                 {
                   mode = "n";
+                  key = "<leader>gD";
+                  action = "<cmd>Difft fork_point(trunk()|@)..@<CR>";
+                  options.desc = "View diff from branch base";
+                }
+                {
+                  mode = "n";
                   key = "<leader>gd";
-                  action = "<cmd>CodeDiff<CR>";
+                  action = "<cmd>Difft<CR>";
                   options.desc = "View diff";
                 }
                 {

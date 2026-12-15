@@ -78,6 +78,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    difftastic-nvim = {
+      url = "github:anthrofract/difftastic.nvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     majjit = {
       url = "github:anthrofract/majjit";
       inputs.nixpkgs.follows = "nixpkgs";
