@@ -390,20 +390,6 @@
 
               extraConfigLua = ''
                 require("fzf-lua").register_ui_select()
-                require("difftastic-nvim").setup({
-                  highlights = {
-                    DifftAddedLine = { link = "DiffAdd" },
-                    DifftRemovedLine = { link = "DiffDelete" },
-                    DifftAdded = { bg = "#313b33" },
-                    DifftRemoved = { bg = "#3d3332" },
-                    DifftFiller = { fg = "#2c2c2c" },
-                  },
-                  keymaps = {
-                    select = { "<CR>", "<LeftRelease>" },
-                    next_hunk = "]g",
-                    prev_hunk = "[g",
-                  },
-                })
               '';
             };
           }
@@ -1287,10 +1273,10 @@
                   key = "[c";
                   action.__raw = ''
                     function()
-                      require("nvim-treesitter-textobjects.move").goto_previous_start("@comment.outer", "textobjects")
+                      require("gitsigns").nav_hunk("prev")
                     end
                   '';
-                  options.desc = "Go to previous comment";
+                  options.desc = "Go to previous change";
                 }
                 {
                   mode = "n";
@@ -1311,16 +1297,6 @@
                     end
                   '';
                   options.desc = "Go to previous function";
-                }
-                {
-                  mode = "n";
-                  key = "[g";
-                  action.__raw = ''
-                    function()
-                      require("gitsigns").nav_hunk("prev")
-                    end
-                  '';
-                  options.desc = "Go to previous change";
                 }
                 {
                   mode = "n";
@@ -1359,10 +1335,10 @@
                   key = "]c";
                   action.__raw = ''
                     function()
-                      require("nvim-treesitter-textobjects.move").goto_next_start("@comment.outer", "textobjects")
+                      require("gitsigns").nav_hunk("next")
                     end
                   '';
-                  options.desc = "Go to next comment";
+                  options.desc = "Go to next change";
                 }
                 {
                   mode = "n";
@@ -1383,16 +1359,6 @@
                     end
                   '';
                   options.desc = "Go to next function";
-                }
-                {
-                  mode = "n";
-                  key = "]g";
-                  action.__raw = ''
-                    function()
-                      require("gitsigns").nav_hunk("next")
-                    end
-                  '';
-                  options.desc = "Go to next change";
                 }
                 {
                   mode = "n";
