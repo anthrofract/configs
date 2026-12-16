@@ -105,3 +105,5 @@ marketplace:
   autoUpdate: "off"
 dev:
   autoqa: false
+live:
+  voice: arbor
