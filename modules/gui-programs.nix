@@ -10,6 +10,7 @@
         self.nixosModules.helium
         self.nixosModules.keepassxc
         self.nixosModules.rex-rune
+        self.nixosModules.tern
       ];
 
       # Zoom
@@ -55,7 +56,6 @@
               pkgs.transmission_4-qt
               pkgs.vscodium-fhs
               pkgs.wezterm
-              self.packages.${pkgs.stdenv.hostPlatform.system}.tern
             ];
 
             systemd.user.services.tailscale-systray = {

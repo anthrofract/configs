@@ -33,6 +33,7 @@ in
         self.darwinModules.rex
         self.darwinModules.ssh
         self.darwinModules.tailscale
+        self.darwinModules.tern
       ];
 
       nix.enable = false; # For determinate nix
@@ -45,7 +46,6 @@ in
         pkgs.raycast
         pkgs.spotify
         pkgs.tart
-        self.packages.${pkgs.stdenv.hostPlatform.system}.tern
       ];
 
       environment.variables = {
