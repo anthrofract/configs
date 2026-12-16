@@ -8,7 +8,7 @@ panes = [{ command = "nvim" }]
 [[repo_windows]]
 panes = [
   { command = "majjit" },
-  { agent = { command = "omp", prompt_command = "omp $env.SESH_PROMPT" } },
+  { agent = { command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
 ]
 
 [[repo_windows]]
@@ -17,5 +17,5 @@ panes = [{}, {}]
 [[dir_windows]]
 panes = [
   { command = "nvim" },
-  { agent = { command = "omp", prompt_command = "omp $env.SESH_PROMPT" } },
+  { agent = { command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
 ]
