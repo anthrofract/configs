@@ -21,7 +21,7 @@
                 confirm-close-surface = false;
                 # custom-shader = "${./ghostty/cursor-smear.glsl}";
                 font-family = "JetBrains Mono NL";
-                font-size = lib.mkDefault 13;
+                font-size = lib.mkDefault 12;
                 font-style-bold = "ExtraBold";
                 font-style-bold-italic = "ExtraBold Italic";
                 initial-command = lib.mkDefault "${pkgs.nushell}/bin/nu -il -c \"~/projects/sesh/default/target/release/sesh open configs\"";

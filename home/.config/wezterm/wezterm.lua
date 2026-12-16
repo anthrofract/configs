@@ -18,7 +18,11 @@ wezterm.on("user-var-changed", function(window, _, name, value)
 end)
 
 local function set_var(name, value)
-  return "execute-silent(printf '\\033]1337;SetUserVar=" .. name .. "=%s\\007' \"$(printf %s " .. value .. " | base64 -w0)\" > /dev/tty)"
+  return "execute-silent(printf '\\033]1337;SetUserVar="
+    .. name
+    .. "=%s\\007' \"$(printf %s "
+    .. value
+    .. ' | base64 -w0)" > /dev/tty)'
 end
 
 local pick_theme = wezterm.action_callback(function(window, pane)
@@ -56,7 +60,7 @@ return {
   adjust_window_size_when_changing_font_size = false,
   bold_brightens_ansi_colors = "No",
   font = wezterm.font("JetBrains Mono NL"),
-  font_size = 13,
+  font_size = 12,
   freetype_load_target = "Light",
   hide_tab_bar_if_only_one_tab = true,
   window_close_confirmation = "NeverPrompt",

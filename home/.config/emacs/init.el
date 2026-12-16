@@ -18,7 +18,7 @@
              (expand-file-name "themes" (file-name-directory (file-truename user-init-file))))
 (load-theme 'GruvboxDarkHardCVD t)
 
-(set-face-attribute 'default nil :font "JetBrains Mono NL" :height 130)
+(set-face-attribute 'default nil :font "JetBrains Mono NL" :height 120)
 ;; Nerd Font icons (devicons etc.) live in the Private Use Areas, which JetBrains Mono lacks
 (dolist (range '((#xe000 . #xf8ff) (#xf0000 . #xfffff)))
   (set-fontset-font t range "Symbols Nerd Font Mono"))
