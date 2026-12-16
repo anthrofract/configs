@@ -250,11 +250,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797400827,
-        "narHash": "sha256-i8OFGre42HfwQrM07Cpf1kwBHmQvTarMOjDwh2uVFOg=",
+        "lastModified": 1797461753,
+        "narHash": "sha256-70wLoK4RjR+YtJjXCGVEcnbL0K8SFd5v4zThkKZH9Ak=",
         "owner": "anthrofract",
         "repo": "difftastic.nvim",
-        "rev": "6d014678715bb95c82ba3a3280c65184ba922d5b",
+        "rev": "7e6e92205134d0aac216bc472045186a61fa7569",
         "type": "github"
       },
       "original": {
@@ -645,11 +645,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797448631,
-        "narHash": "sha256-ej7L38hgqmLsRq1MXaiR+pM74WBYu6+EMbuwWSvdkt8=",
+        "lastModified": 1797463487,
+        "narHash": "sha256-GxAQqRDW0m1cdsXebprQv9/dFPC7q6EXpKJBaF2L9hA=",
         "owner": "anthrofract",
         "repo": "majjit",
-        "rev": "1dbc1a429250609d1141a9987beeeeb6fcb2a0d8",
+        "rev": "8200f50b8d2bad9c6bb18af8eae209349afce3fc",
         "type": "github"
       },
       "original": {
