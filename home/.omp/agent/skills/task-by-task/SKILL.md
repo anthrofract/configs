@@ -19,8 +19,9 @@ Before implementation, propose an ordered, numbered list of coherent, reviewable
 ## Complete one task
 
 1. Implement only the current agreed task and perform its targeted verification.
-2. Run `jj describe` on the current change with a description reflecting that task. Invoking this implementation workflow authorizes this command for task completion and review fixes; discussing the skill or planning alone does not.
-3. Give the handoff below, then stop for user review. Do not start the next task automatically.
+2. Ask yourself, “Can this be simpler?” Apply worthwhile simplifications that preserve the task's behavior and scope, then repeat the targeted verification.
+3. Run `jj describe` on the current change with a description reflecting that task. Invoking this implementation workflow authorizes this command for task completion and review fixes; discussing the skill or planning alone does not.
+4. Give the handoff below, then stop for user review. Do not start the next task automatically.
 
 ## Review and continuation
 
