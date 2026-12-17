@@ -364,7 +364,7 @@
       "islandSatelliteGap": 12
     }
   ],
-  "configVersion": 51,
+  "configVersion": 52,
   "clockFormat": "auto",
   "padHours12Hour": false,
   "firstDayOfWeek": 1,

@@ -99,7 +99,7 @@
     };
 
     omp = {
-      url = "github:can1357/oh-my-pi/v19.7.0";
+      url = "github:can1357/oh-my-pi/v19.7.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -113,7 +113,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rex-rune.url = "github:shuv1337/rex-rune/v0.22.1";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.22.2";
 
     # Keep upstream's nixpkgs pin so the release matches its binary cache
     neomacs.url = "github:eval-exec/neomacs/v0.0.22";
