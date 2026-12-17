@@ -3,11 +3,8 @@ non_repo_dirs = ["~/scratch", "~/notes"]
 shell = "nu"
 
 [[repo_windows]]
-panes = [{ command = "nvim" }]
-
-[[repo_windows]]
 panes = [
-  { command = "majjit" },
+  { command = "nvim -c 'lua require(\"majjit\").open()'" },
   { agent = { command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
 ]
 

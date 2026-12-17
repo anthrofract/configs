@@ -171,7 +171,7 @@
                 lt2 = "lsd --color always -A --date relative --group-directories-first --tree --depth 2";
                 lt3 = "lsd --color always -A --date relative --group-directories-first --tree --depth 3";
                 m = "just-make";
-                mj = "majjit";
+                mj = "nvim -c 'lua require(\"majjit\").open()'";
                 ns = "nix-shell --command nu";
                 p = "omp";
                 sha = "hash sha256";
