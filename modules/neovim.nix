@@ -45,7 +45,7 @@
             gruvboxDarkHardCVD = {
               colors = {
                 contrast = "#0c0a09";
-                bg0 = "#1b1b1b";
+                bg0 = "#161616";
                 bg1 = "#322d2a";
                 bg2 = "#3a3430";
                 bg3 = "#403833";
@@ -66,6 +66,25 @@
                 grey = "#665c54";
                 light_grey = "#928374";
               };
+              # Bamboo normally repeats its regular colors for the bright ANSI slots
+              terminalColors = with gruvboxDarkHardCVD.colors; [
+                bg0
+                red
+                green
+                "#f1b63e"
+                "#458588"
+                purple
+                "#44b6b9"
+                "#a89984"
+                light_grey
+                orange
+                "#a1be6c"
+                yellow
+                blue
+                bright_purple
+                cyan
+                fg
+              ];
               highlights = diffHighlights // {
                 "@comment".fg = "#928374";
                 Comment.fg = "#928374";
@@ -73,7 +92,7 @@
                 StatusLine.bg = "#322d2a";
                 StatusLineNC.bg = "#322d2a";
                 Visual.bg = "#403833";
-                RenderMarkdownCodeInline.bg = "#1b1b1b";
+                RenderMarkdownCodeInline.bg = "#161616";
               };
             };
             # Bamboo reads its overrides from vim.g.bamboo_config on every load
@@ -143,6 +162,9 @@
                   ${setBambooColors gruvboxDarkHardCVD}
                   vim.o.background = "dark"
                   require("bamboo").colorscheme()
+                  for i, color in ipairs(${toLua gruvboxDarkHardCVD.terminalColors}) do
+                    vim.g["terminal_color_" .. (i - 1)] = color
+                  end
                   vim.g.colors_name = "GruvboxDarkHardCVD"
                 '';
                 "lua/lualine/themes/GruvboxDarkHardCVD.lua".text = ''
@@ -390,6 +412,12 @@
 
               extraConfigLua = ''
                 require("fzf-lua").register_ui_select()
+
+                package.preload.majjit = function()
+                  local ext = vim.fn.has("mac") == 1 and "dylib" or "so"
+                  local path = vim.fn.expand("~/projects/majjit/default/target/debug/libmajjit." .. ext)
+                  assert(package.loadlib(path, "luaopen_majjit"))()
+                end
               '';
             };
           }
@@ -858,13 +886,23 @@
                 }
                 {
                   mode = "n";
-                  key = "<leader>gg";
-                  action = "<cmd>FzfLua git_status<CR>";
-                  options.desc = "Open changed file picker";
+                  key = "<leader>h";
+                  action.__raw = ''
+                    function()
+                      vim.lsp.buf.document_highlight()
+                    end
+                  '';
+                  options.desc = "Highlight symbol references";
                 }
                 {
                   mode = "n";
-                  key = "<leader>gb";
+                  key = "<leader>J";
+                  action = "<cmd>FzfLua jumps<CR>";
+                  options.desc = "Open jumplist picker";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>jb";
                   action.__raw = ''
                     function()
                       for _, win in ipairs(vim.api.nvim_list_wins()) do
@@ -883,7 +921,7 @@
                 }
                 {
                   mode = "n";
-                  key = "<leader>gC";
+                  key = "<leader>jC";
                   action.__raw = ''
                     function()
                       require("gitsigns").setqflist("all")
@@ -893,7 +931,7 @@
                 }
                 {
                   mode = "n";
-                  key = "<leader>gc";
+                  key = "<leader>jc";
                   action.__raw = ''
                     function()
                       require("gitsigns").setqflist()
@@ -903,43 +941,39 @@
                 }
                 {
                   mode = "n";
-                  key = "<leader>gD";
+                  key = "<leader>jD";
                   action = "<cmd>Difft fork_point(trunk()|@)..@<CR>";
                   options.desc = "View diff from branch base";
                 }
                 {
                   mode = "n";
-                  key = "<leader>gd";
+                  key = "<leader>jd";
                   action = "<cmd>Difft<CR>";
                   options.desc = "View diff";
                 }
                 {
                   mode = "n";
-                  key = "<leader>gh";
+                  key = "<leader>jf";
+                  action = "<cmd>FzfLua git_status<CR>";
+                  options.desc = "Open changed file picker";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>jh";
                   action = "<cmd>GBrowse<CR>";
                   options.desc = "Open in GitHub";
                 }
                 {
                   mode = "x";
-                  key = "<leader>gh";
+                  key = "<leader>jh";
                   action = ":'<,'>GBrowse<CR>";
                   options.desc = "Open in GitHub";
                 }
                 {
                   mode = "n";
-                  key = "<leader>h";
-                  action.__raw = ''
-                    function()
-                      vim.lsp.buf.document_highlight()
-                    end
-                  '';
-                  options.desc = "Highlight symbol references";
-                }
-                {
-                  mode = "n";
-                  key = "<leader>J";
-                  action = "<cmd>FzfLua jumps<CR>";
-                  options.desc = "Open jumplist picker";
+                  key = "<leader>jj";
+                  action = "<cmd>lua require('majjit').open()<CR>";
+                  options.desc = "Open Majjit";
                 }
                 {
                   mode = "n";
@@ -1647,7 +1681,7 @@
                       group = "Buffer";
                     }
                     {
-                      __unkeyed-1 = "<leader>g";
+                      __unkeyed-1 = "<leader>j";
                       group = "Vcs";
                     }
                     {
