@@ -406,7 +406,7 @@
               };
 
               extraPlugins = [
-                inputs.difftastic-nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
+                pkgs.vimPlugins.nui-nvim
                 pkgs.vimPlugins.nvim-various-textobjs
               ];
 
