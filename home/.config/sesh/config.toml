@@ -8,9 +8,6 @@ panes = [
   { agent = { command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
 ]
 
-[[repo_windows]]
-panes = [{}, {}]
-
 [[dir_windows]]
 panes = [
   { command = "nvim" },
