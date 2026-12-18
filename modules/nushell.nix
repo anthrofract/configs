@@ -131,27 +131,9 @@
                     return
                   }
 
-                  print "Setting up tmux layout."
-
-                  # Must spawn as background task to avoid the new window stealing focus
-                  job spawn {
-                    # Window 1, nvim with two windows
-                    tmux send-keys "nvim" Enter
-                    sleep 50ms
-                    tmux send-keys " wv"
-
-                    # Window 2, majjit and a directory listing
-                    tmux new-window
-                    tmux send-keys "mj" Enter
-                    tmux split-window -h
-                    tmux send-keys "omp" Enter
-
-                    # Window 3, two shells
-                    tmux new-window
-                    tmux split-window -h
-
-                    tmux select-window -t 2
-                  } | ignore
+                  let right_pane = (tmux split-window -h -c $env.PWD -P -F '#{pane_id}' | str trim)
+                  tmux send-keys -t $right_pane "omp --continue" Enter
+                  nvim -c 'lua require("majjit").open()'
                 }
               '';
 
