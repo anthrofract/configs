@@ -413,6 +413,7 @@
               extraConfigLua = ''
                 require("fzf-lua").register_ui_select()
 
+                vim.opt.rtp:append(vim.fn.expand("~/projects/majjit/default"))
                 package.preload.majjit = function()
                   local ext = vim.fn.has("mac") == 1 and "dylib" or "so"
                   local path = vim.fn.expand("~/projects/majjit/default/target/debug/libmajjit." .. ext)
@@ -943,7 +944,7 @@
                   mode = "n";
                   key = "<leader>jD";
                   action = "<cmd>Difft fork_point(trunk()|@)..@<CR>";
-                  options.desc = "View diff from branch base";
+                  options.desc = "View diff from trunk fork point";
                 }
                 {
                   mode = "n";
