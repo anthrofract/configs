@@ -70,7 +70,7 @@ Order findings by impact using the reviewers' P0–P3 priority scale: start from
 
 ## Check whether feedback was addressed
 
-After initial feedback on an open PR, start one background job per PR. Poll `gh pr view <PR-URL> --json state,headRefOid,updatedAt` every 2 minutes. Ignore updates from your own actions such as posting PR comments. Starting from the reviewed snapshot, use `notify` whenever the head or timestamp changes. Stop when all feedback is addressed, the PR closes or merges, or the user asks.
+After posting PR comments on an open PR for the first time, start one background job per PR. Poll `gh pr view <PR-URL> --json state,headRefOid,updatedAt` every 2 minutes. Ignore updates from your own actions such as posting PR comments or resolving threads. Starting from the snapshot right after posting, use `notify` whenever the head or timestamp changes. Stop when all feedback is addressed, the PR closes or merges, or the user asks.
 
 Run the same steps whenever the user requests a check or the watch reports an update:
 
