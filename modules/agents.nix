@@ -35,23 +35,31 @@
       };
 
       home-manager.sharedModules = [
-        {
-          home.file.".omp/agent/agents/reviewer-secondary.md".source =
-            pkgs.runCommand "reviewer-secondary.md" { }
-              ''
+        (
+          let
+            mkReviewer =
+              name: model:
+              pkgs.runCommand "${name}.md" { } ''
                 substitute \
                   ${inputs.omp}/packages/coding-agent/src/prompts/agents/reviewer.md \
                   "$out" \
-                  --replace-fail 'name: reviewer' 'name: reviewer-secondary' \
-                  --replace-fail 'model: "@slow"' 'model: openai-codex/gpt-6.3-astra:high'
+                  --replace-fail 'name: reviewer' 'name: ${name}' \
+                  --replace-fail 'model: "@slow"' 'model: ${model}'
               '';
-          home.file.".omp/agent/SYSTEM_TEMPLATE.md".source = pkgs.runCommand "omp-system-template.md" { } ''
-            substitute ${inputs.omp}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \
-              --replace-fail '⁂ Runtime' ${lib.escapeShellArg "⁂ Runtime\n# Host\nHostname: ${hostName}"}
-          '';
-          home.file.".omp/agent/skills/socratic-tutor".source =
-            "${inputs.janestreet-agent-skills}/socratic-tutor";
-        }
+          in
+          {
+            home.file.".omp/agent/agents/reviewer-secondary.md".source =
+              mkReviewer "reviewer-secondary" "anthropic/claude-fable-5-2:high";
+            home.file.".omp/agent/agents/reviewer-tertiary.md".source =
+              mkReviewer "reviewer-tertiary" "google-ai-ultra/gemini-4-neon:high";
+            home.file.".omp/agent/SYSTEM_TEMPLATE.md".source = pkgs.runCommand "omp-system-template.md" { } ''
+              substitute ${inputs.omp}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \
+                --replace-fail '⁂ Runtime' ${lib.escapeShellArg "⁂ Runtime\n# Host\nHostname: ${hostName}"}
+            '';
+            home.file.".omp/agent/skills/socratic-tutor".source =
+              "${inputs.janestreet-agent-skills}/socratic-tutor";
+          }
+        )
         (
           { config, ... }:
           lib.mkIf (config.programs ? rex && config.programs.rex.enable) {
