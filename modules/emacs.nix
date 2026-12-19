@@ -4,7 +4,7 @@ let
 in
 {
   flake.nixosModules.emacs =
-    host@{ latestPkgs, lib, ... }:
+    host@{ latestPkgs, ... }:
     {
       # ACP adapters for agent-shell
       environment.systemPackages = [
@@ -19,11 +19,6 @@ in
             neomacs = inputs.neomacs.packages.${pkgs.stdenv.hostPlatform.system}.default;
             deps = config.programs.emacs.finalPackage.deps;
             siteLisp = "${deps}/share/emacs/site-lisp";
-            # Upstream defaults to Mesa's Vulkan drivers, excluding NVIDIA
-            gpuFlags = lib.optionals (lib.elem "nvidia" host.config.services.xserver.videoDrivers) [
-              "--set-default VK_DRIVER_FILES /run/opengl-driver/share/vulkan/icd.d/nvidia_icd.json"
-              "--set-default WGPU_BACKEND vulkan"
-            ];
           in
           {
             home.packages = [
@@ -34,8 +29,7 @@ in
                 makeWrapper ${neomacs}/bin/neomacs "$out/bin/neomacs" \
                   --set EMACSLOADPATH "${siteLisp}:" \
                   --set emacsWithPackages_siteLisp "${siteLisp}" \
-                  --prefix PATH : "${deps}/bin" \
-                  ${lib.concatStringsSep " " gpuFlags}
+                  --prefix PATH : "${deps}/bin"
               '')
             ];
 
