@@ -169,6 +169,7 @@ hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + CTRL + Escape", hl.dsp.window.kill())
 hl.bind(mod .. " + SHIFT + space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + Page_Up", hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind(mod .. " + SHIFT + Page_Up", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mod .. " + Page_Down", hl.dsp.window.move({ workspace = "special:minimized" }))
 hl.bind(mod .. " + BackSpace", hl.dsp.workspace.toggle_special("minimized"))
 

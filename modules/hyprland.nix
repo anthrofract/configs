@@ -57,6 +57,8 @@
             export KDE_SESSION_VERSION=6
             # Lets KDE apps find installed applications, e.g. Dolphin's "Open with" menu.
             export XDG_MENU_PREFIX=plasma-
+            # Prevent SDL games from exiting fullscreen when switching workspaces
+            export SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0
           '';
         }
         (
