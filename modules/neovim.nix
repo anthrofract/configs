@@ -27,7 +27,7 @@
             toLua = inputs.nixvim.lib.nixvim.toLuaObject;
             diffHighlights = {
               DiffAdd.bg = "#202d07";
-              DiffDelete.bg = "#621e22";
+              DiffDelete.bg = "#522638";
             };
             bamboo = {
               colors.bg0 = "#1d1e1b";
@@ -416,7 +416,7 @@
                 vim.opt.rtp:append(vim.fn.expand("~/projects/majjit/default"))
                 package.preload.majjit = function()
                   local ext = vim.fn.has("mac") == 1 and "dylib" or "so"
-                  local path = vim.fn.expand("~/projects/majjit/default/target/debug/libmajjit." .. ext)
+                  local path = vim.fn.expand("~/projects/majjit/default/target/release/libmajjit." .. ext)
                   assert(package.loadlib(path, "luaopen_majjit"))()
                 end
               '';
