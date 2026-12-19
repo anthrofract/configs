@@ -112,8 +112,25 @@ end
 
 -- == Login ==
 
+local sessionReadyCallbacks = {}
+
+-- Register a startup callback, or invoke all of them once DMS is ready
+function onSessionReady(cb)
+  if cb then
+    table.insert(sessionReadyCallbacks, cb)
+    return
+  end
+  for _, fn in ipairs(sessionReadyCallbacks) do
+    fn()
+  end
+  sessionReadyCallbacks = {}
+end
+
 hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user start plasma-kwallet-pam.service")
+  hl.exec_cmd(
+    "systemctl --user start wayland-session-xdg-autostart@hyprland.desktop.target && hyprctl eval 'onSessionReady()'"
+  )
 
   hl.dispatch(hl.dsp.focus({ workspace = 2 }))
 end)

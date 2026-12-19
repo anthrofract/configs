@@ -4,7 +4,7 @@ for _, workspace in ipairs({ "1", "2", "3", "4", "6" }) do
   hl.workspace_rule({ workspace = workspace, persistent = true })
 end
 
-hl.on("hyprland.start", function()
+onSessionReady(function()
   hl.exec_cmd("uwsm app -- helium.desktop")
   hl.exec_cmd("uwsm app -- com.mitchellh.ghostty.desktop", { workspace = "2 silent" })
   hl.exec_cmd("uwsm app -- slack.desktop", { workspace = "3 silent" })
