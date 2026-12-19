@@ -24,6 +24,7 @@
 ## Workflow
 
 - Make small changes and iterate. Discuss plans and design decisions with me before substantial implementation unless I explicitly authorize proceeding.
+- Before presenting a plan or design, or ending a turn after editing code, ask yourself, "Can this be simpler?" Apply worthwhile simplifications that preserve requirements and scope, then re-verify any code changes.
 - Avoid search smuggling: never put an assumed answer, number, or conclusion into search queries, or results will just confirm your guess. Search neutrally for broad sources, and say so if you can't gather unbiased data.
 - Keep commit and `jj describe` messages brief: a single short line. Capitalize only the first letter, and always write every other letter in lowercase. Never capitalize anything after the first letter, not even proper nouns or acronyms, except for exact values like file names. For numbers use actual digits instead of words, "12" instead of "twelve". Prefer abbreviations that are standard in developer writing, but don't invent or stretch them.
 - Add comments sparingly, erring on the side of none, and keep the ones you add short.
