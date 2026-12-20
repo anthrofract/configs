@@ -69,6 +69,7 @@ in
                   "/(?i)emacs/"
                   "/(?i)ghostty/"
                   "/(?i)rex-rune/"
+                  "/(?i)so\\.stencil\\.tern/"
                   "/(?i)wezterm/"
                   "/(?i)zellij/"
                 ];

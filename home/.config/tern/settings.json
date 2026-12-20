@@ -1,15 +1,102 @@
 {
-  "shell": "/run/current-system/sw/bin/nu",
   "theme": "System",
+  "copy_on_select": true,
   "cursor": {
-    "trail": "warp"
+    "smooth_blink": true,
+    "glide": 40,
+    "trail": "warp",
+    "pulse": "ripple"
   },
-  "bell_ripple": true,
-  "crt_power_off": true,
+  "ripples": "full",
   "font_size": 16,
   "font_family": "JetBrains Mono NL",
   "font_family_bold": "JetBrains Mono NL ExtraBold",
   "font_family_bold_italic": "JetBrains Mono NL ExtraBold Italic",
-  "surface_chat": "Spine"
+  "unfocused_dim": 10,
+  "surface_chat": "Spine",
+  "shell": "/run/current-system/sw/bin/nu",
+  "keybinds": {
+    "alt+0": "last_tab",
+    "alt+enter": "show_previous_tab",
+    "ctrl+,": "unbind",
+    "ctrl+shift+-": "unbind",
+    "ctrl+shift+=": "unbind",
+    "ctrl+shift+[": "unbind",
+    "ctrl+shift+]": "unbind",
+    "ctrl+shift+backspace": "unbind",
+    "ctrl+shift+c": "unbind",
+    "ctrl+shift+d": [
+      "markdown.duplicate_block",
+      "editor.add_next_occurrence"
+    ],
+    "ctrl+shift+enter": "unbind",
+    "ctrl+shift+f": "unbind",
+    "ctrl+shift+k": "markdown.link",
+    "ctrl+shift+left": "unbind",
+    "ctrl+shift+o": "unbind",
+    "ctrl+shift+p": "unbind",
+    "ctrl+shift+q": "unbind",
+    "ctrl+shift+r": "unbind",
+    "ctrl+shift+right": "unbind",
+    "ctrl+shift+space": "unbind",
+    "ctrl+shift+t": "unbind",
+    "ctrl+shift+tab": "browser.previous_tab",
+    "ctrl+shift+v": "unbind",
+    "ctrl+shift+w": "unbind",
+    "super+,": "preferences",
+    "super+-": "decrease_font_size",
+    "super+/": "toggle_sidebar",
+    "super+=": "increase_font_size",
+    "super+[": "previous_pane",
+    "super+]": "next_pane",
+    "super+a": "select_all",
+    "super+alt+0": "reset_font_size",
+    "super+alt+w": "close_tab",
+    "super+c": "copy",
+    "super+d": "split_right",
+    "super+down": "focus_pane:down",
+    "super+f": "find",
+    "super+g": [
+      "editor.go_to_line",
+      "find_older"
+    ],
+    "super+k": [
+      "editor.delete_to_line_end",
+      "switch_session"
+    ],
+    "super+left": "focus_pane:left",
+    "super+n": "new_session",
+    "super+o": "plugin.sesh.open",
+    "super+right": "focus_pane:right",
+    "super+shift+[": "previous_tab",
+    "super+shift+]": "next_tab",
+    "super+shift+d": "split_down",
+    "super+shift+down": [
+      "editor.add_caret_below",
+      "move_pane:down"
+    ],
+    "super+shift+enter": "zoom",
+    "super+shift+f": "search_project",
+    "super+shift+g": "find_newer",
+    "super+shift+k": "clear",
+    "super+shift+left": [
+      "editor.shrink_selection",
+      "move_pane:left"
+    ],
+    "super+shift+p": "palette",
+    "super+shift+r": "rename_tab",
+    "super+shift+right": [
+      "editor.expand_selection",
+      "move_pane:right"
+    ],
+    "super+shift+up": [
+      "editor.add_caret_above",
+      "move_pane:up"
+    ],
+    "super+t": "new_tab",
+    "super+up": "focus_pane:up",
+    "super+v": "paste",
+    "super+w": "close_pane"
+  },
+  "crt_power_off": false
 }
-

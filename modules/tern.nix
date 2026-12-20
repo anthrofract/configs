@@ -23,7 +23,9 @@
           { config, ... }:
           {
             home.file."Library/Application Support/Tern/settings.json".source =
-              config.home.file.".config/tern/settings.json".source;
+              config.lib.file.mkOutOfStoreSymlink "${config.configsRepo}/modules/tern/settings-macos.json";
+            home.file."Library/Application Support/Tern/plugins/sesh".source =
+              config.lib.file.mkOutOfStoreSymlink "${config.configsRepo}/home/.config/tern/plugins/sesh";
           }
         )
       ];
