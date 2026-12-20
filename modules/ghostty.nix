@@ -3,8 +3,70 @@
   flake.commonModules.ghostty =
     { pkgs, latestPkgs, ... }:
     let
-      ghosttyPackage =
-        if pkgs.stdenv.hostPlatform.isDarwin then latestPkgs.ghostty-bin else latestPkgs.ghostty;
+      inherit (pkgs.stdenv.hostPlatform) isDarwin;
+      ghosttyPackage = if isDarwin then latestPkgs.ghostty-bin else latestPkgs.ghostty;
+      cursorGlow = builtins.toFile "cursor-glow.glsl" ''
+        // Ghostty defaults to native blending on macOS and linear-corrected on Linux
+        const bool nativeBlending = ${pkgs.lib.boolToString isDarwin};
+
+        vec3 srgbToLinear(vec3 color) {
+            return mix(color / 12.92, pow((color + 0.055) / 1.055, vec3(2.4)),
+                       step(vec3(0.04045), color));
+        }
+
+        vec3 linearToSrgb(vec3 color) {
+            return mix(color * 12.92, 1.055 * pow(color, vec3(1.0 / 2.4)) - 0.055,
+                       step(vec3(0.0031308), color));
+        }
+
+        vec2 center(vec4 cursor) {
+            return cursor.xy + cursor.zw * vec2(0.5, -0.5);
+        }
+
+        void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+            fragColor = texture(iChannel0, fragCoord / iResolution.xy);
+            float age = (iTime - iTimeCursorChange) / 0.3;
+            if (iFocus == 0 || iCursorVisible == 0 || iPreviousCursor.w == 0.0 || age >= 1.0) {
+                return;
+            }
+
+            vec2 origin = center(iCurrentCursor);
+            vec2 previous = center(iPreviousCursor);
+            vec2 size = max(iCurrentCursor.zw, iPreviousCursor.zw);
+            float cell = max(size.x, size.y);
+            if (abs(origin.y - previous.y) <= 2.0 * size.y &&
+                abs(iCurrentCursor.x - iPreviousCursor.x) <= 2.0 * cell) {
+                return;
+            }
+
+            vec2 offset = abs(fragCoord - origin) - iCurrentCursor.zw * 0.5;
+            float dist = length(max(offset, 0.0));
+            if (dist == 0.0) {
+                return;
+            }
+
+            // Give pane switches the same glow as a word jump
+            float travel = min(distance(origin, previous), 4.0 * cell);
+            float fade = smoothstep(0.0, dist, travel * pow(1.0 - age, 3.0));
+            float scale = iResolution.y * 0.001;
+            float glow = smoothstep(0.0, dist + scale, 2.0 * scale);
+            float weight = fade * glow;
+            float coverage = weight * (2.0 - glow);
+            if (coverage < 0.5 / 255.0) {
+                return;
+            }
+
+            // Rex writes premultiplied linear values to an 8-bit overlay tagged as sRGB
+            vec3 color = srgbToLinear(iCurrentCursorColor.rgb);
+            vec3 edge = srgbToLinear(iCurrentCursorColor.rgb * 0.6);
+            vec3 halo = weight * (color + (1.0 - glow) * edge);
+            vec4 overlay = roundEven(vec4(halo, coverage) * 255.0) / 255.0;
+
+            vec3 base = nativeBlending ? fragColor.rgb : linearToSrgb(fragColor.rgb);
+            vec3 result = overlay.rgb + (1.0 - overlay.a) * base;
+            fragColor.rgb = nativeBlending ? result : srgbToLinear(result);
+        }
+      '';
     in
     {
       environment.systemPackages = [ ghosttyPackage.terminfo ];
@@ -19,7 +81,7 @@
               enableNushellIntegration = true;
               settings = {
                 confirm-close-surface = false;
-                # custom-shader = "${./ghostty/cursor-smear.glsl}";
+                custom-shader = cursorGlow;
                 font-family = "JetBrains Mono NL";
                 font-size = lib.mkDefault 12;
                 font-style-bold = "ExtraBold";
