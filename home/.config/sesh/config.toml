@@ -1,14 +1,8 @@
+tasks_dir = "~/tasks"
 repo_roots = ["~/work", "~/repos", "~/projects"]
-non_repo_dirs = ["~/scratch", "~/notes"]
 shell = "nu"
 
-[[repo_windows]]
-panes = [
-  { command = "nvim -c 'lua require(\"majjit\").open()'" },
-  { agent = { process = "omp", command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
-]
-
-[[dir_windows]]
+[[windows]]
 panes = [
   { command = "nvim" },
   { agent = { process = "omp", command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
