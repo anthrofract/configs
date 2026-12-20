@@ -5,11 +5,11 @@ shell = "nu"
 [[repo_windows]]
 panes = [
   { command = "nvim -c 'lua require(\"majjit\").open()'" },
-  { agent = { command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
+  { agent = { process = "omp", command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
 ]
 
 [[dir_windows]]
 panes = [
   { command = "nvim" },
-  { agent = { command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
+  { agent = { process = "omp", command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
 ]
