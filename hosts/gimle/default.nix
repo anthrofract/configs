@@ -202,6 +202,7 @@ in
             ".config/rex/init.lua".source = ../../home/.config/rex/init.lua;
             ".config/rex-rune/shortcuts.json".source = ../../home/.config/rex-rune/shortcuts.json;
             ".config/starship.toml".source = ../../home/.config/starship.toml;
+            ".config/zellij/config.kdl".source = ../../home/.config/zellij/config.kdl;
           };
           home.activation.mkDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
             mkdir -p ${config.home.homeDirectory}/scratch

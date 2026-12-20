@@ -7,7 +7,6 @@
         self.commonModules.neovim
         self.commonModules.nushell
         self.commonModules.tmux
-        self.commonModules.zellij
       ];
 
       environment.systemPackages = [
@@ -53,6 +52,7 @@
             };
 
             programs.helix.enable = true;
+            programs.zellij.enable = true;
 
             programs.fzf = {
               enable = true;
