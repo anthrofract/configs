@@ -72,7 +72,7 @@
           font_family: "JetBrains Mono NL"
           font_size: 12
           font_size_unit: "pt"
-          ui_scale: 1.1
+          ui_scale: 1.0
           vertical_tabs: true
           pane_header: "on_hover"
           interface: {
