@@ -7,3 +7,9 @@ panes = [
   { command = "nvim -c SeshWorkspaces" },
   { agent = { process = "omp", command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
 ]
+
+[[repo_windows]]
+panes = [
+  { command = "nvim -c SeshWorkspaces" },
+  { agent = { process = "omp", prompt_command = "omp $env.SESH_PROMPT" } },
+]
