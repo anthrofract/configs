@@ -59,7 +59,6 @@ local function update_workspaces(session, repos)
   if vim.deep_equal(session.repos, repos) then
     return
   end
-  local current = api.nvim_get_current_tabpage()
   local tabs = tabs_by_path()
   local dropped = {}
   for _, repo in ipairs(session.repos) do
@@ -85,9 +84,6 @@ local function update_workspaces(session, repos)
       end
       vim.cmd.tabclose(nr)
     end
-  end
-  if api.nvim_tabpage_is_valid(current) then
-    api.nvim_set_current_tabpage(current)
   end
   session.repos = repos
 end
