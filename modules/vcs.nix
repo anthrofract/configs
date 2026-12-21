@@ -97,6 +97,7 @@ in
                   bold = true;
                 };
               };
+              snapshot.auto-update-stale = true;
               # Watchman tells jj what changed instead of jj scanning, and snapshots the working
               # copy whenever files change, so tools watching jj operations (Emacs) see edits live
               fsmonitor = {
