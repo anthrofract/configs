@@ -1103,6 +1103,54 @@
                 }
                 {
                   mode = "n";
+                  key = "<leader>tc";
+                  action = "<cmd>tabnew<CR>";
+                  options.desc = "Create empty tab";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>tl";
+                  action = "<cmd>tabnext #<CR>";
+                  options.desc = "Go to last accessed tab";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>tn";
+                  action = "<cmd>tabnext<CR>";
+                  options.desc = "Go to next tab";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>to";
+                  action = "<cmd>tabonly<CR>";
+                  options.desc = "Close tabs except current";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>tp";
+                  action = "<cmd>tabprevious<CR>";
+                  options.desc = "Go to previous tab";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>tq";
+                  action = "<cmd>tabclose<CR>";
+                  options.desc = "Close tab";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>ts";
+                  action = "<cmd>tab split<CR>";
+                  options.desc = "Open current buffer in a new tab";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>tt";
+                  action = "<cmd>FzfLua tabs<CR>";
+                  options.desc = "Open tab picker";
+                }
+                {
+                  mode = "n";
                   key = "<leader>v";
                   action = "ggVG";
                   options.desc = "Select all";
@@ -1701,6 +1749,10 @@
                     {
                       __unkeyed-1 = "<leader>j";
                       group = "Vcs";
+                    }
+                    {
+                      __unkeyed-1 = "<leader>t";
+                      group = "Tab";
                     }
                     {
                       __unkeyed-1 = "<leader>w";
