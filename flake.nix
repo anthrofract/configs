@@ -108,7 +108,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rex-rune.url = "github:shuv1337/rex-rune/v0.23.0";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.23.1";
 
     # Keep upstream's nixpkgs pin so the release matches its binary cache
     neomacs.url = "github:eval-exec/neomacs/v0.0.22";
