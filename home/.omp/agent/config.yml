@@ -1,6 +1,6 @@
 # Models & context
 modelRoles:
-  default: google-ai-ultra/gemini-4-neon:high
+  default: openai-codex/gpt-6.3-astra:high
   plan: "@default"
   task: openai-codex/gpt-6.3-astra:high
   slow: openai-codex/gpt-6.3-astra:xhigh
