@@ -17,17 +17,26 @@ fmt:
 _sudo:
   sudo --validate
 
-# Decrypt only missing or outdated files with this host's key, so sudo is needed only when the config changed
+# Reuse matching plaintext from the default workspace before asking for sudo
 [script('nu')]
 decrypt:
+  def current [plain: path] {
+    ($plain | path exists) and (ls $plain).modified.0 >= (ls $"($plain).age").modified.0
+  }
+
   glob config/*.age | each {|f|
-    let plain = $f | str replace '.age' ''
-    if not ($plain | path exists) or (ls $plain).modified.0 < (ls $f).modified.0 {
-      # A failed decrypt would leave an empty file, so write to a temporary one first
-      let tmp = mktemp --tmpdir-path config
+    let plain = $f | str replace --regex '\.age$' ''
+    if (current $plain) { return }
+
+    let root = jj workspace root --name default --ignore-working-copy | complete
+    let source = $root.stdout | str trim | path join config ($plain | path basename)
+    let tmp = mktemp --tmpdir-path config
+    if $root.exit_code == 0 and (^cmp -s $f $"($source).age" | complete).exit_code == 0 and (current $source) {
+      cp --force $source $tmp
+    } else {
       sudo rage --decrypt --identity /etc/ssh/ssh_host_ed25519_key $f | save --force $tmp
-      mv --force $tmp $plain
     }
+    mv --force $tmp $plain
   } | ignore
 
 # Encrypt to every host key. Touch the plaintext afterwards so decrypt sees it as up to date
