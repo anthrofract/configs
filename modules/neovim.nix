@@ -348,6 +348,7 @@
                     keymaps.q = "actions.close";
                     skip_confirm_for_simple_edits = true;
                     view_options.show_hidden = true;
+                    watch_for_changes = true;
                   };
                 };
                 quicker = {
