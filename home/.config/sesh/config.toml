@@ -4,6 +4,6 @@ shell = "nu"
 
 [[windows]]
 panes = [
-  { command = "nvim" },
+  { command = "nvim -c SeshWorkspaces" },
   { agent = { process = "omp", command = "omp --continue", prompt_command = "omp $env.SESH_PROMPT" } },
 ]

@@ -118,6 +118,10 @@
                   jj log -r "heads(::@ & bookmarks())" --no-graph -T 'bookmarks.map(|b| b.name())'
                 }
 
+                def --env jj-cd-default-workspace [] {
+                  cd (jj workspace root --name default --ignore-working-copy | str trim)
+                }
+
                 def jj-init [] {
                   jj git init --colocate
                   jj bookmark create master
@@ -140,6 +144,7 @@
               shellAliases = {
                 cat = "bat --plain --paging=never";
                 clc = "copy-last-command";
+                dw = "jj-cd-default-workspace";
                 ff = "fastfetch";
                 ghb = "gh browse";
                 ghpr = "gh pr view (jbr)";
@@ -153,7 +158,7 @@
                 lt2 = "lsd --color always -A --date relative --group-directories-first --tree --depth 2";
                 lt3 = "lsd --color always -A --date relative --group-directories-first --tree --depth 3";
                 m = "just-make";
-                mj = "nvim -c 'lua require(\"majjit\").open()'";
+                mj = "nvim -c SeshWorkspaces";
                 ns = "nix-shell --command nu";
                 p = "omp";
                 sha = "hash sha256";

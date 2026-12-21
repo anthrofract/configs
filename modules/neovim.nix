@@ -343,10 +343,6 @@
                 };
                 oil = {
                   enable = true;
-                  lazyLoad = {
-                    enable = true;
-                    settings.event = [ "DeferredUIEnter" ];
-                  };
                   settings = {
                     default_file_explorer = true;
                     keymaps.q = "actions.close";
@@ -413,12 +409,14 @@
               extraConfigLua = ''
                 require("fzf-lua").register_ui_select()
 
-                vim.opt.rtp:append(vim.fn.expand("~/projects/majjit/default"))
+                vim.opt.rtp:append(vim.fn.expand("~/projects/majjit"))
                 package.preload.majjit = function()
                   local ext = vim.fn.has("mac") == 1 and "dylib" or "so"
-                  local path = vim.fn.expand("~/projects/majjit/default/target/release/libmajjit." .. ext)
+                  local path = vim.fn.expand("~/projects/majjit/target/release/libmajjit." .. ext)
                   assert(package.loadlib(path, "luaopen_majjit"))()
                 end
+
+                dofile("${./neovim/sesh.lua}")
               '';
             };
           }
@@ -605,6 +603,7 @@
                     lualine_z = [ ];
                   };
                   options = {
+                    always_show_tabline = false;
                     component_separators = {
                       left = "";
                       right = "";
@@ -614,6 +613,17 @@
                       right = "";
                     };
                   };
+                  tabline.lualine_a = [
+                    {
+                      __unkeyed-1 = "tabs";
+                      mode = 1;
+                      max_length.__raw = "function() return vim.o.columns end";
+                      tabs_color = {
+                        active = "Normal";
+                        inactive = "CursorLine";
+                      };
+                    }
+                  ];
                   sections = {
                     lualine_a = [ "mode" ];
                     lualine_b = [
@@ -975,6 +985,12 @@
                   key = "<leader>jj";
                   action = "<cmd>lua require('majjit').open()<CR>";
                   options.desc = "Open Majjit";
+                }
+                {
+                  mode = "n";
+                  key = "<leader>js";
+                  action = "<cmd>SeshWorkspaces<CR>";
+                  options.desc = "Sesh workspaces";
                 }
                 {
                   mode = "n";
