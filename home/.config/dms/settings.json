@@ -364,7 +364,7 @@
       "islandSatelliteGap": 12
     }
   ],
-  "configVersion": 52,
+  "configVersion": 53,
   "clockFormat": "auto",
   "padHours12Hour": false,
   "firstDayOfWeek": 1,
@@ -835,6 +835,7 @@
       "spacing": 8,
       "itemSpacing": 8,
       "margin": 8,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
