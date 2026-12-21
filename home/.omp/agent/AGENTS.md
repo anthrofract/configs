@@ -21,6 +21,29 @@
 - Prefer `~/bin/c`, a cross-platform copy/paste tool, over platform-specific commands such as `wl-copy`, `wl-paste`, `pbcopy`, or `pbpaste`: pipe content to it to copy to the clipboard, or run it interactively to paste clipboard contents.
 - When I say `cb`, and it doesn't clearly refer to something else from context, use `~/bin/c` to copy the relevant content to my clipboard, defaulting to your previous response. For example, for text we're refining, copy the latest version unless I specify another version; for a code snippet, copy the code.
 
+## Sesh
+
+- `sesh` manages task directories, jj workspaces, and terminal sessions. If your cwd is a subdirectory of `~/tasks` (for example `~/tasks/<task-id>`), you are running as a `sesh` task agent for that task.
+- Directory layout:
+  - Default workspaces for repos live directly under configured repo roots (such as `~/projects/<repo>`, `~/repos/<repo>`, and `~/work/<repo>`).
+  - Each task lives at `~/tasks/<task-id>` and starts empty. Checking out a repo into a task creates a secondary jj workspace named `<task-id>` at `~/tasks/<task-id>/<repo>` (at most one checkout per repo per task).
+- Edit boundaries:
+  - Only edit files inside your task directory and its checked-out workspaces; never edit files outside it (including default repo workspaces) without explicit permission. Reading outside the task directory is fine.
+  - When you need to edit a repo that isn't checked out yet, run `sesh checkout <repo>` first.
+- Task scratch space:
+  - Use the task root directory (`~/tasks/<task-id>`) freely for miscellaneous task files such as temp files, design docs, scratch scripts, smoke tests, and downloaded files. Prefer the task directory over `/tmp` for temporary files.
+  - Clean up unneeded scratch files as you go, but don't worry too much about it—task directories are short-lived and deleted once a task is done.
+- CLI commands (output is JSON; `show`, `checkout`, and `drop` default to the current session's task, or the enclosing task when outside a managed session):
+  - `sesh show [name]`: show the task (or default repo session) and its checked-out repos.
+  - `sesh repos`: list available repos and their default workspace paths.
+  - `sesh checkout <repo> [--task <id>] [-r <rev>]`: check out a repo into the task directory (defaults to `trunk()`).
+  - `sesh drop <repo> [--task <id>]`: forget and remove a repo checkout from the task.
+  - `sesh ls`: list all tasks and their checkouts.
+  - `sesh new [repos...] [--name <id>] [-r <rev>]`: create a new task, optionally with initial repo checkouts.
+  - `sesh open <name>` / `sesh start <name> [--prompt <text>]`: open or start a task or default repo session.
+  - `sesh delete <task>`: delete a task, its checkouts, and its session.
+  - `sesh clone <url> --repo-root <root> [--name <name>]`: clone a git repo into a configured repo root.
+
 ## Workflow
 
 - Make small changes and iterate. Discuss plans and design decisions with me before substantial implementation unless I explicitly authorize proceeding.
