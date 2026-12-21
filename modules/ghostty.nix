@@ -86,7 +86,7 @@
                 font-size = lib.mkDefault 12;
                 font-style-bold = "ExtraBold";
                 font-style-bold-italic = "ExtraBold Italic";
-                initial-command = lib.mkDefault "${pkgs.nushell}/bin/nu -il -c 'sesh open configs'";
+                initial-command = lib.mkDefault "${pkgs.nushell}/bin/nu -il -c 'if (tmux has-session | complete).exit_code == 0 { tmux attach } else { sesh open configs }'";
                 maximize = true;
                 mouse-scroll-multiplier = 1;
                 quit-after-last-window-closed = true;
