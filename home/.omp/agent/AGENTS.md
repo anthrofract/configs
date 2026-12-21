@@ -29,6 +29,7 @@
   - Each task lives at `~/tasks/<task-id>` and starts empty. Checking out a repo into a task creates a secondary jj workspace named `<task-id>` at `~/tasks/<task-id>/<repo>` (at most one checkout per repo per task).
 - Edit boundaries:
   - Only edit files inside your task directory and its checked-out workspaces; never edit files outside it (including default repo workspaces) without explicit permission. Reading outside the task directory is fine.
+  - Never modify or delete `~/tasks/<task-id>/.sesh/` or its contents. `sesh` manages that directory.
   - When you need to edit a repo that isn't checked out yet, run `sesh checkout <repo>` first.
 - Task scratch space:
   - Use the task root directory (`~/tasks/<task-id>`) freely for miscellaneous task files such as temp files, design docs, scratch scripts, smoke tests, and downloaded files. Prefer the task directory over `/tmp` for temporary files.

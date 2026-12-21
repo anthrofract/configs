@@ -38,6 +38,7 @@ recap:
   enabled: false
 
 # Tools & integrations
+readLineNumbers: true
 shellPath: /etc/nu-with-config/nu
 bash:
   direnv: "off"
@@ -54,6 +55,7 @@ theme:
 symbolPreset: nerd
 composer:
   shape: pi
+  predictionAlternatives: true
 statusLine:
   preset: custom
   separator: powerline-thin
