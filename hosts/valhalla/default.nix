@@ -7,7 +7,7 @@
         ./hardware.nix
         self.nixosModules.disko-ext4
         self.nixosModules.gui-host
-        # self.nixosModules.local-ai
+        self.nixosModules.local-ai
         self.nixosModules.nvidia
         self.nixosModules.reverse-proxy
         self.nixosModules.sunshine
