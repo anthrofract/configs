@@ -141,7 +141,7 @@ install-anywhere host target: _sudo decrypt
   just rekey
   let home = $"($files)/home/($env.USER)"
   let origin = jj git remote list | parse "{name} {url}" | where name == "origin" | get url.0
-  let repo = "projects/configs/default"
+  let repo = "projects/configs"
   mkdir ($"($home)/($repo)" | path dirname)
   chmod 700 $home
   jj git clone --colocate $origin $"($home)/($repo)"

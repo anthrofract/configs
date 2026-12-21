@@ -31,7 +31,7 @@ tern.command({
       return
     end
     local pane = cx.layout:split(owner, "right", {
-      command = "~/projects/sesh/default/target/release/sesh tui",
+      command = "~/projects/sesh/target/release/sesh tui",
     })
     if pane and cx.layout:float(pane, owner, "br", { size = { 0.66, 0.66 } }) then
       sesh_pane = pane

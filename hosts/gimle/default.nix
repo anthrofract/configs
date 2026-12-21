@@ -170,7 +170,6 @@ in
         { config, lib, ... }:
         {
           programs.nixvim.plugins.lsp.enable = lib.mkForce false;
-          programs.ghostty.settings.initial-command = "${pkgs.nushell}/bin/nu -il -c \"tms ~/scratch\"";
           programs.plasma.taskbarLaunchers = [
             "applications:com.mitchellh.ghostty.desktop"
             "applications:org.keepassxc.KeePassXC.desktop"

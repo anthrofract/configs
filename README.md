@@ -42,7 +42,7 @@ On the installing machine:
 just install-anywhere <host> <ip>
 ```
 
-This sets up the host's SSH key, wipes the target's disks, copies the repo to `~/projects/configs/default`, installs the host's system, then reboots.
+This sets up the host's SSH key, wipes the target's disks, copies the repo to `~/projects/configs`, installs the host's system, then reboots.
 
 ### After the first boot
 

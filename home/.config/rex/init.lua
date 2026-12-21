@@ -3,7 +3,7 @@ rex.action{
   title = "Open Sesh",
   run = function(ctx)
     local shell = "com.superlogical.terminal.shell"
-    local command = "~/projects/sesh/default/target/release/sesh tui"
+    local command = "~/projects/sesh/target/release/sesh tui"
     local session_id = ctx.session_id
     if not session_id then
       local picker = assert(rex.call("session.create", {
