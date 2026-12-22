@@ -1,5 +1,4 @@
 {
-  "theme": "System",
   "copy_on_select": true,
   "cursor": {
     "smooth_blink": true,
@@ -8,13 +7,16 @@
     "pulse": "ripple"
   },
   "ripples": "full",
+  "browser_close_on_open": true,
   "font_size": 16,
   "font_family": "JetBrains Mono NL",
   "font_family_bold": "JetBrains Mono NL ExtraBold",
   "font_family_bold_italic": "JetBrains Mono NL ExtraBold Italic",
+  "focus_follows_mouse": true,
   "unfocused_dim": 10,
   "surface_chat": "Spine",
   "shell": "/run/current-system/sw/bin/nu",
+  "auto_update": false,
   "keybinds": {
     "alt+0": "last_tab",
     "alt+enter": "show_previous_tab",
@@ -98,5 +100,6 @@
     "super+v": "paste",
     "super+w": "close_pane"
   },
+  "theme": "System",
   "crt_power_off": false
 }

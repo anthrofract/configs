@@ -3,15 +3,15 @@
   perSystem =
     { pkgs, system, ... }:
     let
-      version = "1.0.1";
+      version = "1.0.2";
       platforms = {
         aarch64-darwin = {
           suffix = "macos-arm64.dmg";
-          hash = "sha256-NJRyPiUbo5OqH5PDf58fC0Sxp8SHnZmr4Y6jXsICKo4=";
+          hash = "sha256-4wvV4QhbE+A1SBfrsOAhLeF1wbv4+T1JCahSq83dUT4=";
         };
         x86_64-linux = {
           suffix = "linux-x86_64.tar.gz";
-          hash = "sha256-qfRVenGzHYBBJRl0kqe/fIhLm3tZ7EF+lfrjcYFf23E=";
+          hash = "sha256-NGXfcuDQF6ykElnilY/edklBXGs4fJDXm1Hfv5K0Bbo=";
         };
       };
       platform = platforms.${system};
@@ -74,7 +74,7 @@
           inherit version;
 
           src = pkgs.fetchurl {
-            url = "https://dl.stencil.so/builds/tern/20261220-234644-5803524/Tern-${version}-${platform.suffix}";
+            url = "https://dl.stencil.so/builds/tern/20261222-113618-2d7f515/Tern-${version}-${platform.suffix}";
             inherit (platform) hash;
           };
 
