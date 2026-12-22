@@ -9,6 +9,11 @@ input {
         repeat-delay 250
         repeat-rate 30
     }
+    touchpad {
+        tap
+        tap-button-map "left-right-middle"
+        click-method "clickfinger"
+    }
     focus-follows-mouse max-scroll-amount="5%"
 }
 
@@ -32,14 +37,7 @@ layout {
         active-color "#665c54"
         inactive-color "#322d2a"
     }
-    tab-indicator {
-        position "top"
-        length total-proportion=1.0
-        width 3
-        gap 0
-        gaps-between-tabs 0
-        corner-radius 0
-    }
+    tab-indicator { place-within-column; }
 }
 
 window-rule {

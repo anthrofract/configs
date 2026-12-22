@@ -8,7 +8,7 @@
       "id": "default",
       "name": "Main Bar",
       "enabled": true,
-      "position": 1,
+      "position": 0,
       "screenPreferences": [
         "all"
       ],
@@ -20,7 +20,6 @@
           "launcherLogoMode": "custom",
           "launcherLogoCustomPath": "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg",
           "launcherLogoSizeOffset": 0,
-          "background": false,
           "launcherLogoColorOverride": ""
         },
         {
@@ -37,34 +36,40 @@
           "groupWorkspaceApps": false,
           "workspaceActiveAppHighlightEnabled": false,
           "showOccupiedWorkspacesOnly": false,
-          "workspaceUnfocusedColorMode": "sc",
-          "workspaceColorMode": "sc",
+          "workspaceUnfocusedColorMode": "custom",
+          "workspaceColorMode": "none",
           "background": false,
           "workspaceFocusedBorderEnabled": true,
-          "workspaceFocusedBorderThickness": 1
-        },
+          "workspaceFocusedBorderThickness": 2,
+          "workspaceOccupiedColorMode": "none",
+          "workspaceUnfocusedCustomColor": "#161616",
+          "workspaceFocusedBorderColor": "primaryContainer"
+        }
+      ],
+      "centerWidgets": [
         {
           "id": "focusedWindow",
           "enabled": true,
           "focusedWindowSize": 1,
           "focusedWindowShowIcon": true,
           "focusedWindowShowAppName": true,
-          "background": false
+          "background": false,
+          "overflowPriority": 2
         }
       ],
-      "centerWidgets": [],
       "rightWidgets": [
         {
           "id": "privacyIndicator",
           "enabled": true,
           "privacyShowMicIcon": false,
           "privacyShowCameraIcon": false,
-          "privacyShowScreenShareIcon": false
+          "privacyShowScreenShareIcon": false,
+          "overflowPriority": 3
         },
         {
           "id": "music",
           "enabled": true,
-          "mediaStyle": "controls",
+          "mediaStyle": "activity",
           "mediaAdaptiveWidthEnabled": true,
           "mediaShowCoverArt": true,
           "audioScrollMode": "volume",
@@ -72,10 +77,11 @@
           "mediaSmoothLyrics": false,
           "mediaShowLyrics": false,
           "mediaArtworkShape": "rounded",
-          "mediaTitleMode": "always",
+          "mediaTitleMode": "changes",
           "mediaTitleMaxWidth": 0,
-          "mediaVisualizerMode": "always",
-          "overflowPriority": -2
+          "mediaVisualizerMode": "playing",
+          "overflowPriority": 2,
+          "mediaTitleDuration": 10000
         },
         {
           "id": "dankCalendarAgenda",
@@ -120,7 +126,8 @@
           "enabled": true,
           "trayUseInlineExpansion": false,
           "trayIconSpacing": 2,
-          "background": false
+          "background": false,
+          "overflowPriority": 2
         },
         {
           "id": "battery",
@@ -130,7 +137,8 @@
           "id": "controlCenterButton",
           "enabled": true,
           "showBatteryIcon": true,
-          "background": false
+          "background": false,
+          "overflowPriority": 2
         },
         {
           "id": "weather",
@@ -143,7 +151,8 @@
           "clockDateOrder": "dateFirst",
           "clockNotificationBadge": false,
           "clockClickAction": "dash",
-          "background": false
+          "background": false,
+          "overflowPriority": 10
         }
       ],
       "spacing": 0,
@@ -156,12 +165,12 @@
       "attachToScreenEdge": false,
       "followInterfaceStyle": true,
       "transparency": 1,
-      "surfaceColor": "default",
-      "surfaceCustomColor": "#6750A4",
+      "surfaceColor": "custom",
+      "surfaceCustomColor": "#000000",
       "widgetFollowInterfaceStyle": false,
       "widgetTransparency": 1,
       "squareCorners": true,
-      "noBackground": false,
+      "noBackground": true,
       "widgetStyle": "pills",
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
@@ -170,7 +179,7 @@
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
-      "borderEnabled": true,
+      "borderEnabled": false,
       "borderColor": "surfaceText",
       "borderOpacity": 0.2,
       "borderThickness": 1,
@@ -204,11 +213,10 @@
       "shadowDirectionMode": "inherit",
       "shadowDirection": "top",
       "clickThrough": false,
-      "hoverPopouts": false,
+      "hoverPopouts": true,
       "hoverPopoutDelay": 150,
-      "island": false,
       "dot": false,
-      "connectedPopouts": true
+      "connectedPopouts": false
     },
     {
       "id": "dot1795549233233",
@@ -358,7 +366,6 @@
       "clickThrough": false,
       "hoverPopouts": false,
       "hoverPopoutDelay": 150,
-      "island": false,
       "dot": true,
       "islandCompactThickness": 38,
       "islandSatelliteGap": 12
@@ -812,11 +819,11 @@
       "trigger": "?"
     }
   },
-  "launcherStyle": "full",
+  "launcherStyle": "spotlight",
   "dankLauncherV2Size": "medium",
   "dankLauncherV2ShowSourceBadges": false,
-  "dankLauncherV2BorderEnabled": false,
-  "launcherEnterAction": "launch",
+  "dankLauncherV2BorderEnabled": true,
+  "launcherEnterAction": "focus",
   "rememberLastQuery": false,
   "dockConfigs": [
     {
@@ -1079,5 +1086,10 @@
   },
   "fontScale": 1.25,
   "useAutoLocation": false,
-  "keybindsModifierStyle": "windows"
+  "keybindsModifierStyle": "windows",
+  "connectedFrameBarStyleBackups": {},
+  "frameEnabled": false,
+  "dankLauncherV2BorderThickness": 1,
+  "dankLauncherV2BorderColor": "outline",
+  "modalDarkenBackground": true
 }

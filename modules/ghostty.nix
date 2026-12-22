@@ -92,8 +92,8 @@
                 theme = "GruvboxDarkHardCVD";
                 window-padding-balance = false;
                 window-padding-color = "extend-always";
-                window-padding-x = 2;
-                window-padding-y = "2,0";
+                window-padding-x = 3;
+                window-padding-y = "7,0";
                 keybind = [
                   "super+-=decrease_font_size:1"
                   "super+==increase_font_size:1"

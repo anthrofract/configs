@@ -8,11 +8,12 @@
     "enabled": true,
     "refreshInterval": 60,
     "dynamicWidth": true,
-    "lookAheadDays": 1
+    "lookAheadDays": 1,
+    "barContentWidth": 240
   },
   "dankKDEConnect": {
     "enabled": true,
-    "selectedDeviceId": "8dfc2dd197394e74ac92c0063370e007",
+    "selectedDeviceId": "7e98d90b15794fe886cb4e39f5e14721",
     "showDevicePlaceholder": false
   }
 }
