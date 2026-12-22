@@ -8,6 +8,9 @@ in
     {
       programs.steam = {
         enable = true;
+        package = pkgs.steam.override {
+          extraEnv.PROTON_ENABLE_WAYLAND = "1";
+        };
         # gamescopeSession.enable = true;
         protontricks.enable = true;
         extraCompatPackages = [ pkgs.proton-ge-bin ];
