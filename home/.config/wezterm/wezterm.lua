@@ -1,9 +1,5 @@
 local wezterm = require("wezterm")
 
-local function send(key, text)
-  return { key = key, mods = "SUPER", action = wezterm.action.SendString(text) }
-end
-
 -- Theme picker: fzf sets user vars on each highlight, which apply the scheme to the window
 wezterm.on("user-var-changed", function(window, _, name, value)
   if name ~= "theme_preview" and name ~= "theme_pick" then
@@ -95,12 +91,7 @@ return {
   },
 
   keys = {
-    send("LeftArrow", "\x08"),
-    send("DownArrow", "\x0a"),
-    send("UpArrow", "\x0b"),
-    send("RightArrow", "\x0c"),
-    send("\\", "\x1c"),
-    send("s", "\x1bS"),
+    { key = "s", mods = "SUPER", action = wezterm.action.SendString("\x1bS") },
     { key = "t", mods = "SUPER|SHIFT", action = pick_theme },
   },
 }

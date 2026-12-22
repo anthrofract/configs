@@ -15,6 +15,7 @@
       imports = [
         self.commonModules.configs-repo
         self.nixosModules.dux
+        self.nixosModules.nvg
       ];
 
       options.niri.startupApps = lib.mkOption {

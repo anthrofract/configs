@@ -137,7 +137,10 @@ binds {
     Super+Shift+BackSpace repeat=false { expand-column-to-available-width; }
     Super+Shift+grave repeat=false { toggle-column-tabbed-display; }
 
-    // Leave Super+arrows to Ghostty for tmux and Neovim pane navigation.
+    Super+Left repeat=false { spawn "nvg" "--hooks" "nvim,tmux" "left"; }
+    Super+Right repeat=false { spawn "nvg" "--hooks" "nvim,tmux" "right"; }
+    Super+Up repeat=false { spawn "nvg" "--hooks" "nvim,tmux" "up"; }
+    Super+Down repeat=false { spawn "nvg" "--hooks" "nvim,tmux" "down"; }
     Super+Alt+Left repeat=false { focus-column-left; }
     Super+Alt+Right repeat=false { focus-column-right; }
     Super+Alt+Up repeat=false { focus-window-up; }

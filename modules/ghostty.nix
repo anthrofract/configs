@@ -99,11 +99,6 @@
                   "super+==increase_font_size:1"
                   "super+c=copy_to_clipboard"
                   "super+v=paste_from_clipboard"
-                  ''super+left=text:\x08''
-                  ''super+down=text:\x0a''
-                  ''super+up=text:\x0b''
-                  ''super+right=text:\x0c''
-                  ''super+\=text:\x1c''
                   ''super+s=text:\x1bS''
                 ];
               };

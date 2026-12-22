@@ -19,6 +19,7 @@
     {
       imports = [
         self.commonModules.configs-repo
+        self.nixosModules.nvg
         # hyprland.lua routes the launcher, lock, OSD keys and more through Dux
         self.nixosModules.dux
       ];

@@ -194,6 +194,7 @@ hl.bind(mod .. " + grave", function()
 end)
 
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
+  hl.bind(mod .. " + " .. dir, hl.dsp.exec_cmd("nvg --hooks nvim,tmux " .. dir))
   hl.bind(mod .. " + ALT + " .. dir, hl.dsp.focus({ direction = dir }))
   hl.bind(mod .. " + ALT + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
 end

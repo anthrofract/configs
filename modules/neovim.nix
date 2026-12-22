@@ -382,13 +382,6 @@
                   };
                 };
                 sleuth.enable = true;
-                tmux-navigator = {
-                  enable = true;
-                  lazyLoad = {
-                    enable = true;
-                    settings.event = [ "DeferredUIEnter" ];
-                  };
-                };
                 treesitter-textobjects = {
                   enable = true;
                   lazyLoad = {
