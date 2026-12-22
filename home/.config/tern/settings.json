@@ -13,8 +13,11 @@
   "font_family_bold": "JetBrains Mono NL ExtraBold",
   "font_family_bold_italic": "JetBrains Mono NL ExtraBold Italic",
   "focus_follows_mouse": true,
+  "pane_headers": "Always",
   "unfocused_dim": 10,
+  "material": "Solid",
   "surface_chat": "Spine",
+  "chat_width": "Wide",
   "shell": "/run/current-system/sw/bin/nu",
   "auto_update": false,
   "keybinds": {

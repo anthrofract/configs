@@ -55,6 +55,11 @@ theme:
 symbolPreset: nerd
 composer:
   shape: pi
+  bar:
+    - path
+    - status
+    - mode
+  providerIcon: true
   predictionAlternatives: true
 statusLine:
   preset: custom
