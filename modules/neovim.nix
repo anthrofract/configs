@@ -621,7 +621,7 @@
                       max_length.__raw = "function() return vim.o.columns end";
                       tabs_color = {
                         active = "Normal";
-                        inactive = "CursorLine";
+                        inactive = "TabLine";
                       };
                     }
                   ];
