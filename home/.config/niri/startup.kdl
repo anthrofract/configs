@@ -1,0 +1,35 @@
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
+workspace "6"
+
+window-rule {
+    match at-startup=true app-id=r#"^(helium|slack|signal|org\.keepassxc\.KeePassXC)$"#
+    open-focused false
+    open-fullscreen false
+}
+
+window-rule {
+    match at-startup=true app-id="^helium$"
+    open-on-workspace "1"
+    open-maximized true
+}
+
+window-rule {
+    match at-startup=true app-id="^slack$"
+    open-on-workspace "3"
+    open-maximized true
+}
+
+window-rule {
+    match at-startup=true app-id="^signal$"
+    open-on-workspace "4"
+}
+
+window-rule {
+    match at-startup=true app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    open-on-workspace "6"
+    open-maximized true
+}

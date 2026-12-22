@@ -160,6 +160,7 @@ hl.bind(mod .. " + Return", app("ghostty"))
 hl.bind(mod .. " + E", app("dolphin"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("uwsm stop"))
 
+hl.bind(mod .. " + F1", dms("keybinds toggle hyprland"))
 hl.bind(mod .. " + space", dms("spotlight toggle"))
 hl.bind("CTRL + ALT + L", dms("lock lock"))
 hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"))

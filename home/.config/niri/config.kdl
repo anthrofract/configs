@@ -1,0 +1,201 @@
+// UWSM manages the session, so niri runs without --session.
+debug { dbus-interfaces-in-non-session-instances; }
+spawn-at-startup "uwsm" "finalize"
+spawn-at-startup "niri" "msg" "action" "focus-workspace" "2"
+hotkey-overlay { skip-at-startup; }
+
+input {
+    keyboard {
+        repeat-delay 250
+        repeat-rate 30
+    }
+    focus-follows-mouse max-scroll-amount="5%"
+}
+
+prefer-no-csd
+
+layout {
+    gaps 10
+    struts {
+        left -10
+        right -10
+        top -10
+        bottom -10
+    }
+    default-column-width { proportion 0.5; }
+    always-center-single-column
+
+    focus-ring { off; }
+    border {
+        on
+        width 1
+        active-color "#665c54"
+        inactive-color "#322d2a"
+    }
+    tab-indicator {
+        position "top"
+        length total-proportion=1.0
+        width 3
+        gap 0
+        gaps-between-tabs 0
+        corner-radius 0
+    }
+}
+
+window-rule {
+    open-maximized-to-edges false
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-floating=true
+    shadow {
+        on
+        softness 24
+        spread 2
+        color "#00000060"
+    }
+}
+
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    block-out-from "screencast"
+}
+
+window-rule {
+    match is-window-cast-target=true
+    border {
+        active-color "#fe8019"
+        inactive-color "#fe8019"
+        urgent-color "#fe8019"
+    }
+}
+
+window-rule {
+    match at-startup=true app-id=r#"^com\.mitchellh\.ghostty$"#
+    open-on-workspace "2"
+    open-focused true
+    open-fullscreen false
+    open-maximized true
+}
+
+animations {
+    slowdown 0.5
+    workspace-switch { off; }
+}
+
+include "host.kdl"
+
+recent-windows {
+    highlight {
+        active-color "#665c54"
+        urgent-color "#fb4934"
+        padding 10
+        corner-radius 10
+    }
+
+    // Custom switcher bindings replace the defaults
+    binds {
+        Alt+Tab { next-window; }
+        Alt+Shift+Tab { previous-window; }
+        Alt+grave { next-window filter="app-id"; }
+        Alt+Shift+grave { previous-window filter="app-id"; }
+
+        Super+Tab { next-window; }
+        Super+Shift+Tab { previous-window; }
+        Super+grave { next-window scope="workspace"; }
+        Super+Shift+grave { previous-window scope="workspace"; }
+    }
+}
+
+binds {
+    Super+F1 repeat=false { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
+    Super+Return repeat=false { spawn "uwsm" "app" "--" "ghostty"; }
+    Super+E repeat=false { spawn "uwsm" "app" "--" "dolphin"; }
+    Ctrl+Alt+Delete repeat=false { spawn "uwsm" "stop"; }
+
+    Super+Space repeat=false { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Ctrl+Alt+L repeat=false { spawn "dms" "ipc" "call" "lock" "lock"; }
+    Print repeat=false { spawn "dms" "screenshot"; }
+    XF86Tools repeat=false { spawn "dms" "screenshot"; }
+    Ctrl+Space repeat=false { spawn "pkill" "-USR2" "-n" "handy"; }
+
+    Super+Alt+S repeat=false { set-dynamic-cast-window; }
+    Super+Alt+Shift+S repeat=false { set-dynamic-cast-monitor; }
+    Super+Alt+X repeat=false { clear-dynamic-cast-target; }
+
+    Super+Q repeat=false { close-window; }
+    Super+Ctrl+Escape repeat=false { spawn-sh "pid=$(niri msg -j focused-window | jq -er '.pid | select(. > 1)') && kill -KILL \"$pid\""; }
+    Super+Shift+Space repeat=false { toggle-window-floating; }
+    Super+Page_Up repeat=false { maximize-column; }
+    Super+Shift+Page_Up repeat=false { fullscreen-window; }
+    Super+Ctrl+Page_Up repeat=false { toggle-windowed-fullscreen; }
+    Super+Page_Down repeat=false { switch-preset-column-width; }
+    Super+Shift+Page_Down repeat=false { switch-preset-column-width-back; }
+    Super+BackSpace repeat=false { center-column; }
+    Super+Shift+BackSpace repeat=false { expand-column-to-available-width; }
+    Super+Shift+grave repeat=false { toggle-column-tabbed-display; }
+
+    // Leave Super+arrows to Ghostty for tmux and Neovim pane navigation.
+    Super+Alt+Left repeat=false { focus-column-left; }
+    Super+Alt+Right repeat=false { focus-column-right; }
+    Super+Alt+Up repeat=false { focus-window-up; }
+    Super+Alt+Down repeat=false { focus-window-down; }
+    Super+Alt+Shift+Left repeat=false { move-column-left; }
+    Super+Alt+Shift+Right repeat=false { move-column-right; }
+    Super+Alt+Shift+Up repeat=false { move-window-up; }
+    Super+Alt+Shift+Down repeat=false { move-window-down; }
+    Super+Ctrl+Left repeat=false { consume-or-expel-window-left; }
+    Super+Ctrl+Right repeat=false { consume-or-expel-window-right; }
+
+    Super+Tab repeat=false { focus-workspace-previous; }
+    Super+0 repeat=false { toggle-overview; }
+    Super+Ctrl+Up repeat=false { focus-workspace-up; }
+    Super+Ctrl+Down repeat=false { focus-workspace-down; }
+    Super+Ctrl+Shift+Up repeat=false { move-window-to-workspace-up; }
+    Super+Ctrl+Shift+Down repeat=false { move-window-to-workspace-down; }
+
+    Super+1 repeat=false { focus-workspace 1; }
+    Super+2 repeat=false { focus-workspace 2; }
+    Super+3 repeat=false { focus-workspace 3; }
+    Super+4 repeat=false { focus-workspace 4; }
+    Super+5 repeat=false { focus-workspace 5; }
+    Super+6 repeat=false { focus-workspace 6; }
+    Super+7 repeat=false { focus-workspace 7; }
+    Super+8 repeat=false { focus-workspace 8; }
+    Super+9 repeat=false { focus-workspace 9; }
+    Super+Shift+1 repeat=false { move-window-to-workspace 1; }
+    Super+Shift+2 repeat=false { move-window-to-workspace 2; }
+    Super+Shift+3 repeat=false { move-window-to-workspace 3; }
+    Super+Shift+4 repeat=false { move-window-to-workspace 4; }
+    Super+Shift+5 repeat=false { move-window-to-workspace 5; }
+    Super+Shift+6 repeat=false { move-window-to-workspace 6; }
+    Super+Shift+7 repeat=false { move-window-to-workspace 7; }
+    Super+Shift+8 repeat=false { move-window-to-workspace 8; }
+    Super+Shift+9 repeat=false { move-window-to-workspace 9; }
+
+    // Super+left/right drag are niri's built-in move/resize gestures.
+    Super+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Super+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Super+TouchpadScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Super+TouchpadScrollDown cooldown-ms=150 { focus-workspace-down; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+    Shift+XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "1"; }
+    Shift+XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "1"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
+    Shift+XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "1" ""; }
+    Shift+XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "1" ""; }
+
+    XF86AudioMute allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioMicMute allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "audio" "micmute"; }
+    Super+XF86AudioMute allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "audio" "micmute"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true repeat=false { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true repeat=false { spawn "playerctl" "previous"; }
+    XF86AudioStop allow-when-locked=true repeat=false { spawn "playerctl" "stop"; }
+}

@@ -28,6 +28,14 @@
       services.automatic-timezoned.enable = true;
       services.geoclue2.geoProviderUrl = "https://api.beacondb.net/v1/geolocate";
 
+      niri.startupApps = [
+        "helium.desktop"
+        "com.mitchellh.ghostty.desktop"
+        "slack.desktop"
+        "signal.desktop"
+        "%h/bin/unlock-keepass %h/keepass/main.kdbx"
+      ];
+
       # Fingerprint reader. The login screen takes the password only, so KDE Wallet always unlocks;
       # the lock screen accepts either, since Plasma checks both at the same time.
       services.fprintd.enable = true;

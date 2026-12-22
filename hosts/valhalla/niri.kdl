@@ -1,0 +1,21 @@
+output "Samsung Electric Company Odyssey G8 HCNW801243" {
+    mode "3840x2160"
+    scale 1.25
+}
+
+include "startup.kdl"
+
+window-rule {
+    match at-startup=true app-id=r#"^com\.fastmail\.Fastmail$"#
+    open-on-workspace "4"
+    open-focused false
+    open-fullscreen false
+}
+
+window-rule {
+    match at-startup=true app-id="^spotify$"
+    open-on-workspace "5"
+    open-focused false
+    open-fullscreen false
+    open-maximized true
+}

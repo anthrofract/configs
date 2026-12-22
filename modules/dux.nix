@@ -8,7 +8,8 @@
       ...
     }:
     let
-      sessionTarget = "wayland-session-xdg-autostart@hyprland.desktop.target";
+      hyprlandTarget = "wayland-session-xdg-autostart@hyprland.desktop.target";
+      niriTarget = "wayland-session-xdg-autostart@niri.target";
       dmsPackage = inputs.dux-shell.packages.${pkgs.stdenv.hostPlatform.system}.dms-shell;
       # Delay slightly so the launcher modal finishes closing before the screen is captured
       dmsScreenshot = pkgs.writeShellScript "dms-screenshot-launcher" ''
@@ -22,7 +23,7 @@
       programs.dux-shell = {
         enable = true;
         package = dmsPackage;
-        systemd.target = sessionTarget;
+        systemd.target = hyprlandTarget;
         excludePackages = [ pkgs.matugen ];
         plugins = {
           Calculator.src = inputs.dank-calculator;
@@ -35,8 +36,12 @@
       programs.dank-calendar = {
         enable = true;
         systemd.enable = true;
-        systemd.target = sessionTarget;
+        systemd.target = hyprlandTarget;
       };
+
+      # Both modules accept a single target. Add Niri without changing the packaged units' ordering.
+      systemd.user.services.dms.wantedBy = [ niriTarget ];
+      systemd.user.services.dcal.wantedBy = [ niriTarget ];
 
       home-manager.sharedModules = [
         {

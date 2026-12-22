@@ -50,6 +50,7 @@ in
         self.nixosModules.fonts
         self.nixosModules.home-manager
         self.nixosModules.hyprland
+        self.nixosModules.niri
         self.nixosModules.plasma
         self.nixosModules.rex-rune
         self.nixosModules.rex-server
@@ -130,14 +131,15 @@ in
       isoImage.makeEfiBootable = true;
       isoImage.makeUsbBootable = true;
       isoImage.appendToMenuLabel = " Gimle Live";
-      isoImage.configurationName = "Hyprland";
+      isoImage.configurationName = "Niri";
       isoImage.edition = "gimle";
       system.disableInstallerTools = true;
 
       # Desktop and input
+      niri.startupApps = [ "com.mitchellh.ghostty.desktop" ];
       services.displayManager = {
         plasma-login-manager.enable = true;
-        defaultSession = "hyprland-uwsm";
+        defaultSession = "niri-uwsm";
         autoLogin = {
           enable = true;
           user = userName;
@@ -187,11 +189,13 @@ in
           };
           # No repo on the live system, so ship a copy instead of the live link
           xdg.configFile."hypr/host.lua".source = lib.mkForce ./hypr.lua;
+          xdg.configFile."niri/host.kdl".source = lib.mkForce ./niri.kdl;
           home.file = {
             "bin/c".source = ../../home/bin/c;
             "bin/gen-seed".source = ../../home/bin/gen-seed;
             "bin/tms".source = ../../home/bin/tms;
             ".config/helix".source = ../../home/.config/helix;
+            ".config/niri/config.kdl".source = ../../home/.config/niri/config.kdl;
             ".config/hypr" = {
               source = ../../home/.config/hypr;
               recursive = true;

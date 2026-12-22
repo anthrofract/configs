@@ -23,7 +23,15 @@ in
         ];
       };
 
-      services.displayManager.plasma-login-manager.enable = true;
+      services.displayManager = {
+        plasma-login-manager.enable = true;
+        defaultSession = "niri-uwsm";
+        autoLogin = {
+          enable = true;
+          user = userName;
+        };
+      };
+
       # nixpkgs bakes PreselectedSession=plasma.desktop into the greeter's defaults, which beats the
       # remembered last session. Only /etc/plasmalogin.conf outranks it; .conf.d files don't
       environment.etc."plasmalogin.conf".text = ''
@@ -31,14 +39,6 @@ in
         PreselectedSession=
       '';
 
-      # Log in automatically
-      services.displayManager = {
-        defaultSession = "hyprland-uwsm";
-        autoLogin = {
-          enable = true;
-          user = userName;
-        };
-      };
       # Unlock KDE Wallet with the LUKS passphrase
       security.pam.services.plasmalogin-autologin.rules.auth = {
         systemd-loadkey = {

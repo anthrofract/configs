@@ -29,6 +29,16 @@
 
       services.reverse-proxy.domain = "valhalla";
 
+      niri.startupApps = [
+        "helium.desktop"
+        "com.mitchellh.ghostty.desktop"
+        "slack.desktop"
+        "fastmail.desktop"
+        "signal.desktop"
+        "spotify.desktop"
+        "%h/bin/unlock-keepass %h/keepass/main.kdbx"
+      ];
+
       home-manager.sharedModules = [
         {
           home.stateVersion = "24.11";

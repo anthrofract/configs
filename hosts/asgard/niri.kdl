@@ -1,0 +1,6 @@
+output "eDP-1" {
+    scale 1.67
+    variable-refresh-rate
+}
+
+include "startup.kdl"

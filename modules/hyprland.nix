@@ -8,9 +8,8 @@
       ...
     }:
     let
-      # The Hyprland session also lists KDE in XDG_CURRENT_DESKTOP, which would start these
-      # KDE-only autostart entries. A copy in ~/.config/autostart replaces the system entry;
-      # NotShowIn=Hyprland skips it in Hyprland while Plasma still starts it.
+      # Hyprland and Niri both list KDE in XDG_CURRENT_DESKTOP. Override these KDE-only
+      # autostart entries in ~/.config/autostart so they still start only in Plasma.
       kdeAutostarts = {
         "kwrited-autostart.desktop" = pkgs.kdePackages.kwrited;
         "org.kde.discover.notifier.desktop" = pkgs.kdePackages.discover;
@@ -44,7 +43,7 @@
             name: package:
             lib.nameValuePair "autostart/${name}" {
               source = pkgs.runCommand name { } ''
-                sed '/^\[Desktop Entry\]/a NotShowIn=Hyprland;' ${package}/etc/xdg/autostart/${name} > $out
+                sed '/^\[Desktop Entry\]/a NotShowIn=Hyprland;niri;' ${package}/etc/xdg/autostart/${name} > $out
               '';
             }
           ) kdeAutostarts;

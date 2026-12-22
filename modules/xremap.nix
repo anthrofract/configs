@@ -40,6 +40,7 @@ in
         ];
         withKDE = config.services.desktopManager.plasma6.enable;
         withHypr = config.programs.hyprland.enable;
+        withNiri = config.programs.uwsm.waylandCompositors ? niri;
         serviceMode = "user";
         userName = id.userName;
         config = {
@@ -64,6 +65,7 @@ in
           keymap = [
             {
               name = "Mac-like shortcuts";
+              exact_match = true;
               application = {
                 not = [
                   "/(?i)emacs/"

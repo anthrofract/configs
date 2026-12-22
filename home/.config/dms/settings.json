@@ -370,7 +370,8 @@
   "firstDayOfWeek": 1,
   "clockDateFormat": "ddd MMM d",
   "dmsWindowsFloatingSeeded": [
-    "hyprland"
+    "hyprland",
+    "niri"
   ],
   "currentThemeName": "monochrome",
   "useFahrenheit": true,
