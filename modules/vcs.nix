@@ -5,6 +5,12 @@ in
 {
   flake.commonModules.vcs =
     { pkgs, ... }:
+    let
+      workspaceSync = pkgs.writers.writeNu "jj-workspace-sync" ''
+        $env.PATH = ($env.PATH | prepend ["${pkgs.jujutsu}/bin" "${pkgs.watchman}/bin"])
+        ${builtins.readFile ./jj-workspace-sync.nu}
+      '';
+    in
     {
       environment.systemPackages = [
         pkgs.git
@@ -12,6 +18,14 @@ in
       ];
 
       home-manager.sharedModules = [
+        (
+          { lib, ... }:
+          {
+            home.activation.jjWorkspaceSync = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+              run ${workspaceSync}
+            '';
+          }
+        )
         {
           # The private keys live in KeePassXC; ssh matches these public keys against its agent
           home.file.".ssh/${ids.personal.sshKey}.pub".text = ids.personal.sshPublicKey;
