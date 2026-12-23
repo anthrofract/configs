@@ -1,0 +1,50 @@
+--- a/DankCalendarWidget.qml
++++ b/DankCalendarWidget.qml
+@@ -1305,6 +1305,6 @@
+         Item {
+             id: hPill
+ 
+-            readonly property bool showTitle: !root.hasEvent || root.pillDisplayMode !== "countdownOnly"
++            readonly property bool showTitle: root.hasEvent && root.pillDisplayMode !== "countdownOnly"
+             readonly property bool showTime: root.hasEvent && root.pillDisplayMode !== "titleOnly"
+             readonly property bool showDot: showTime && showTitle
+@@ -1361,7 +1361,7 @@
+ 
+                         visible: hPill.showTitle
+                         width: root.scrollTitle ? implicitWidth : summaryClip.width
+-                        text: root.hasEvent ? root.eventSummary : "No events"
++                        text: root.hasEvent ? root.eventSummary : ""
+                         textFormat: Text.PlainText
+                         wrapMode: Text.NoWrap
+                         maximumLineCount: 1
+@@ -1475,7 +1475,7 @@
+ 
+                 StyledText {
+                     width: root.widgetThickness
+-                    text: root.hasEvent ? root.eventSummary : "—"
++                    text: root.hasEvent ? root.eventSummary : ""
+                     textFormat: Text.PlainText
+                     font.pixelSize: root.barLabelSize
+                     color: Theme.surfaceText
+@@ -1484,7 +1484,7 @@
+                     maximumLineCount: 1
+                     elide: Text.ElideRight
+                     anchors.horizontalCenter: parent.horizontalCenter
+-                    visible: root.pillDisplayMode !== "countdownOnly"
++                    visible: root.hasEvent && root.pillDisplayMode !== "countdownOnly"
+                 }
+ 
+                 NumericText {
+--- a/tests/test-pill-layout.js
++++ b/tests/test-pill-layout.js
+@@ -148,7 +148,6 @@
+-// With no event at all the pill still shows "No events", in every mode.
+ for (const mode of ['full', 'countdownOnly', 'titleOnly']) {
+-    const empty = layout({hasEvent: false, pluginData: {pillDisplayMode: mode, barContentWidth: 320}});
+-    assert.equal(empty.showTitle, true, mode + ': "No events" is always visible');
++    const empty = layout({hasEvent: false, dynamicWidth: true, pluginData: {pillDisplayMode: mode}});
++    assert.equal(empty.showTitle, false, mode + ': no title without an event');
+     assert.equal(empty.showTime, false, mode + ': no countdown without an event');
+-    assert.ok(empty.clip > 0, mode + ': and it has room to render');
++    assert.equal(empty.width, context.root.iconSize, mode + ': only the icon takes space');
+ }

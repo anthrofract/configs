@@ -51,6 +51,7 @@
             src = inputs.dms-dankcalendar;
             patches = [
               ./dux/dank-calendar-agenda-hours.patch
+              ./dux/dank-calendar-agenda-icon-only.patch
               # Join opens links through `dms open`, which always shows the browser picker
               ./dux/dank-calendar-agenda-xdg-open.patch
             ];
