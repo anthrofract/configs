@@ -109,6 +109,7 @@
               enable = true;
               defaultEditor = true;
               wrapRc = true;
+              luaLoader.enable = true;
               nixpkgs.source = inputs.nixpkgs-latest;
 
               globals.mapleader = " ";
@@ -148,10 +149,6 @@
               };
 
               colorscheme = "GruvboxDarkHardCVD";
-              colorschemes.bamboo = {
-                enable = true;
-                settings = bamboo;
-              };
 
               extraFiles = {
                 "colors/GruvboxDarkHardCVD.lua".text = ''
@@ -160,9 +157,11 @@
                       package.loaded[name] = nil
                     end
                   end
+                  local bamboo = require("bamboo")
+                  bamboo.setup()
                   ${setBambooColors gruvboxDarkHardCVD}
                   vim.o.background = "dark"
-                  require("bamboo").colorscheme()
+                  bamboo.colorscheme()
                   for i, color in ipairs(${toLua gruvboxDarkHardCVD.terminalColors}) do
                     vim.g["terminal_color_" .. (i - 1)] = color
                   end
@@ -269,6 +268,7 @@
                 fzf-lua = {
                   enable = true;
                   settings = {
+                    ui_select = inputs.nixvim.lib.nixvim.emptyTable;
                     git.status.actions = {
                       left = false;
                       right = false;
@@ -315,20 +315,25 @@
                   enable = true;
                   mockDevIcons = true;
                 };
-                neogit.enable = true;
+                neogit = {
+                  enable = true;
+                  lazyLoad.settings.cmd = [
+                    "Neogit"
+                    "NeogitCommit"
+                    "NeogitLogCurrent"
+                    "NeogitResetState"
+                  ];
+                };
                 nvim-autopairs = {
                   enable = true;
-                  lazyLoad = {
-                    enable = true;
-                    settings.event = [ "DeferredUIEnter" ];
-                  };
+                  lazyLoad.settings.event = "InsertEnter";
                   settings.check_ts = true;
                 };
                 nvim-bqf = {
                   enable = true;
-                  lazyLoad = {
-                    enable = true;
-                    settings.event = [ "DeferredUIEnter" ];
+                  lazyLoad.settings = {
+                    ft = "qf";
+                    cmd = "BqfAutoToggle";
                   };
                   settings.preview = {
                     border = "single";
@@ -354,10 +359,7 @@
                 };
                 quicker = {
                   enable = true;
-                  lazyLoad = {
-                    enable = true;
-                    settings.event = [ "DeferredUIEnter" ];
-                  };
+                  lazyLoad.settings.ft = "qf";
                 };
                 render-markdown = {
                   enable = true;
@@ -397,13 +399,13 @@
               };
 
               extraPlugins = [
+                # The Nixvim Bamboo module would apply the base theme before our variant.
+                pkgs.vimPlugins.bamboo-nvim
                 pkgs.vimPlugins.nui-nvim
                 pkgs.vimPlugins.nvim-various-textobjs
               ];
 
               extraConfigLua = ''
-                require("fzf-lua").register_ui_select()
-
                 vim.opt.rtp:append(vim.fn.expand("~/projects/majjit"))
                 package.preload.majjit = function()
                   local ext = vim.fn.has("mac") == 1 and "dylib" or "so"
@@ -600,6 +602,7 @@
                   options = {
                     always_divide_middle = false;
                     always_show_tabline = false;
+                    refresh.refresh_time = 50;
                     component_separators = {
                       left = "";
                       right = "";
@@ -676,7 +679,18 @@
                           end
                         '';
                       }
-                      "diff"
+                      {
+                        __unkeyed-1 = "diff";
+                        # Reuse sign counts instead of spawning git diff on every buffer switch and save.
+                        source.__raw = ''
+                          function()
+                            local diff = vim.b.gitsigns_status_dict
+                            if diff then
+                              return { added = diff.added, modified = diff.changed, removed = diff.removed }
+                            end
+                          end
+                        '';
+                      }
                       {
                         __unkeyed-1 = "branch";
                         icon = "";
@@ -1036,11 +1050,7 @@
                 {
                   mode = "n";
                   key = "<leader>m";
-                  action.__raw = ''
-                    function()
-                      require("fzf-lua").oldfiles({ cwd_only = true })
-                    end
-                  '';
+                  action = "<cmd>FzfLua oldfiles cwd_only=true<CR>";
                   options.desc = "Open recent files picker";
                 }
                 {

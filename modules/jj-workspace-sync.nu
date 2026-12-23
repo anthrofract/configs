@@ -21,22 +21,15 @@ def repo-dir [root: path] {
   }
 }
 
+const script = path self
+
 def register [root: path, trigger: record] {
-  watchman watch $root | ignore
   [trigger $root $trigger] | to json -r | watchman -j | ignore
 }
 
-def main [] {
-  const script = path self
-  # Watchman rewrites state beside its socket when jj registers a new workspace
-  let dir = watchman get-sockname | from json | get sockname | path dirname
-  register $dir {
-    name: jj-workspace-discovery
-    command: [$script]
-    expression: [name state]
-  }
-
-  let repos = watchman watch-list | from json | get roots | each {|root|
+def 'main discover' [] {
+  let roots = watchman watch-list | from json | get roots
+  let repos = $roots | each {|root|
     try { repo-dir $root } catch {|err| print -e $"($root): ($err.msg)" }
   } | uniq
 
@@ -45,6 +38,7 @@ def main [] {
     try {
       let heads = $repo | path join op_heads heads
       if ($heads | path exists) {
+        if $heads not-in $roots { watchman watch $heads | ignore }
         register $heads {
           name: jj-workspace-sync
           command: [$script snapshot]
@@ -54,4 +48,16 @@ def main [] {
       }
     } catch {|err| print -e $"($repo): ($err.msg)" }
   }
+}
+
+def main [] {
+  # Watchman rewrites state beside its socket when jj registers a new workspace
+  let dir = watchman get-sockname | from json | get sockname | path dirname
+  watchman watch $dir | ignore
+  register $dir {
+    name: jj-workspace-discovery
+    command: [$script discover]
+    expression: [name state]
+  }
+  main discover
 }

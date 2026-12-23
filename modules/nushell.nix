@@ -5,11 +5,13 @@
     {
       environment.systemPackages = [ pkgs.nushell ];
 
-      environment.etc."nu-with-config/nu".source = pkgs.writers.writeNu "nu-with-config" ''
-        def --wrapped main [...args] {
-          exec ${lib.getExe pkgs.nushell} --config $nu.config-path ...$args
-        }
-      '';
+      environment.etc."nu-with-config/nu".source =
+        let
+          configHome = if pkgs.stdenv.hostPlatform.isDarwin then "Library/Application Support" else ".config";
+        in
+        pkgs.writeShellScript "nu-with-config" ''
+          exec ${lib.getExe pkgs.nushell} --config "''${XDG_CONFIG_HOME:-$HOME/${configHome}}/nushell/config.nu" "$@"
+        '';
 
       home-manager.sharedModules = [
         (
@@ -42,22 +44,12 @@
                     } else {
                       $env.PWD
                     }
-
                     let time = date now | format date '%I:%M%P '
+                    let ms = $env.CMD_DURATION_MS | into int
+                    let duration = if $ms > 1000 { $" ($ms // 1000)s" } else { "" }
+                    let path_color = if (is-admin) { ansi red_bold } else { ansi blue }
 
-                    let duration = if ($env.CMD_DURATION_MS | into float) > 1000.0 {
-                      $" (($env.CMD_DURATION_MS | into float) / 1000.0 | math floor)s"
-                    } else { "" }
-
-                    let path_color = (if (is-admin) { ansi red_bold } else { ansi blue })
-                    let separator_color = (if (is-admin) { ansi red_bold } else { ansi blue })
-                    let duration_color = ansi yellow
-                    let character_color = ansi yellow
-                    let time_color = ansi dark_gray
-
-                    let path_segment = $"($time_color)($time)($path_color)($dir)($duration_color)($duration)($character_color) ❯ "
-
-                    $path_segment | str replace --all (char path_sep) $"($separator_color)(char path_sep)($path_color)"
+                    $"(ansi dark_gray)($time)($path_color)($dir)(ansi yellow)($duration) ❯ "
                   }
                 '';
               };
