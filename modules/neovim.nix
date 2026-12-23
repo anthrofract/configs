@@ -91,6 +91,7 @@
                 CursorLine.bg = "#241f1c";
                 StatusLine.bg = "#322d2a";
                 StatusLineNC.bg = "#322d2a";
+                TabLine.bg = "#2b2623";
                 Visual.bg = "#403833";
                 RenderMarkdownCodeInline.bg = "#161616";
               };
@@ -597,6 +598,7 @@
                     lualine_z = [ ];
                   };
                   options = {
+                    always_divide_middle = false;
                     always_show_tabline = false;
                     component_separators = {
                       left = "";
@@ -616,6 +618,11 @@
                         active = "Normal";
                         inactive = "TabLine";
                       };
+                    }
+                    {
+                      __unkeyed-1 = "%=";
+                      color = "TabLine";
+                      padding = 0;
                     }
                   ];
                   sections = {
