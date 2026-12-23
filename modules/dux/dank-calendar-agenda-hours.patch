@@ -1,0 +1,48 @@
+--- a/DankCalendarSettings.qml
++++ b/DankCalendarSettings.qml
+@@ -115,11 +115,11 @@
+     SliderSetting {
+-        settingKey: "lookAheadDays"
++        settingKey: "lookAheadHours"
+         label: "Look Ahead"
+-        description: "How many days ahead to check for events"
+-        defaultValue: 1
++        description: "How many hours ahead to show events on the bar"
++        defaultValue: 8
+         minimum: 1
+-        maximum: 7
+-        unit: "days"
++        maximum: 168
++        unit: "hours"
+         leftIcon: "date_range"
+     }
+ }
+--- a/DankCalendarWidget.qml
++++ b/DankCalendarWidget.qml
+@@ -32,7 +32,7 @@
+     property string pillDisplayMode: CalendarUtils.displayMode(pluginData.pillDisplayMode)
+     property bool scrollTitle: pluginData.scrollTitle ?? false
+     property bool dynamicWidth: pluginData.dynamicWidth ?? false
+-    property int lookAheadDays: pluginData.lookAheadDays || 1
++    property int lookAheadHours: pluginData.lookAheadHours || 8
+     property int nowWindowMinutes: pluginData.nowWindowMinutes ?? 5
+     property bool showTooltip: pluginData.showTooltip ?? true
+     property real countdownNow: Date.now()
+@@ -55,7 +55,7 @@
+         return countdownNow < startMs + nowWindow;
+     }
+     property bool isLessThanOneMin: !isNow && remainingMs > 0 && remainingMs < 60000
+-    property bool hasEvent: eventSummary !== ""
++    property bool hasEvent: eventSummary !== "" && remainingMs < lookAheadHours * 3600000
+     property string timeText: formatTimeRemaining()
+     property string compactTimeText: formatCompactTimeRemaining()
+     property color timeColor: Theme.primary
+@@ -508,7 +508,7 @@
+         id: fetchProcess
+ 
+         property bool reloadPending: false
+-        command: ["bash", root.scriptPath, String(root.lookAheadDays), String(root.nowWindowMinutes)]
++        command: ["bash", root.scriptPath, String(Math.ceil(root.lookAheadHours / 24)), String(root.nowWindowMinutes)]
+         running: false
+         onExited: (exitCode, exitStatus) => {
+             console.log("[dankCalendarAgenda] script exited:", exitCode, "summary:", root.eventSummary, "start:", root.eventStart);

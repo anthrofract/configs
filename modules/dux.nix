@@ -49,8 +49,11 @@
           xdg.configFile."dms/plugins/dankCalendarAgenda".source = pkgs.applyPatches {
             name = "dms-dankcalendar";
             src = inputs.dms-dankcalendar;
-            # Join opens links through `dms open`, which always shows the browser picker
-            patches = [ ./dux/dank-calendar-agenda-xdg-open.patch ];
+            patches = [
+              ./dux/dank-calendar-agenda-hours.patch
+              # Join opens links through `dms open`, which always shows the browser picker
+              ./dux/dank-calendar-agenda-xdg-open.patch
+            ];
           };
 
           xdg.desktopEntries.dms-screenshot = {

@@ -8,7 +8,7 @@
     "enabled": true,
     "refreshInterval": 60,
     "dynamicWidth": true,
-    "lookAheadDays": 1,
+    "lookAheadHours": 8,
     "barContentWidth": 240
   },
   "dankKDEConnect": {
