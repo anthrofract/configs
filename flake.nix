@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-latest.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    autolith.url = "github:lambda-symbolics/autolith";
+    autolith.url = "github:lambda-symbolics/autolith/v0.78.0";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -32,12 +32,12 @@
     };
 
     dux-shell = {
-      url = "github:duxlabs-dev/dux-shell";
+      url = "github:duxlabs-dev/dux-shell/v2.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     dux-calendar = {
-      url = "github:duxlabs-dev/dux-calendar";
+      url = "github:duxlabs-dev/dux-calendar/v2.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.dux-qt-runtime.follows = "dux-shell/dux-qt-runtime";
     };
@@ -94,7 +94,7 @@
     };
 
     omp = {
-      url = "github:can1357/oh-my-pi/v19.8.9";
+      url = "github:can1357/oh-my-pi/v19.8.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
