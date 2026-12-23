@@ -40,7 +40,10 @@ layout {
     tab-indicator { place-within-column; }
 }
 
+overview { backdrop-color "#101010"; }
+
 window-rule {
+    open-focused true
     open-maximized-to-edges false
     geometry-corner-radius 10
     clip-to-geometry true
@@ -139,14 +142,10 @@ binds {
     Super+Right repeat=false { spawn "nvg" "--hooks" "nvim,tmux" "right"; }
     Super+Up repeat=false { spawn "nvg" "--hooks" "nvim,tmux" "up"; }
     Super+Down repeat=false { spawn "nvg" "--hooks" "nvim,tmux" "down"; }
-    Super+Alt+Left repeat=false { focus-column-left; }
-    Super+Alt+Right repeat=false { focus-column-right; }
-    Super+Alt+Up repeat=false { focus-window-up; }
-    Super+Alt+Down repeat=false { focus-window-down; }
-    Super+Alt+Shift+Left repeat=false { move-column-left; }
-    Super+Alt+Shift+Right repeat=false { move-column-right; }
-    Super+Alt+Shift+Up repeat=false { move-window-up; }
-    Super+Alt+Shift+Down repeat=false { move-window-down; }
+    Super+Alt+Left repeat=false { move-column-left; }
+    Super+Alt+Right repeat=false { move-column-right; }
+    Super+Alt+Up repeat=false { move-window-up; }
+    Super+Alt+Down repeat=false { move-window-down; }
     Super+Ctrl+Left repeat=false { consume-or-expel-window-left; }
     Super+Ctrl+Right repeat=false { consume-or-expel-window-right; }
 
@@ -154,8 +153,8 @@ binds {
     Super+0 repeat=false { toggle-overview; }
     Super+Ctrl+Up repeat=false { focus-workspace-up; }
     Super+Ctrl+Down repeat=false { focus-workspace-down; }
-    Super+Ctrl+Shift+Up repeat=false { move-window-to-workspace-up; }
-    Super+Ctrl+Shift+Down repeat=false { move-window-to-workspace-down; }
+    Super+Shift+Up repeat=false { move-window-to-workspace-up; }
+    Super+Shift+Down repeat=false { move-window-to-workspace-down; }
 
     Super+1 repeat=false { focus-workspace 1; }
     Super+2 repeat=false { focus-workspace 2; }
