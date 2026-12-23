@@ -27,16 +27,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797959309,
-        "narHash": "sha256-Tm/3zGy/9HIoBH/5bJMCN4LOHqIAYxYn7ir7OgPJCII=",
+        "lastModified": 1797990868,
+        "narHash": "sha256-8jn0M03Wa2nhgMo73HPXfFPHrZ3rSUa0QrqgptYknAg=",
         "owner": "lambda-symbolics",
         "repo": "autolith",
-        "rev": "aa021b58f851a60fef2a90d074b78f529209f520",
+        "rev": "07d1967e859626da42e5571bd120fb20b44027b0",
         "type": "github"
       },
       "original": {
         "owner": "lambda-symbolics",
-        "ref": "v0.78.0",
+        "ref": "v0.78.1",
         "repo": "autolith",
         "type": "github"
       }
@@ -628,11 +628,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797992420,
-        "narHash": "sha256-YciQFrQcJVX1geDh5gEOAit7lS9nWv3Zv3D9jofSYEc=",
+        "lastModified": 1798011956,
+        "narHash": "sha256-/nOXjgqNUu3kL5/sDJFN4p4X7dzjAWngDndukC0TQls=",
         "owner": "anthrofract",
         "repo": "majjit",
-        "rev": "7c05eccbb22d4ebfcff7ae6360e8705be48476ef",
+        "rev": "ae65f0e0541e8c30aebc716507786809e0521595",
         "type": "github"
       },
       "original": {
@@ -909,16 +909,16 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797990483,
-        "narHash": "sha256-Z2EUGIsA/Uw0z3HA71QpMQEXUyESxB/rPTxfpo24T+M=",
+        "lastModified": 1798043088,
+        "narHash": "sha256-xGklXs4aYwpBAMhraWDKwbQznk4sRxkvUX0Q42isz9k=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "6259f6795b7c0f28665ff973957047270044e850",
+        "rev": "a3ee8733b028615be70b7cad9983c6acb47d6570",
         "type": "github"
       },
       "original": {
         "owner": "can1357",
-        "ref": "v19.8.11",
+        "ref": "v19.8.12",
         "repo": "oh-my-pi",
         "type": "github"
       }

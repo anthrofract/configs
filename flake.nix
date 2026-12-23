@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-latest.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    autolith.url = "github:lambda-symbolics/autolith/v0.78.0";
+    autolith.url = "github:lambda-symbolics/autolith/v0.78.1";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -94,7 +94,7 @@
     };
 
     omp = {
-      url = "github:can1357/oh-my-pi/v19.8.11";
+      url = "github:can1357/oh-my-pi/v19.8.12";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
