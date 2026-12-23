@@ -109,7 +109,7 @@ recent-windows {
 
 binds {
     Super+F1 repeat=false { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
-    Super+Return repeat=false { spawn "uwsm" "app" "--" "ghostty"; }
+    Super+Return repeat=false { spawn "uwsm" "app" "--" "ghostty" "-e" "nu"; }
     Super+E repeat=false { spawn "uwsm" "app" "--" "dolphin"; }
     Ctrl+Alt+Delete repeat=false { spawn "uwsm" "stop"; }
 

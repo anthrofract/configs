@@ -156,7 +156,7 @@ end
 
 -- == Binds ==
 
-hl.bind(mod .. " + Return", app("ghostty"))
+hl.bind(mod .. " + Return", app("ghostty -e nu"))
 hl.bind(mod .. " + E", app("dolphin"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("uwsm stop"))
 

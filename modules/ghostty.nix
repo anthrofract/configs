@@ -95,6 +95,7 @@
                 window-padding-x = 3;
                 window-padding-y = "7,0";
                 keybind = [
+                  "ctrl+shift+n=unbind"
                   "super+-=decrease_font_size:1"
                   "super+==increase_font_size:1"
                   "super+c=copy_to_clipboard"
