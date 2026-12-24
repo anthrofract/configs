@@ -16,6 +16,7 @@
 ## Environment
 
 - Shell: Use Nushell syntax for commands you give me to run. You may use bash for your own tool calls; run `nu -c '…'` through it when Nushell's structured data handling helps.
+- Browser: I use Helium, a Chromium-based browser. You can connect to my Helium session through the omp browser relay.
 - Configs: System configs (neovim, tmux, ghostty, nushell, nix, omp) live in the repo that `~/.local/state/configs` links to.
 - VCS: After editing files, check that `@`'s description covers the important parts of `@`, and run `jj describe` if it doesn't. Describe the area and kind of change rather than the specific behavior or mechanism, so the description stays accurate as the change grows. Keep it specific enough to distinguish it from other changes. Check `@` first, since I may have changed the repository since you last looked. Do not talk about or update me on your descriptions, I will be able to see it in the jj log.
 - Prefer `~/bin/c`, a cross-platform copy/paste tool, over platform-specific commands such as `wl-copy`, `wl-paste`, `pbcopy`, or `pbpaste`: pipe content to it to copy to the clipboard, or run it interactively to paste clipboard contents.
