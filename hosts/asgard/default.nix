@@ -28,6 +28,22 @@
       services.automatic-timezoned.enable = true;
       services.geoclue2.geoProviderUrl = "https://api.beacondb.net/v1/geolocate";
 
+      # Skip Tailscale's rules and jump to the main table so exit nodes don't change the timezone
+      systemd.services.geoclue.serviceConfig =
+        let
+          routing = pkgs.writeShellScript "geoclue-routing" ''
+            set -eu
+            uid=$(${pkgs.coreutils}/bin/id -u geoclue)
+            for family in -4 -6; do
+              ${pkgs.iproute2}/bin/ip "$family" rule "$1" priority 2500 uidrange "$uid-$uid" goto 32766
+            done
+          '';
+        in
+        {
+          ExecStartPre = "+${routing} add";
+          ExecStopPost = "+${routing} del";
+        };
+
       niri.startupApps = [
         "helium.desktop"
         "com.mitchellh.ghostty.desktop"
