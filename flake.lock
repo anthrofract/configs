@@ -27,16 +27,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797990868,
-        "narHash": "sha256-8jn0M03Wa2nhgMo73HPXfFPHrZ3rSUa0QrqgptYknAg=",
+        "lastModified": 1798099200,
+        "narHash": "sha256-MLndJM7fh1xy8FcoGglUSQgY0bIkJm6Lo4vVaVCv4i8=",
         "owner": "lambda-symbolics",
         "repo": "autolith",
-        "rev": "07d1967e859626da42e5571bd120fb20b44027b0",
+        "rev": "1b87666dc97c85cf52b86f32dc9a37e9b7d396da",
         "type": "github"
       },
       "original": {
         "owner": "lambda-symbolics",
-        "ref": "v0.78.1",
+        "ref": "v0.79.1",
         "repo": "autolith",
         "type": "github"
       }
@@ -309,11 +309,11 @@
     "dux-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1797949210,
-        "narHash": "sha256-F3iUrI72NDPO40dBQvEhXL8NOX4YUAAMmtgEXNvzj4g=",
+        "lastModified": 1798052028,
+        "narHash": "sha256-vJ+kBY1HaVeM1vLEBz9fF9p7VHHRUG1WrpTPM9WiSqA=",
         "owner": "duxlabs-dev",
         "repo": "dux-plugins",
-        "rev": "31a85c965a161059fa56ab22050a1ce4d9480100",
+        "rev": "6c492c222574ce56b044efac94eae397d6e773ff",
         "type": "github"
       },
       "original": {
@@ -571,11 +571,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797947730,
-        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
+        "lastModified": 1798081427,
+        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
+        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
         "type": "github"
       },
       "original": {
@@ -693,11 +693,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797826184,
-        "narHash": "sha256-F3Q/AtsAfCZYh64tM68Z9QYr+jjX+nSj7g2GjlFd0eo=",
+        "lastModified": 1798120042,
+        "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "b5cf18e386c429d26c9e53d47b03da68cf2121a0",
+        "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
         "type": "github"
       },
       "original": {
@@ -883,11 +883,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796767873,
-        "narHash": "sha256-x3cu6AZKei3BG8NfQTQ0jX06tDyxgHGB1hl9WzNx1ug=",
+        "lastModified": 1798047562,
+        "narHash": "sha256-sEwuYSlubCO4eXdYEY+uysM3dIaKHN8bCd1wSF6P1SM=",
         "owner": "nix-community",
         "repo": "nixvim",
-        "rev": "7a670a66c735f4d27b61975625582d535ae85644",
+        "rev": "073d2ee99c5de9550b2b9ee597abf9dd7eadefca",
         "type": "github"
       },
       "original": {
@@ -909,16 +909,16 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1798043088,
-        "narHash": "sha256-xGklXs4aYwpBAMhraWDKwbQznk4sRxkvUX0Q42isz9k=",
+        "lastModified": 1798087648,
+        "narHash": "sha256-KNKXtfrSa1Zb4NhRSPAZV5X/jNPLFWRBntpguFUyCww=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "a3ee8733b028615be70b7cad9983c6acb47d6570",
+        "rev": "b5d5c0788df0edc83b960a1765eae2158de9b53e",
         "type": "github"
       },
       "original": {
         "owner": "can1357",
-        "ref": "v19.8.12",
+        "ref": "v19.8.14",
         "repo": "oh-my-pi",
         "type": "github"
       }

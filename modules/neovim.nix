@@ -395,10 +395,7 @@
                     enable = true;
                     settings.event = [ "DeferredUIEnter" ];
                   };
-                  settings.select = {
-                    enable = true;
-                    lookahead = true;
-                  };
+                  settings.select.lookahead = true;
                 };
               };
 

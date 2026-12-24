@@ -5,12 +5,12 @@
     lib.optionalAttrs (system == "aarch64-darwin") {
       packages.rex-app = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
         pname = "rex-app";
-        version = "1.0.1";
-        build = "2429";
+        version = "1.0.2";
+        build = "2522";
 
         src = pkgs.fetchurl {
           url = "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-${finalAttrs.version}-${finalAttrs.build}.dmg";
-          hash = "sha256-zCOLq3KDt1aTfTryuWD2H9iUtKw2wg2bWF46DMDAfwU=";
+          hash = "sha256-zwgoOQORv2MeWzYkrB+Oejk2p0EWSqjVutqROpzsNtQ=";
         };
 
         nativeBuildInputs = [ pkgs._7zz ];
