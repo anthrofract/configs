@@ -47,6 +47,30 @@
         rules.auth.fprintd.order = config.security.pam.services.${name}.rules.auth.unix.order + 10;
       });
 
+      # Restore amp silence detection so the speakers don't chirp when playback suspends
+      services.udev.extraRules = ''
+        ACTION=="add|change", SUBSYSTEM=="sound", KERNEL=="hwC*D*", ATTR{vendor_id}=="0x10ec0287", ATTR{subsystem_id}=="0x17aa231e", TAG+="systemd", ENV{SYSTEMD_WANTS}+="speaker-silence-detection@%k.service"
+      '';
+      systemd.services."speaker-silence-detection@" = {
+        description = "Enable ThinkPad speaker amplifier silence detection on %i";
+        serviceConfig.Type = "oneshot";
+        path = [ pkgs.alsa-tools ];
+        scriptArgs = "%i";
+        script = ''
+          write_coef() {
+            hda-verb "$device" 0x20 SET_COEF_INDEX "$1"
+            hda-verb "$device" 0x20 SET_PROC_COEF "$2"
+          }
+
+          device=/dev/snd/$1
+          write_coef 0x24 0x0013
+          write_coef 0x25 0x0000
+          write_coef 0x26 0xc203
+          write_coef 0x28 0x0084
+          write_coef 0x29 0xb023
+        '';
+      };
+
       # Intel Quick Sync Video
       hardware.graphics.extraPackages = [ pkgs.vpl-gpu-rt ];
 
