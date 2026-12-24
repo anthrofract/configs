@@ -51,7 +51,7 @@
             home.file.".omp/agent/agents/reviewer-secondary.md".source =
               mkReviewer "reviewer-secondary" "anthropic/claude-fable-5-2:high";
             home.file.".omp/agent/agents/reviewer-tertiary.md".source =
-              mkReviewer "reviewer-tertiary" "google-ai-ultra/gemini-4-neon:high";
+              mkReviewer "reviewer-tertiary" "stencil/google/gemini-4-neon:high";
             home.file.".omp/agent/SYSTEM_TEMPLATE.md".source = pkgs.runCommand "omp-system-template.md" { } ''
               substitute ${inputs.omp}/packages/coding-agent/src/prompts/system/system-prompt.md "$out" \
                 --replace-fail '⁂ Runtime' ${lib.escapeShellArg "⁂ Runtime\n# Host\nHostname: ${hostName}"}

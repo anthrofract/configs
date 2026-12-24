@@ -1,17 +1,25 @@
 # Models & context
 modelRoles:
-  default: openai-codex/gpt-6.3-astra:high
+  default: stencil/google/gemini-4-neon:medium
   plan: "@default"
   task: openai-codex/gpt-6.3-astra:high
   slow: openai-codex/gpt-6.3-astra:xhigh
-  smol: openai-codex/gpt-6.2-sol:medium
-  tiny: openai-codex/gpt-6-luna:low
+  smol: stencil/deepseek/deepseek-v4.1-flash:low
+  tiny: openai-codex/gpt-6-luna:off
   vision: "@default"
   web: web/keenable
+providers:
+  deltaTunnel: true
+spotlight:
+  experiment:
+    enabled: true
+    holdout: 0
+    scoreFree: 0
 extendedContext: true
 compaction:
-  enabled: false
-  thresholdPercent: 80
+  enabled: true
+  thresholdTokens: 200000
+  idleThresholdTokens: 100000
 disabledProviders:
   - opencode
 claudeResets:
@@ -25,9 +33,13 @@ codexResets:
 # Agent & workflow
 personality: none
 task:
-  eager: preferred
+  eager: always
+  autoParallel: "on"
   agentModelOverrides:
     security-reviewer: openai-codex/gpt-6.3-astra:max
+prewalk:
+  auto: "on"
+  autoTarget: "@smol"
 todo:
   reminders: false
 ttsr:
@@ -97,7 +109,7 @@ display:
       - request.rate
   stepSummaries: true
   shellVisualization: false
-hideThinkingBlock: false
+hideThinkingBlock: true
 tui:
   screen: fullscreen
   scrollbar: false
@@ -108,8 +120,12 @@ treeFilterMode: no-tools
 setupVersion: 3
 startup:
   checkUpdate: false
+update:
+  auto: false
 marketplace:
   autoUpdate: "off"
+telemetry:
+  otlpExportEnabled: false
 dev:
   autoqa: false
 live:
