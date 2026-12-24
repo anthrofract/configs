@@ -20,7 +20,8 @@
           "launcherLogoMode": "custom",
           "launcherLogoCustomPath": "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg",
           "launcherLogoSizeOffset": 0,
-          "launcherLogoColorOverride": ""
+          "launcherLogoColorOverride": "",
+          "overflowPriority": 3
         },
         {
           "id": "workspaceSwitcher",
@@ -43,7 +44,8 @@
           "workspaceFocusedBorderThickness": 2,
           "workspaceOccupiedColorMode": "none",
           "workspaceUnfocusedCustomColor": "#161616",
-          "workspaceFocusedBorderColor": "primaryContainer"
+          "workspaceFocusedBorderColor": "primaryContainer",
+          "overflowPriority": 3
         }
       ],
       "centerWidgets": [
@@ -371,7 +373,7 @@
       "islandSatelliteGap": 12
     }
   ],
-  "configVersion": 53,
+  "configVersion": 52,
   "clockFormat": "auto",
   "padHours12Hour": false,
   "firstDayOfWeek": 1,
