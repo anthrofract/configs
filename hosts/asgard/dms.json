@@ -1,5 +1,5 @@
 {
-  "acMonitorTimeout": 10800,
+  "acMonitorTimeout": 0,
   "acLockTimeout": 7200,
   "acSuspendTimeout": 0,
   "batteryMonitorTimeout": 600,

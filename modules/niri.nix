@@ -34,6 +34,9 @@
           };
         };
         environment.systemPackages = [
+          # Re-enable AC monitor power-off once a Niri release fixes niri-wm/niri#3295:
+          # home/.config/dms/settings.json acPostLockMonitorTimeout = 1800,
+          # hosts/valhalla/dms.json acMonitorTimeout = 43200, hosts/asgard/dms.json acMonitorTimeout = 10800
           pkgs.niri
           pkgs.xwayland-satellite
           pkgs.jq

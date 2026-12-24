@@ -1,5 +1,5 @@
 {
-  "acMonitorTimeout": 43200,
+  "acMonitorTimeout": 0,
   "acLockTimeout": 14400,
   "acSuspendTimeout": 0
 }
