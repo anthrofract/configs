@@ -32,6 +32,7 @@ in
             # %C hashes the resolved HostName, so %n keeps aliases of one host on separate sockets
             ControlPath = "~/.ssh/control-%n-%C";
             ControlPersist = "10m";
+            ServerAliveInterval = 15;
           };
         };
       }
