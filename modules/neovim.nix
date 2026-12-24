@@ -308,6 +308,10 @@
                     settings.event = [ "DeferredUIEnter" ];
                   };
                 };
+                image = {
+                  enable = true;
+                  settings.processor = "magick_rock";
+                };
                 lazydev.enable = true;
                 lz-n.enable = true;
                 mini-bufremove.enable = true;
