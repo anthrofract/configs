@@ -97,7 +97,7 @@ display:
       - request.rate
   stepSummaries: true
   shellVisualization: false
-hideThinkingBlock: true
+hideThinkingBlock: false
 tui:
   screen: fullscreen
   scrollbar: false

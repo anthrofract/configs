@@ -1,0 +1,14 @@
+enabledModels:
+  - llama.cpp/*
+modelRoleStorage: session
+modelRoles:
+  default: llama.cpp/glimmer-1.5-abliterated
+  task: "@default"
+  slow: "@default"
+  smol: "@default"
+  tiny: "@default"
+task:
+  agentModelOverrides:
+    security-reviewer: "@default"
+    reviewer-secondary: "@default"
+    reviewer-tertiary: "@default"
