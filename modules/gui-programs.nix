@@ -31,6 +31,7 @@
               pkgs.discord
               pkgs.google-chrome
               pkgs.fastmail-desktop
+              pkgs.font-manager
               pkgs.haruna
               pkgs.kdePackages.ark
               pkgs.kdePackages.discover
