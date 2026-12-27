@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   flake.nixosModules.handy = {
     home-manager.sharedModules = [
@@ -8,9 +8,12 @@
           # Handy skips wtype for its paste keys when the session looks like KDE, which the
           # Hyprland session does, and falls back to dotool, which takes ~0.7s per paste.
           # Under Plasma, wtype fails and Handy still falls back to dotool.
+          # Handy doesn't benefit from CUDA, so use stock nixpkgs (without cudaSupport) to get cached onnxruntime and handy builds
+          handyPkg = inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.handy;
+
           handy = pkgs.symlinkJoin {
             name = "handy";
-            paths = [ pkgs.handy ];
+            paths = [ handyPkg ];
             nativeBuildInputs = [ pkgs.makeWrapper ];
             postBuild = ''
               wrapProgram "$out/bin/handy" \
@@ -49,12 +52,20 @@
       imports = [ self.commonModules.configs-repo ];
 
       environment.systemPackages = [
-        (pkgs.handy.overrideAttrs (old: {
-          # This test reads the host's mute state using osascript
-          checkFlags = old.checkFlags ++ [
-            "--skip=managers::audio::tests::coreaudio_mute_reads_the_same_switch_as_applescript"
-          ];
-        }))
+        (
+          (pkgs.handy.override {
+            # microsoft-gsl tests fail with -Werror on newer clang (NixOS/nixpkgs#607742)
+            onnxruntime = pkgs.onnxruntime.override {
+              microsoft-gsl = pkgs.microsoft-gsl.overrideAttrs { doCheck = false; };
+            };
+          }).overrideAttrs
+          (old: {
+            # This test reads the host's mute state using osascript
+            checkFlags = old.checkFlags ++ [
+              "--skip=managers::audio::tests::coreaudio_mute_reads_the_same_switch_as_applescript"
+            ];
+          })
+        )
       ];
 
       home-manager.sharedModules = [

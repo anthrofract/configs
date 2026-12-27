@@ -24,7 +24,8 @@
           { pkgs, latestPkgs, ... }:
           {
             home.packages = [
-              latestPkgs.ladybird
+              # Re-enable once upstream fixes the libtextcodec_rust RustFFI.h build failure (NixOS/nixpkgs#584562)
+              # latestPkgs.ladybird
               latestPkgs.slack
               latestPkgs.sparrow
               pkgs.chromium

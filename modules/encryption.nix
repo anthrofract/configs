@@ -5,15 +5,20 @@ in
 {
   flake.commonModules.encryption =
     { pkgs, ... }:
+    let
+      # Remove override once nixpkgs fixes sequoia-sq checkPhase (CARGO_BIN_EXE_sq unset in unit tests)
+      sequoiaSq = pkgs.sequoia-sq.overrideAttrs { doCheck = false; };
+    in
     {
       environment.systemPackages = [
         pkgs.gnupg
         pkgs.openpgp-card-tools
         pkgs.opensc
         pkgs.rage
-        pkgs.sequoia-chameleon-gnupg
+        # Re-enable once NixOS/nixpkgs#607479 (0.13.2) reaches nixos-unstable
+        # pkgs.sequoia-chameleon-gnupg
         pkgs.sequoia-sop
-        pkgs.sequoia-sq
+        sequoiaSq
         pkgs.sequoia-sqv
         pkgs.yubikey-manager
       ];
@@ -23,13 +28,12 @@ in
           {
             config,
             lib,
-            pkgs,
             ...
           }:
           let
             pubkeyFile = "${config.xdg.dataHome}/gpg-pubkey.asc";
             gpg = lib.getExe config.programs.gpg.package;
-            sq = lib.getExe pkgs.sequoia-sq;
+            sq = lib.getExe sequoiaSq;
           in
           {
             xdg.dataFile."gpg-pubkey.asc".text = gpgPublicKey;

@@ -12,8 +12,6 @@
         pkgs.font-awesome
         pkgs.garamond-libre
         pkgs.gelasio
-        pkgs.iosevka
-        pkgs.iosevka-comfy.comfy
         pkgs.jetbrains-mono
         pkgs.libre-baskerville
         pkgs.lilex

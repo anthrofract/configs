@@ -27,6 +27,18 @@
       boot.kernelPackages = pkgs.linuxPackages_latest;
       time.timeZone = "America/Chicago";
 
+      nix.settings = {
+        max-jobs = 4;
+        cores = 16;
+      };
+
+      systemd.services.nix-daemon.serviceConfig = {
+        MemoryHigh = "44G";
+        MemoryMax = "52G";
+        OOMScoreAdjust = 500;
+        OOMPolicy = "continue";
+      };
+
       services.reverse-proxy.domain = "valhalla";
 
       niri.startupApps = [

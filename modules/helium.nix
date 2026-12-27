@@ -23,16 +23,10 @@ let
       HOME="$TMPDIR" omp browser-relay install --no-chrome --dir "$out" > /dev/null
     '';
 
-  baseHeliumPackageFor =
-    pkgs:
-    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
-      withWidevine = false;
-    };
-
   heliumPackageFor =
     pkgs:
     let
-      helium = baseHeliumPackageFor pkgs;
+      helium = inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
     if pkgs.stdenv.hostPlatform.isLinux then
       pkgs.symlinkJoin {
