@@ -1,10 +1,15 @@
-{ ... }:
+{ self, ... }:
 {
   flake.nixosModules.base-settings =
     { pkgs, ... }:
     {
+      imports = [ self.nixosModules.kernel ];
+
       boot.loader.efi.canTouchEfiVariables = true;
-      boot.loader.systemd-boot.enable = true;
+      boot.loader.systemd-boot = {
+        enable = true;
+        editor = false;
+      };
 
       services.dbus.implementation = "broker";
       services.fwupd.enable = true;
@@ -53,4 +58,81 @@
       environment.defaultPackages = [ ];
       programs.nano.enable = false;
     };
+
+  flake.nixosModules.kernel = {
+    boot.kernelParams = [
+      "randomize_kstack_offset=on"
+      "vsyscall=none"
+      "slab_nomerge"
+      "page_alloc.shuffle=1"
+    ];
+
+    boot.kernel.sysctl = {
+      "kernel.kptr_restrict" = 2;
+      "kernel.dmesg_restrict" = 1;
+
+      "kernel.unprivileged_bpf_disabled" = 1;
+      "net.core.bpf_jit_harden" = 2;
+
+      "kernel.perf_event_paranoid" = 3;
+
+      "fs.protected_fifos" = 2;
+      "fs.protected_regular" = 2;
+      "fs.suid_dumpable" = 0;
+
+      "kernel.yama.ptrace_scope" = 1;
+    };
+
+    boot.blacklistedKernelModules = [
+      # Obscure network protocols
+      "af_802154"
+      "appletalk"
+      "atm"
+      "ax25"
+      "can"
+      "dccp"
+      "decnet"
+      "econet"
+      "ipx"
+      "n-hdlc"
+      "netrom"
+      "p8022"
+      "p8023"
+      "psnap"
+      "rds"
+      "rose"
+      "sctp"
+      "tipc"
+      "x25"
+
+      # Legacy or rare filesystems and test drivers
+      "adfs"
+      "affs"
+      "befs"
+      "bfs"
+      "cramfs"
+      "efs"
+      "erofs"
+      "exofs"
+      "f2fs"
+      "freevxfs"
+      "gfs2"
+      "hfs"
+      "hfsplus"
+      "hpfs"
+      "jffs2"
+      "jfs"
+      "ksmbd"
+      "minix"
+      "nilfs2"
+      "omfs"
+      "qnx4"
+      "qnx6"
+      "sysv"
+      "vivid"
+
+      # FireWire DMA attack surface
+      "firewire-core"
+    ];
+  };
 }
