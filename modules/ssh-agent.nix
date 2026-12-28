@@ -1,13 +1,15 @@
 { self, lib, ... }:
 let
-  muxSocket = "~/.ssh/ssh-agent-mux.sock";
+  muxSocketRel = ".ssh/ssh-agent-mux.sock";
+  muxSocket = "~/${muxSocketRel}";
 
   # gpg-agent serves the YubiKey but can't remove keys, so KeePassXC loads its keys into the
   # agent in $SSH_AUTH_SOCK, and ssh-agent-mux offers both to ssh
   muxFor =
     pkgs:
     pkgs.writeShellScript "ssh-agent-mux" ''
-      exec ${lib.getExe pkgs.ssh-agent-mux} --listen ${muxSocket} \
+      ${lib.getExe' pkgs.coreutils "rm"} -f "$HOME/${muxSocketRel}"
+      exec ${lib.getExe pkgs.ssh-agent-mux} --listen "$HOME/${muxSocketRel}" \
         "$(${lib.getExe' pkgs.gnupg "gpgconf"} --list-dirs agent-ssh-socket)" "$SSH_AUTH_SOCK"
     '';
 in
@@ -36,7 +38,11 @@ in
 
           systemd.user.services.ssh-agent-mux = {
             Unit.After = [ "set-SSH_AUTH_SOCK.service" ];
-            Service.ExecStart = muxFor pkgs;
+            Service = {
+              ExecStart = muxFor pkgs;
+              Restart = "on-failure";
+              RestartSec = 1;
+            };
             Install.WantedBy = [ "default.target" ];
           };
         }
