@@ -176,6 +176,12 @@
               PAGER = "bat --plain";
               LESS = "--mouse --wheel-lines=1";
             };
+
+            home.file.".zshrc" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+              text = ''
+                SHELL=${lib.getExe pkgs.nushell} exec ${lib.getExe pkgs.nushell} --login
+              '';
+            };
           }
         )
       ];
