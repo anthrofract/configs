@@ -12,6 +12,7 @@
   "font_family_bold_italic": "JetBrains Mono NL ExtraBold Italic",
   "surface_chat": "Spine",
   "keybinds": {
-    "cmd+o": "plugin.sesh.open"
+    "cmd+o": "plugin.sesh.open",
+    "ctrl+tab": "plugin.sesh.last_session"
   }
 }

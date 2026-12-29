@@ -1,6 +1,5 @@
 tasks_dir = "~/tasks"
 repo_roots = ["~/work", "~/repos", "~/projects"]
-shell = "nu"
 
 [[windows]]
 panes = [
