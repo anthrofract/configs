@@ -4,6 +4,7 @@ let
   modelsDir = "/home/${userName}/models";
   qwenDir = "${modelsDir}/qwen4-35b-a3b-heretic-v3";
   glimmerDir = "${modelsDir}/muse-glimmer-1.5-30b-abliterated";
+  nemochonkDir = "${modelsDir}/nemochonk-nano-95b-a7b-heretic";
 in
 {
   flake.nixosModules.local-ai =
@@ -16,6 +17,16 @@ in
     {
       services.llama-cpp = {
         enable = true;
+        # Remove once nixpkgs ships NemoChonk, built-in MTP, and moe-cache-fit
+        package = pkgs.llama-cpp.overrideAttrs {
+          version = "1.2.0-unstable-2026-12-29";
+          src = pkgs.fetchFromGitHub {
+            owner = "ggml-org";
+            repo = "llama.cpp";
+            rev = "333ab2e26dcde7a169f85dade54aa1de3845265d";
+            hash = "sha256-KRyLcd0FeJMeUTdtL4BAIYSWmEz8wiz6o8gz1BHBKz8=";
+          };
+        };
         settings = {
           port = 9931;
           cors-origins = "localhost";
@@ -57,6 +68,18 @@ in
             spec-type = draft-dflash
             spec-draft-n-max = 15
             top-k = 64
+
+            [nemochonk-95b-heretic]
+            model = ${nemochonkDir}/NemoChonk-Nano-95B-A7B-Heretic-MXFP4_MOE-00001-of-00002.gguf
+            load-mode = none
+            moe-cache-fit = true
+            moe-cache-cpu-share = 0.75
+            fit-target = 2048
+            spec-type = draft-mtp
+            spec-draft-n-max = 3
+            top-p = 1.0
+            top-k = 0
+            min-p = 0.005
           '';
         };
       };
@@ -66,6 +89,7 @@ in
         BindReadOnlyPaths = [
           qwenDir
           glimmerDir
+          nemochonkDir
         ];
         IPAddressDeny = "any";
         IPAddressAllow = "localhost";
