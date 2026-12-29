@@ -15,7 +15,7 @@
      (magenta "#b16286") (magenta-cooler "#d3869b") (cyan "#60d3d6")
      (operator "#c78f97")
 
-     (bg-added "#202d07") (bg-removed "#621e22")
+     (bg-added "#202d07") (bg-removed "#522638")
      (bg-changed "#2a3a57") (bg-changed-refine "#3a4a67")
 
      (fg-term-black "#161616") (fg-term-white "#a89984")

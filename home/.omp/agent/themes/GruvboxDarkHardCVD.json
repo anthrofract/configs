@@ -60,7 +60,7 @@
     "mdHr": "bg3",
     "mdListBullet": "red",
     "toolDiffAdded": "green",
-    "toolDiffRemoved": "red",
+    "toolDiffRemoved": "brightPurple",
     "toolDiffContext": "fg2",
     "syntaxComment": "lightGrey",
     "syntaxKeyword": "purple",

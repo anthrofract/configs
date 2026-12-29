@@ -4,8 +4,8 @@
           (cons :tool-pending (rgb #x20 #x1e #x1d))
           (cons :tool-success (rgb #x1a #x1b #x19))
           (cons :tool-error   (rgb #x34 #x1e #x1c))
-          (cons :diff-add     (rgb #x1e #x2b #x1d))
-          (cons :diff-remove  (rgb #x33 #x1c #x1a)))))
+          (cons :diff-add     (rgb #x20 #x2d #x07))
+          (cons :diff-remove  (rgb #x52 #x26 #x38)))))
 
 (defvar *segment-bg-width* nil)
 (defvar *segment-bg-record* nil)
