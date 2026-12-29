@@ -37,7 +37,7 @@
                 set-option -ga terminal-features "*:hyperlinks"
 
                 set-option -gq allow-passthrough on
-                set-option -g extended-keys on
+                set-option -g extended-keys always
                 set-option -g extended-keys-format csi-u
                 set-option -g renumber-windows on
                 set-option -g set-clipboard on
