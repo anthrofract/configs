@@ -3,15 +3,15 @@
   perSystem =
     { pkgs, system, ... }:
     let
-      version = "1.0.6";
+      version = "1.0.7";
       platforms = {
         aarch64-darwin = {
           suffix = "macos-arm64.dmg";
-          hash = "sha256-ve/KNeBm8HnTN02kDJ4ju75u4KRQbLzdoc7h9uKmeks=";
+          hash = "sha256-nvBj9vRVtDi3exnhwo46r+lzUsU3QbnKuBG/7uAVi/E=";
         };
         x86_64-linux = {
           suffix = "linux-x86_64.tar.gz";
-          hash = "sha256-f8yho0RAT8ktccT6MmWPC/2yqGMHGTrukiwvLpYdKvs=";
+          hash = "sha256-t4XbpxiqNQzHwlJhJN1SSoNcj2c1NjuCK/2yW9+jvTI=";
         };
       };
       platform = platforms.${system};
