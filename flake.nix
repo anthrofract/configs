@@ -32,12 +32,12 @@
     };
 
     dux-shell = {
-      url = "github:duxlabs-dev/dux-shell/v2.2.1";
+      url = "github:duxlabs-dev/dux-shell/v2.2.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     dux-calendar = {
-      url = "github:duxlabs-dev/dux-calendar/v2.2.1";
+      url = "github:duxlabs-dev/dux-calendar/v2.2.2";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.dux-qt-runtime.follows = "dux-shell/dux-qt-runtime";
     };
@@ -93,7 +93,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    omp.url = "github:can1357/oh-my-pi/v19.8.16";
+    omp.url = "github:can1357/oh-my-pi/v19.9.0";
 
     nixarr = {
       url = "github:nix-media-server/nixarr";

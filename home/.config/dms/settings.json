@@ -1,7 +1,7 @@
 {
   "launchPrefix": "uwsm app --",
   "lockBeforeSuspend": true,
-  "acPostLockMonitorTimeout": 0,
+  "acPostLockMonitorTimeout": 1800,
   "enableFprint": true,
   "barConfigs": [
     {
@@ -177,7 +177,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "lowcharging",
+      "batteryColorMode": "theme",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -328,7 +328,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "lowcharging",
+      "batteryColorMode": "theme",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -373,7 +373,7 @@
       "islandSatelliteGap": 12
     }
   ],
-  "configVersion": 52,
+  "configVersion": 55,
   "clockFormat": "auto",
   "padHours12Hour": false,
   "firstDayOfWeek": 1,
