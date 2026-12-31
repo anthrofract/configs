@@ -1,5 +1,8 @@
 // UWSM manages the session, so niri runs without --session.
-debug { dbus-interfaces-in-non-session-instances; }
+debug {
+    dbus-interfaces-in-non-session-instances
+    honor-xdg-activation-with-invalid-serial
+}
 spawn-at-startup "uwsm" "finalize"
 spawn-at-startup "niri" "msg" "action" "focus-workspace" "2"
 hotkey-overlay { skip-at-startup; }

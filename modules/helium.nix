@@ -104,25 +104,6 @@ in
             };
 
             home.sessionVariables.BROWSER = "helium";
-
-            xdg.mimeApps.defaultApplications = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
-              lib.genAttrs [
-                "application/pdf"
-                "application/rdf+xml"
-                "application/rss+xml"
-                "application/xhtml+xml"
-                "application/xhtml_xml"
-                "application/xml"
-                "image/gif"
-                "image/jpeg"
-                "image/png"
-                "image/webp"
-                "text/html"
-                "text/xml"
-                "x-scheme-handler/http"
-                "x-scheme-handler/https"
-              ] (name: "helium.desktop")
-            );
           }
         )
       ];
@@ -137,6 +118,41 @@ in
     }:
     {
       imports = [ self.commonModules.helium ];
+
+      environment.sessionVariables.BROWSER = "helium";
+
+      home-manager.sharedModules = [
+        {
+          xdg.mimeApps = {
+            enable = true;
+            defaultApplications = lib.genAttrs [
+              "application/pdf"
+              "application/rdf+xml"
+              "application/rss+xml"
+              "application/x-extension-htm"
+              "application/x-extension-html"
+              "application/x-extension-shtml"
+              "application/x-extension-xht"
+              "application/x-extension-xhtml"
+              "application/xhtml+xml"
+              "application/xhtml_xml"
+              "application/xml"
+              "image/gif"
+              "image/jpeg"
+              "image/png"
+              "image/webp"
+              "text/html"
+              "text/xml"
+              "x-scheme-handler/about"
+              "x-scheme-handler/http"
+              "x-scheme-handler/https"
+              "x-scheme-handler/unknown"
+            ] (_: "helium.desktop");
+          };
+
+          xdg.configFile."mimeapps.list".force = true;
+        }
+      ];
 
       environment.systemPackages = [
         (

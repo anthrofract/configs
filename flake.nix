@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-latest.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    autolith.url = "github:lambda-symbolics/autolith/v0.82.2";
+    autolith.url = "github:lambda-symbolics/autolith/v0.84.0";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -93,7 +93,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    omp.url = "github:can1357/oh-my-pi/v19.9.0";
+    omp.url = "github:can1357/oh-my-pi/v19.9.1";
 
     nixarr = {
       url = "github:nix-media-server/nixarr";
@@ -105,7 +105,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rex-rune.url = "github:shuv1337/rex-rune/v0.24.0";
+    rex-rune.url = "github:shuv1337/rex-rune/v0.25.1";
 
     # Keep upstream's nixpkgs pin so the release matches its binary cache
     neomacs.url = "github:eval-exec/neomacs/v0.0.23";
